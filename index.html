@@ -1,0 +1,1267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>My Vision Book 2027: layout proposal</title>
+<meta name="robots" content="noindex">
+<meta name="description" content="Proposed 365-day page layout for My Vision Book, with the research behind every section and twelve feature Sundays.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&family=Jost:wght@400;500;600&family=Kalam&family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --desk:#1E2536; --desk-hi:#2C3653;
+  --paper:#F1F3F6; --paper-2:#E7EBF1; --ink:#1B2232; --muted:#586174; --rule:#D3D8E1; --link:#244A8F;
+  --gold:#A97C34; --gold-soft:#E2B867;
+  --cream:#FDF9F0; --brown:#3B2A1E; --brown-2:#6E5A49; --pline:#D8C9B0; --pen:#24418A;
+  --m-bg:#F8E7CF; --m-bd:#E0BF92; --m-rule:#D9A35E;
+  --a-bg:#E4ECD9; --a-bd:#B3C69C; --a-rule:#8FAE6E;
+  --e-bg:#E0E8F4; --e-bd:#A8BDDC; --e-rule:#7E9CCB;
+  --x-bg:#F4E3E0; --x-bd:#D9B1AA; --x-rule:#C98F86;
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;font:15px/1.45 'Hanken Grotesk',system-ui,-apple-system,'Segoe UI',sans-serif;color:var(--ink);background:var(--desk);-webkit-font-smoothing:antialiased}
+button,select,textarea,input{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--gold-soft);outline-offset:2px}
+.panel :focus-visible{outline-color:var(--link)}
+a{color:var(--link)}
+
+/* ---------- app frame ---------- */
+.app{display:grid;grid-template-columns:minmax(0,1fr) minmax(400px,470px);height:100vh}
+.stage{display:flex;flex-direction:column;min-width:0;min-height:0;color:#E9E3D6;
+  background:radial-gradient(110% 75% at 50% 28%,var(--desk-hi) 0%,var(--desk) 55%,#181D2B 100%)}
+.bar{display:flex;align-items:center;gap:18px;padding:14px 22px;border-bottom:1px solid rgba(255,255,255,.08);flex-wrap:wrap}
+.brand h1{font:700 19px/1.15 'Libre Caslon Text',Georgia,serif;margin:0;color:#F6EEDC}
+.brand p{margin:3px 0 0;font-size:12.5px;color:#A9B1C4}
+.views{display:flex;background:rgba(255,255,255,.07);border-radius:999px;padding:3px;margin-left:auto}
+.views button{border:0;background:none;padding:7px 15px;border-radius:999px;font-size:13.5px;color:#C9CFDC}
+.views button[aria-selected=true]{background:#F6EEDC;color:var(--desk);font-weight:600}
+.tools{display:flex;align-items:center;gap:14px}
+.switch{display:flex;align-items:center;gap:8px;font-size:13px;color:#C9CFDC;cursor:pointer;user-select:none}
+.switch input{appearance:none;-webkit-appearance:none;width:32px;height:18px;border-radius:9px;background:#3A4562;position:relative;cursor:pointer;margin:0;flex:none}
+.switch input::after{content:'';position:absolute;top:2px;left:2px;width:14px;height:14px;border-radius:50%;background:#C9CFDC;transition:transform .15s}
+.switch input:checked{background:var(--gold)}
+.switch input:checked::after{transform:translateX(14px);background:#fff}
+.btn{border:1px solid var(--rule);background:#fff;border-radius:8px;padding:7px 12px;font-size:13px;color:var(--ink);line-height:1.2}
+.btn:hover{border-color:#AEB6C4}
+.btn.ghost{background:transparent}
+.stage .btn{background:transparent;border-color:rgba(255,255,255,.24);color:#E9E3D6}
+.stage .btn:hover{border-color:rgba(255,255,255,.5)}
+.subbar{display:flex;align-items:center;gap:12px;padding:12px 22px 0;font-size:13px;color:#C3C9D6;flex-wrap:wrap}
+.subbar:empty{display:none}
+.subbar .warn{color:#F2C27A}
+.subbar select{background:#2A3350;border:1px solid rgba(255,255,255,.2);color:#F1EADB;border-radius:8px;padding:6px 10px;font-size:13.5px;max-width:100%}
+.subbar .nav{width:32px;height:32px;padding:0;display:grid;place-items:center;font-size:18px}
+.canvas{flex:1;min-height:0;overflow:auto;padding:22px;display:flex}
+.sheets-wrap{margin:auto;position:relative;flex:none}
+.sheets{display:flex;gap:28px;align-items:flex-start;transform-origin:0 0;position:absolute;top:0;left:0}
+
+/* ---------- printed page (client brand) ---------- */
+.page{width:794px;height:1123px;flex:none;background:var(--cream);color:var(--brown);position:relative;overflow:hidden;
+  padding:36px 40px 30px;display:grid;grid-template-rows:96px minmax(0,1fr) 20px;row-gap:14px;
+  font-family:'Libre Caslon Text',Georgia,serif;box-shadow:0 30px 60px -20px rgba(0,0,0,.55),0 2px 6px rgba(0,0,0,.25);border-radius:2px}
+.pg-h{display:grid;grid-template-columns:1fr auto;align-items:start;border-bottom:1px solid var(--gold);padding-bottom:10px}
+.pg-title{font-weight:700;font-size:31px;letter-spacing:.015em;line-height:1}
+.pg-tag{font-style:italic;color:var(--gold);font-size:16px;margin-top:8px}
+.pg-sub{font:500 8.5px/1 'Jost',sans-serif;letter-spacing:.3em;margin-top:9px;color:var(--brown)}
+.pg-meta{display:flex;flex-direction:column;align-items:flex-end;gap:7px}
+.pg-chip{background:var(--m-bg);border-radius:8px;padding:9px 16px;font-weight:700;font-size:17px;letter-spacing:.04em;min-width:150px;text-align:center;white-space:nowrap}
+.pg-chip.feat{background:var(--brown);color:var(--cream);font-size:13px;letter-spacing:.14em;padding:11px 16px}
+.pg-date{font:400 10px 'Jost',sans-serif;letter-spacing:.06em;white-space:nowrap}
+.pg-date .hw{font-size:14px;margin-left:4px}
+.pg-wd{display:flex;gap:4px}
+.pg-wd span{width:15px;height:15px;border:1px solid var(--pline);border-radius:50%;font:500 7.5px/13px 'Jost',sans-serif;text-align:center}
+.pg-wd span.on{border-color:var(--pen);box-shadow:0 0 0 1px var(--pen)}
+.pg-body{display:flex;flex-direction:column;gap:12px;min-height:0}
+.pg-row{display:flex;gap:12px;min-height:0}
+.pg-f{display:flex;justify-content:space-between;align-items:center;font:400 8.5px 'Jost',sans-serif;letter-spacing:.22em;color:var(--brown-2);border-top:1px solid var(--pline);padding-top:6px}
+.fill-notes{flex:1 1 0;min-height:0;border:1px solid var(--pline);border-radius:10px;padding:8px 12px;
+  background:#FFFDF8 repeating-linear-gradient(to bottom,transparent 0 21px,var(--pline) 21px 22px);background-origin:content-box;background-clip:content-box}
+.fill-notes span{font-weight:700;font-size:12px;letter-spacing:.08em;text-transform:uppercase;background:#FFFDF8;padding-right:8px}
+.empty{flex:1;border:1.5px dashed var(--pline);border-radius:12px;display:grid;place-items:center;font-style:italic;color:var(--brown-2);font-size:15px;text-align:center;padding:30px}
+
+.sg{flex:1 1 0;min-width:0;display:flex;flex-direction:column;border:1px solid var(--bd);border-radius:10px;background:#FFFDF8;overflow:hidden;cursor:pointer;transition:box-shadow .15s}
+.sg.hl,.sg:focus-visible{box-shadow:0 0 0 3px var(--gold-soft);outline:none}
+.t-morning{--bg:var(--m-bg);--bd:var(--m-bd);--tc:var(--m-rule)}
+.t-midday{--bg:var(--a-bg);--bd:var(--a-bd);--tc:var(--a-rule)}
+.t-evening{--bg:var(--e-bg);--bd:var(--e-bd);--tc:var(--e-rule)}
+.t-anytime{--bg:var(--x-bg);--bd:var(--x-bd);--tc:var(--x-rule)}
+.sg-h{background:var(--bg);display:flex;justify-content:space-between;align-items:center;padding:6px 12px 5px;border-bottom:1px solid var(--bd);flex:none}
+.sg-t{font-weight:700;font-size:12px;letter-spacing:.08em;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sg-ic{display:flex;align-items:center;gap:4px;font:500 7.5px 'Jost',sans-serif;letter-spacing:.18em;text-transform:uppercase;color:var(--brown-2);flex:none}
+.sg-ic svg{width:11px;height:11px}
+.sg-p{font-style:italic;font-size:10.8px;color:var(--brown-2);padding:5px 12px 0;flex:none;line-height:1.35}
+.sg-b{flex:1;min-height:0;display:flex;flex-direction:column;padding:0 12px 8px;--lw:0px}
+.ln{flex:1 1 0;min-height:19px;border-bottom:1px solid var(--pline);display:flex;align-items:flex-end;gap:6px;padding-bottom:2px;min-width:0}
+.lab{font:500 7.6px/1.1 'Jost',sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--brown-2);flex:none;min-width:var(--lw);padding-bottom:2px}
+.hw{font-family:'Kalam',cursive;font-size:12.5px;line-height:1;color:var(--pen);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;padding-bottom:1px}
+.cb{width:10px;height:10px;border:1px solid var(--brown-2);border-radius:2px;flex:none;position:relative;margin-bottom:3px}
+.cb.on::after{content:'';position:absolute;left:2px;top:-3px;width:4px;height:8px;border:solid var(--pen);border-width:0 2px 2px 0;transform:rotate(40deg)}
+.ring{width:11px;height:11px;border:1px solid var(--brown-2);border-radius:50%;display:inline-grid;place-items:center;font:500 7px 'Jost',sans-serif;flex:none;margin-bottom:2px}
+.ring.on{border-color:var(--pen);box-shadow:0 0 0 1.5px var(--pen)}
+.opt{display:inline-flex;align-items:center;gap:4px;font:400 9px 'Jost',sans-serif;margin-right:8px;padding-bottom:1px}
+.ct{font:400 9px 'Jost',sans-serif;color:var(--brown);display:inline-flex;align-items:center;gap:5px;padding-bottom:1px}
+.tiny{font:italic 8.5px/1.3 'Libre Caslon Text',serif;color:var(--brown-2);padding-top:4px;flex:none}
+.n{font:600 9px 'Jost',sans-serif;color:var(--brown-2);padding-bottom:3px;flex:none}
+.tr{display:grid;grid-template-columns:14px 1fr 160px 30px;gap:10px;flex:1 1 0;min-height:22px;align-items:end}
+.tr .ln{height:100%;min-height:0}
+.tr.th{flex:none;min-height:0;padding-top:5px}
+.tr.th span{font:500 7.4px 'Jost',sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--brown-2)}
+.tr .c{display:flex;justify-content:center;padding-bottom:2px}
+.gt{display:grid;grid-template-columns:10px 1fr auto 1fr;gap:6px;flex:1 1 0;min-height:21px;align-items:end}
+.gt .ln{height:100%;min-height:0}
+.bc{font:italic 9px 'Libre Caslon Text',serif;color:var(--brown-2);padding-bottom:3px}
+.fx{display:flex;gap:12px;flex:1;min-height:0;padding-top:6px}
+.fx .dot{width:58px;height:58px;flex:none;align-self:center}
+.fx-r{flex:1;display:flex;flex-direction:column;min-width:0}
+.hab{display:flex;justify-content:space-between;gap:6px;padding:8px 0 4px;flex:none}
+.hb{display:flex;flex-direction:column;align-items:center;gap:3px;font:600 8px 'Jost',sans-serif;color:var(--brown-2);flex:1;border:1px solid var(--pline);border-radius:6px;padding:4px 0 2px}
+.hb .cb{width:12px;height:12px;margin:0}
+.unit{font:400 8px 'Jost',sans-serif;color:var(--brown-2);padding-bottom:3px}
+.w3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;flex:1;min-height:0;padding-top:6px}
+.w3c{display:flex;flex-direction:column;min-height:0}
+.w3h{font:500 8px 'Jost',sans-serif;letter-spacing:.2em;text-transform:uppercase;text-align:center;background:var(--bg);border-radius:4px;padding:4px 0;flex:none}
+.w3c.cm{--bg:var(--m-bg)} .w3c.ca{--bg:var(--a-bg)} .w3c.ce{--bg:var(--e-bg)}
+.ga{display:grid;grid-template-columns:100px repeat(3,1fr);gap:8px;flex:1 1 0;min-height:20px;align-items:end}
+.ga .ln{height:100%;min-height:0}
+.gal{font:700 9.5px 'Libre Caslon Text',serif;padding-bottom:3px}
+.bank{display:flex;flex-wrap:wrap;gap:4px 10px;font:400 8.6px 'Jost',sans-serif;color:var(--brown-2);padding:5px 0 2px;flex:none}
+.bank span{border-bottom:1px dotted var(--pline)}
+.chk2{display:grid;grid-template-columns:1fr 1fr;column-gap:12px;flex:1;min-height:0}
+.chk2 .ln{min-height:20px}
+.frame{flex:1;margin-top:7px;border:1.5px dashed var(--pline);border-radius:8px;display:grid;place-items:center;font-style:italic;font-size:10px;color:var(--brown-2)}
+
+/* feature page */
+.fb{gap:10px}
+.ft-intro{display:grid;grid-template-columns:250px 1fr;gap:22px;flex:none;padding-top:2px}
+.ft-k{font-style:italic;color:var(--gold);font-size:13px}
+.ft-name{font-weight:700;font-size:26px;line-height:1.05;margin-top:3px}
+.ft-role{font:500 9px 'Jost',sans-serif;letter-spacing:.18em;text-transform:uppercase;color:var(--brown-2);margin-top:6px}
+.ft-method{font-style:italic;font-size:16px;margin-top:10px;border-left:3px solid var(--gold);padding-left:9px;line-height:1.25}
+.ft-how{margin:0;padding:0 0 0 18px;font-size:12.4px;line-height:1.45;color:var(--brown)}
+.ft-how li{margin-bottom:5px;padding-left:2px}
+.ft-how li::marker{font:600 10px 'Jost',sans-serif;color:var(--gold)}
+.ft-why{margin:0;font-size:11.6px;line-height:1.45;background:var(--m-bg);border-radius:8px;padding:8px 12px;flex:none}
+.ft-why b{font-weight:700}
+.ft-fields{flex:1;min-height:0;display:flex;flex-direction:column;gap:10px}
+.ff{display:flex;flex-direction:column;min-height:0;border:1px solid var(--pline);border-radius:9px;background:#FFFDF8;padding:7px 12px 8px}
+.ff-l{font-weight:700;font-size:11px;letter-spacing:.07em;text-transform:uppercase;flex:none;padding-bottom:2px}
+.ff-b{flex:1;display:flex;flex-direction:column;min-height:0}
+.ff-box{flex:1;min-height:30px}
+.ff-pair{display:flex;gap:10px;min-height:0}
+.ff-pair>.ff{flex:1 1 0;min-width:0}
+.ff-inline{flex:none;font:400 10px 'Jost',sans-serif;letter-spacing:.04em;display:flex;gap:18px;flex-wrap:wrap;align-items:flex-end;padding:2px 2px 0}
+.blank{display:inline-block;width:110px;border-bottom:1px solid var(--brown-2);margin-left:4px}
+.blank.s{width:54px}
+.cols{display:grid;gap:0 12px;flex:1;min-height:0;grid-auto-rows:minmax(18px,1fr)}
+.cols .ch{font:500 7.6px 'Jost',sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--brown-2);align-self:end;padding-bottom:2px;border-bottom:1px solid var(--brown-2)}
+.cols .ln{min-height:0}
+.vgrid{display:grid;grid-template-columns:100px repeat(7,1fr);flex:1;min-height:0;font:400 8.5px 'Jost',sans-serif;grid-auto-rows:1fr;border-top:1px solid var(--pline);border-left:1px solid var(--pline)}
+.vgrid span{border-right:1px solid var(--pline);border-bottom:1px solid var(--pline);display:flex;align-items:center;padding:0 6px;min-height:0;overflow:hidden}
+.vgrid .vh{font-weight:600;letter-spacing:.1em;justify-content:center;background:var(--m-bg)}
+.tri{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;flex:1;min-height:0}
+.tally{display:grid;grid-template-columns:repeat(15,1fr);gap:5px;flex:1;min-height:0;padding-top:4px}
+.tally span{border:1px solid var(--pline);border-radius:4px;display:flex;flex-direction:column;align-items:center;justify-content:space-between;font:500 7.5px 'Jost',sans-serif;padding:3px 0}
+.cheque{flex:none;height:150px;border:1.5px solid var(--brown);border-radius:6px;background:repeating-linear-gradient(135deg,#FBF3E3 0 6px,#F7EEDB 6px 12px);padding:14px 18px;display:grid;grid-template-columns:1fr 160px;grid-template-rows:auto 1fr auto;gap:8px 20px;font:400 10px 'Jost',sans-serif;letter-spacing:.06em}
+.cheque .bank-n{font:700 13px 'Libre Caslon Text',serif;letter-spacing:.06em}
+.cheque .amt{border:1px solid var(--brown);border-radius:4px;display:flex;align-items:center;padding:0 8px;font-weight:600;height:30px}
+.cheque .cl{display:flex;flex-direction:column;justify-content:space-around}
+.cheque .cl div{display:flex;align-items:flex-end;gap:6px}
+.cheque .cl i{flex:1;border-bottom:1px solid var(--brown-2);height:14px;font-style:normal}
+.cheque .sig{grid-column:2;border-top:1px solid var(--brown);text-align:center;padding-top:3px;font-size:8.5px}
+.coupon{flex:none;border-top:1.5px dashed var(--gold);padding-top:10px;display:grid;grid-template-columns:auto 1fr 64px;gap:12px;align-items:center;font-size:11px;line-height:1.4;position:relative}
+.coupon .sc{font-size:15px;color:var(--gold);position:absolute;top:-12px;left:-4px;background:var(--cream);padding:0 4px}
+.coupon .qr{width:64px;height:64px;border:1.5px dashed var(--brown-2);border-radius:6px;display:grid;place-items:center;font:600 9px 'Jost',sans-serif;letter-spacing:.2em;color:var(--brown-2)}
+.coupon .lead{font-weight:700}
+
+/* year sheet */
+.yearsheet{width:1120px;background:var(--cream);color:var(--brown);border-radius:3px;padding:34px 40px 30px;font-family:'Libre Caslon Text',Georgia,serif;box-shadow:0 30px 60px -20px rgba(0,0,0,.55)}
+.ys-h{display:flex;justify-content:space-between;align-items:flex-end;border-bottom:1px solid var(--gold);padding-bottom:12px;gap:30px}
+.ys-h h2{margin:0;font-size:28px}
+.ys-h p{margin:6px 0 0;font-size:13px;line-height:1.5;max-width:62ch;color:var(--brown-2)}
+.ys-count{font:500 12px/1.5 'Jost',sans-serif;text-align:right;white-space:nowrap}
+.ys-count b{font:700 26px 'Libre Caslon Text',serif;display:block}
+.yr{display:grid;grid-template-columns:40px 1fr 230px;gap:12px;align-items:center;padding:4px 0}
+.ym{font:600 11px 'Jost',sans-serif;letter-spacing:.1em}
+.ycells{display:grid;grid-template-columns:repeat(31,1fr);gap:3px}
+.yc{height:20px;border-radius:3px;background:#EFE6D4;display:grid;place-items:center;font:700 9px 'Libre Caslon Text',serif;color:#fff}
+.yc.sun{background:#E3D5BB}
+.yc.fresh{box-shadow:inset 3px 0 0 var(--gold)}
+.yc.feat{background:var(--brown)}
+.yc.nil{background:transparent}
+.yf{font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.yf i{color:var(--brown-2)}
+.ys-grid{margin-top:16px}
+.ys-legend{display:flex;gap:22px;font:400 11.5px 'Jost',sans-serif;margin-top:14px;color:var(--brown-2);flex-wrap:wrap}
+.ys-legend span{display:inline-flex;align-items:center;gap:6px}
+.ys-legend i{width:14px;height:14px;border-radius:3px;display:inline-block;background:#EFE6D4}
+.ys-order{margin-top:22px;border-top:1px solid var(--pline);padding-top:14px}
+.ys-order h3{margin:0 0 8px;font-size:15px}
+.ys-order ol{margin:0;padding-left:20px;columns:2;column-gap:40px;font-size:12.5px;line-height:1.55}
+.ys-order li{break-inside:avoid;margin-bottom:4px}
+
+/* ---------- review panel ---------- */
+.panel{background:var(--paper);display:flex;flex-direction:column;min-height:0;border-left:1px solid #0E1320}
+.ptabs{display:flex;gap:2px;padding:10px 16px 0;border-bottom:1px solid var(--rule);background:var(--paper-2);flex:none}
+.ptabs button{border:0;background:none;padding:10px 12px 11px;font-size:14px;font-weight:600;color:var(--muted);border-bottom:2px solid transparent;margin-bottom:-1px}
+.ptabs button[aria-selected=true]{color:var(--ink);border-color:var(--gold)}
+.ptabs .cnt{font-weight:500;color:var(--muted);margin-left:3px}
+.pscroll{flex:1;overflow:auto;min-height:0}
+.pfoot{display:flex;gap:8px;flex-wrap:wrap;padding:12px 16px;border-top:1px solid var(--rule);background:var(--paper-2);flex:none}
+.intro{padding:16px 18px 4px;margin:0;font-size:13.5px;color:var(--muted);max-width:60ch}
+.meter{padding:14px 18px 16px;border-bottom:1px solid var(--rule)}
+.m-top{display:flex;justify-content:space-between;align-items:baseline;font-size:13px;color:var(--muted)}
+.m-top b{font:700 20px 'Libre Caslon Text',serif;color:var(--ink)}
+.m-bar{height:8px;background:#DDE2EA;border-radius:4px;margin:6px 0 7px;position:relative;overflow:hidden}
+.m-bar i{position:absolute;inset:0 auto 0 0;background:var(--gold);border-radius:4px;transition:width .35s}
+.m-bar.over i{background:#B5523B}
+.m-msg{margin:0;font-size:13px}
+.m-msg.over{color:#9A3F2B}
+.mix{display:flex;gap:6px 14px;flex-wrap:wrap;margin-top:10px;font-size:12.5px;color:var(--muted)}
+.mix b{color:var(--ink);font-weight:600}
+details.why-book{border-bottom:1px solid var(--rule)}
+details.why-book>summary,details.legend>summary{padding:13px 18px;font-weight:600;font-size:14px;cursor:pointer;list-style-position:inside}
+.wb{padding:0 18px 14px}
+.wb h4{font:700 14px 'Libre Caslon Text',serif;margin:10px 0 3px}
+.wb p{margin:0 0 4px;font-size:13.2px;line-height:1.5}
+.wb ul.links{margin-left:0}
+details.legend{border-bottom:1px solid var(--rule)}
+.legend dl{margin:0;padding:0 18px 14px;display:grid;grid-template-columns:auto 1fr;gap:6px 12px;font-size:13px;align-items:center}
+.legend dd{margin:0;color:var(--muted)}
+h2.sec{font:700 18px/1.2 'Libre Caslon Text',serif;margin:0;padding:22px 18px 2px}
+.sec-sub{padding:0 18px 8px;font-size:12.8px;color:var(--muted);margin:0}
+.list{list-style:none;margin:0;padding:0;border-top:1px solid var(--rule);min-height:40px}
+.list.drop{background:#E6ECF5}
+.row{position:relative;padding:14px 16px 14px 22px;border-bottom:1px solid var(--rule);background:var(--paper)}
+.row::before{content:'';position:absolute;left:8px;top:14px;bottom:14px;width:4px;border-radius:2px;background:var(--tc)}
+.row.hl,.row:hover{background:#F8F9FB}
+.row.flash{animation:flash 1.2s ease-out}
+@keyframes flash{0%{background:#FBEBC9}100%{background:var(--paper)}}
+.row.dragging{opacity:.45}
+.row.drop-before{box-shadow:inset 0 3px 0 var(--gold)}
+.row.drop-after{box-shadow:inset 0 -3px 0 var(--gold)}
+.row-top{display:flex;gap:10px;align-items:flex-start}
+.num{font:600 12px 'Hanken Grotesk',sans-serif;color:var(--muted);width:16px;padding-top:3px;flex:none}
+.rt{flex:1;min-width:0}
+.rt h3{margin:0;font:700 16px/1.25 'Libre Caslon Text',serif}
+.origin{display:block;font-size:12.5px;color:var(--muted);margin-top:2px}
+.acts{display:flex;gap:4px;flex:none}
+.ib{width:28px;height:28px;border:1px solid var(--rule);background:#fff;border-radius:7px;display:grid;place-items:center;padding:0}
+.ib:disabled{opacity:.35;cursor:default}
+.ib svg{width:14px;height:14px}
+.tb{border:1px solid var(--rule);background:#fff;border-radius:7px;padding:5px 10px;font-size:12.5px;font-weight:600;white-space:nowrap}
+.tb:hover,.ib:not(:disabled):hover{border-color:#9AA3B3}
+.tb.add{background:var(--ink);color:#fff;border-color:var(--ink)}
+.tb.add:hover{background:#2F3A52}
+.why{margin:8px 0 0 26px;font-size:13.6px;line-height:1.5;max-width:62ch}
+.benched{margin:7px 0 0 26px;font-size:13px;line-height:1.45;color:#5D4A2C;background:#F6EEDF;border-radius:6px;padding:7px 10px}
+.meta{margin:9px 0 0 26px;display:flex;flex-wrap:wrap;gap:5px 14px;font-size:12.3px;color:var(--muted);align-items:center}
+.tchip{display:inline-flex;align-items:center;gap:5px}
+.tchip svg{width:13px;height:13px;color:var(--tc)}
+.ev{display:inline-flex;align-items:center;gap:6px;color:var(--ink)}
+.bars{display:inline-flex;gap:2px}
+.bars i{width:5px;height:11px;border-radius:1px;background:#CBD1DB}
+.bars i.on{background:var(--ink)}
+ul.links{list-style:none;margin:8px 0 0 26px;padding:0;display:flex;flex-direction:column;gap:3px;font-size:12.6px;line-height:1.35}
+ul.links a{text-underline-offset:2px}
+details.more{margin:8px 0 0 26px;font-size:12.8px}
+details.more>summary{cursor:pointer;color:var(--muted);font-weight:500}
+.caveat{margin:6px 0;line-height:1.45;color:#3E4658}
+details.more textarea{width:100%;margin-top:6px;border:1px solid var(--rule);border-radius:7px;padding:7px 9px;font-size:13px;resize:vertical;background:#fff}
+.flag{display:inline-flex;gap:6px;align-items:center;margin-top:5px;cursor:pointer;color:var(--muted)}
+.row.flagged .rt h3::after{content:'Flagged';font:600 10.5px 'Hanken Grotesk',sans-serif;color:#8A5A12;background:#F7E5C2;border-radius:4px;padding:2px 6px;margin-left:8px;vertical-align:3px}
+.srow{display:grid;grid-template-columns:44px 1fr;gap:12px;padding:16px 16px 16px 18px;border-bottom:1px solid var(--rule)}
+.srow.active{background:#F7F1E4}
+.sdate{text-align:center;line-height:1.1;padding-top:2px}
+.sdate b{display:block;font:700 22px 'Libre Caslon Text',serif}
+.sdate span{font-size:12px;color:var(--muted)}
+.srow .why,.srow .meta,.srow ul.links{margin-left:0}
+.smethod{margin:6px 0 0;font:italic 15px 'Libre Caslon Text',serif}
+.sacts{display:flex;gap:8px;margin-top:10px;align-items:center;flex-wrap:wrap}
+.sacts select{border:1px solid var(--rule);border-radius:7px;padding:5px 8px;font-size:12.5px;background:#fff;max-width:100%}
+.toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,20px);background:var(--ink);color:#fff;padding:10px 14px;border-radius:10px;font-size:13.5px;box-shadow:0 10px 30px rgba(0,0,0,.3);opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;display:flex;gap:14px;align-items:center;max-width:min(560px,92vw);z-index:20}
+.toast.show{opacity:1;transform:translate(-50%,0);pointer-events:auto}
+.toast button{background:none;border:1px solid rgba(255,255,255,.4);color:#fff;border-radius:6px;padding:4px 9px;font-size:12.5px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+
+@media (max-width:1000px){
+  .app{display:block;height:auto}
+  .stage{min-height:0}
+  .canvas{flex:none;overflow:visible}
+  .panel{border-left:0;border-top:1px solid #0E1320}
+  .pscroll{overflow:visible}
+  .views{margin-left:0}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+@media print{
+  @page{size:A4;margin:0}
+  html,body{background:#fff;height:auto}
+  .panel,.bar,.subbar,.toast{display:none!important}
+  .app{display:block;height:auto}
+  .stage{background:none}
+  .canvas{padding:0;overflow:visible;display:block}
+  .sheets-wrap{width:auto!important;height:auto!important;margin:0}
+  .sheets{position:static;transform:none!important;display:block}
+  .page{box-shadow:none;border-radius:0;break-after:page;margin:0}
+  .yearsheet{box-shadow:none;width:100%;zoom:.7}
+  .sg.hl{box-shadow:none}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+</style>
+</head>
+<body>
+<div class="app">
+  <main class="stage" aria-label="Page preview">
+    <header class="bar">
+      <div class="brand">
+        <h1>My Vision Book 2027</h1>
+        <p>Layout proposal for client review, draft 1</p>
+      </div>
+      <nav class="views" role="tablist" aria-label="Preview">
+        <button role="tab" data-view="daily" aria-selected="true">Daily page</button>
+        <button role="tab" data-view="sunday" aria-selected="false">Feature Sunday</button>
+        <button role="tab" data-view="year" aria-selected="false">Year map</button>
+      </nav>
+      <div class="tools">
+        <label class="switch"><input type="checkbox" id="sampleToggle"> Filled-in example</label>
+        <button class="btn" id="printBtn">Print this view</button>
+      </div>
+    </header>
+    <div class="subbar" id="subbar"></div>
+    <div class="canvas" id="canvas"><div class="sheets-wrap" id="sheetsWrap"><div class="sheets" id="sheets"></div></div></div>
+  </main>
+
+  <aside class="panel" aria-label="Research and decisions">
+    <div class="ptabs" role="tablist" aria-label="Panel">
+      <button role="tab" data-tab="daily" aria-selected="true">Daily methods<span class="cnt" id="cntDaily"></span></button>
+      <button role="tab" data-tab="sundays" aria-selected="false">Feature Sundays<span class="cnt">12</span></button>
+    </div>
+    <div class="pscroll" id="pscroll">
+      <section id="tab-daily">
+        <p class="intro">The page on the left is built from the methods listed under “On the page”, in that order. Remove, add or drag a method and the page re-flows to fit A4.</p>
+        <div class="meter" id="meter"></div>
+        <details class="why-book" open>
+          <summary>Why the book is built this way</summary>
+          <div class="wb" id="whyBook"></div>
+        </details>
+        <details class="legend">
+          <summary>How evidence is graded</summary>
+          <dl id="legend"></dl>
+        </details>
+        <h2 class="sec">On the page</h2>
+        <p class="sec-sub">Drag to reorder, or use the arrows. Order on the page follows this list.</p>
+        <ol class="list" id="inList" aria-label="Methods on the page"></ol>
+        <h2 class="sec">Considered, not on the page</h2>
+        <p class="sec-sub">Each one was looked at and left out for a reason. Add one to see what it costs the page.</p>
+        <ul class="list" id="benchList" aria-label="Methods considered but not on the page"></ul>
+      </section>
+      <section id="tab-sundays" hidden>
+        <p class="intro">On the first Sunday of each month the daily page is swapped for someone else's method. Readers who like it can pre-order a full year of that method from the coupon at the bottom of the page.</p>
+        <h2 class="sec">The twelve detours</h2>
+        <p class="sec-sub">Chosen to span professions. Preview any page, or swap in an alternate below.</p>
+        <ol class="list" id="sunList" aria-label="Feature Sundays"></ol>
+        <h2 class="sec">Also considered for Sundays</h2>
+        <p class="sec-sub">Swap one into a month; the person it replaces moves down here.</p>
+        <ul class="list" id="altList" aria-label="Alternate feature methods"></ul>
+      </section>
+    </div>
+    <div class="pfoot">
+      <button class="btn" id="copySummary">Copy decision summary</button>
+      <button class="btn" id="copyLink">Copy link to this layout</button>
+      <button class="btn ghost" id="resetBtn">Reset to proposal</button>
+    </div>
+  </aside>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<noscript><p style="color:#fff;padding:20px">This proposal needs JavaScript to draw the pages.</p></noscript>
+
+<script>
+(() => {
+'use strict';
+const YEAR = 2027, BODY_H = 913, GAP = 12;
+const MONTHS = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+const MON3 = MONTHS.map(m => m.slice(0,3));
+const WD = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* ---------------- evidence + time ---------------- */
+const EV = {
+  strong:   {n:4, label:'Strong',    desc:'A meta-analysis or several randomized trials support it.'},
+  moderate: {n:3, label:'Moderate',  desc:'At least one solid controlled study, or strong evidence for its main ingredient.'},
+  emerging: {n:2, label:'Emerging',  desc:'Small, unreviewed or indirect studies only.'},
+  anecdotal:{n:1, label:'Anecdotal', desc:'Practitioner stories; no controlled tests found.'}
+};
+const TIME = {morning:{label:'Morning',rank:0}, midday:{label:'Midday',rank:1}, anytime:{label:'Any time',rank:1.5}, evening:{label:'Evening',rank:2}};
+const ICON = {
+  morning:'<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1.5 12h13M4.4 12a3.6 3.6 0 0 1 7.2 0M8 3.8v2.1M3.4 6.3l1.4 1.4M12.6 6.3l-1.4 1.4" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>',
+  midday:'<svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="3" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M8 1.5v2M8 12.5v2M1.5 8h2M12.5 8h2M3.4 3.4l1.4 1.4M11.2 11.2l1.4 1.4M3.4 12.6l1.4-1.4M11.2 4.8l1.4-1.4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>',
+  evening:'<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M12.6 10.4A5.4 5.4 0 0 1 6.1 2.6a5.6 5.6 0 1 0 6.5 7.8z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg>',
+  anytime:'<svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="5.6" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M8 5v3.2l2.2 1.4" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>'
+};
+const UP = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 10l4-4 4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const DOWN = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const bars = n => `<span class="bars" aria-hidden="true">${[1,2,3,4].map(i => `<i class="${i <= n ? 'on' : ''}"></i>`).join('')}</span>`;
+
+/* ---------------- sources ---------------- */
+const L = {
+  hubTool:['Huberman Lab: Goals toolkit newsletter','https://www.hubermanlab.com/newsletter/toolkit-for-setting-achieving-goals'],
+  hubGoalsEp:['Huberman Lab: The science of setting and achieving goals','https://www.hubermanlab.com/episode/the-science-of-setting-and-achieving-goals'],
+  hubLight:['Huberman Lab: Using light for health','https://www.hubermanlab.com/newsletter/using-light-for-health'],
+  hubSleep:['Huberman Lab: Sleep toolkit episode','https://www.hubermanlab.com/episode/sleep-toolkit-tools-for-optimizing-sleep-and-sleep-wake-timing'],
+  locke:['Locke & Latham 2002, American Psychologist','https://doi.org/10.1037/0003-066X.57.9.705'],
+  pham:['Pham & Taylor 1999, PSPB: process vs outcome simulation','https://doi.org/10.1177/0146167299025002010'],
+  pascual:['Pascual-Leone et al. 1995, J. Neurophysiology: mental piano practice','https://doi.org/10.1152/jn.1995.74.3.1037'],
+  dispenza:['Dr Joe Dispenza, official site','https://drjoedispenza.com'],
+  wang:['Wang, Wang & Gai 2021, Frontiers: MCII meta-analysis','https://doi.org/10.3389/fpsyg.2021.565202'],
+  woop:['WOOP, Oettingen’s official site','https://woopmylife.org'],
+  oettMayer:['Oettingen & Mayer 2002, JPSP: positive fantasies','https://doi.org/10.1037/0022-3514.83.5.1198'],
+  kappes:['Kappes & Oettingen 2011, JESP: fantasies drain energy','https://doi.org/10.1016/j.jesp.2011.02.003'],
+  gollSheeran:['Gollwitzer & Sheeran 2006: implementation intentions meta-analysis','https://doi.org/10.1016/S0065-2601(06)38002-1'],
+  harkin:['Harkin et al. 2016, Psychological Bulletin: 138 studies','https://doi.org/10.1037/bul0000025'],
+  apaHarkin:['APA press release on Harkin et al.','https://www.apa.org/news/press/releases/2015/10/progress-goals'],
+  lally:['Lally et al. 2010, EJSP: how long habits take','https://doi.org/10.1002/ejsp.674'],
+  amabile:['Amabile & Kramer 2011, HBR: The power of small wins','https://hbr.org/2011/05/the-power-of-small-wins'],
+  seligman:['Seligman et al. 2005, American Psychologist','https://doi.org/10.1037/0003-066X.60.5.410'],
+  emmons:['Emmons & McCullough 2003, JPSP','https://doi.org/10.1037/0022-3514.84.2.377'],
+  lyubo:['APA Monitor: Lyubomirsky on gratitude frequency','https://www.apa.org/monitor/oct06/key'],
+  scullin:['Scullin et al. 2018, J. Exp. Psychology: General (PubMed)','https://pubmed.ncbi.nlm.nih.gov/29058942/'],
+  baylor:['Baylor University news on the sleep study','https://news.web.baylor.edu/news/story/2018/can-writing-your-dos-help-you-doze-baylor-study-suggests-jotting-down-tasks-can'],
+  cohen:['Cohen & Sherman 2014, Annual Review of Psychology','https://doi.org/10.1146/annurev-psych-010213-115137'],
+  wood:['Wood, Perunovic & Lee 2009, Psychological Science','https://doi.org/10.1111/j.1467-9280.2009.02370.x'],
+  tannen:['Tannenbaum & Cerasoli 2013, Human Factors: debrief meta-analysis','https://pubmed.ncbi.nlm.nih.gov/23516804/'],
+  ellis:['Ellis & Davidi 2005, J. Applied Psychology','https://doi.org/10.1037/0021-9010.90.5.857'],
+  seneca:['Modern Stoicism: Seneca’s evening review','https://modernstoicism.com/and-your-favourite-stoic-exercise-is-the-retrospective-evening-meditation/'],
+  king:['King 2001, PSPB: best possible self','https://doi.org/10.1177/0146167201277003'],
+  meev:['Meevissen et al. 2011, J. Behav. Ther. & Exp. Psychiatry','https://doi.org/10.1016/j.jbtep.2011.02.012'],
+  penne:['Pennebaker 1997, Psychological Science','https://doi.org/10.1111/j.1467-9280.1997.tb00403.x'],
+  lieber:['Lieberman et al. 2007, Psychological Science: affect labeling','https://doi.org/10.1111/j.1467-9280.2007.01916.x'],
+  hersh:['Hershfield et al. 2011, J. Marketing Research','https://doi.org/10.1509/jmkr.48.SPL.S23'],
+  breines:['Breines & Chen 2012, PSPB: self-compassion','https://doi.org/10.1177/0146167212445599'],
+  matthews:['Matthews: goals research summary (PDF, not peer reviewed)','https://www.dominican.edu/sites/default/files/2020-02/gailmatthews-harvard-goals-researchsummary.pdf'],
+  gollPublic:['Gollwitzer et al. 2009, Psych. Science: when intentions go public','https://doi.org/10.1111/j.1467-9280.2009.02336.x'],
+  weel:['Van der Weel & Van der Meer 2024, Frontiers: handwriting EEG','https://doi.org/10.3389/fpsyg.2023.1219945'],
+  pinet:['Pinet & Longcamp 2025: a critical commentary on it','https://doi.org/10.3389/fpsyg.2024.1517235'],
+  dai:['Dai, Milkman & Riis 2014, Management Science: fresh start effect','https://doi.org/10.1287/mnsc.2014.1901'],
+  franklin:['Franklin’s Autobiography: the virtue chart (Fordham)','https://sourcebooks.web.fordham.edu/mod/franklin-virtue.asp'],
+  lynchWiki:['Catching the Big Fish (Wikipedia)','https://en.wikipedia.org/wiki/Catching_the_Big_Fish'],
+  lynchMarg:['The Marginalian: Lynch on where ideas come from','https://www.themarginalian.org/2014/05/09/david-lynch-interview-ideas-creativity/'],
+  sio:['Sio & Ormerod 2009, Psych. Bulletin: incubation meta-analysis','https://doi.org/10.1037/a0014212'],
+  cameron:['TIME: Julia Cameron’s morning pages','https://time.com/4358877/morning-writing-routine/'],
+  phelps:['Globe and Mail: “watch the videotape” (from Duhigg)','https://www.theglobeandmail.com/life/health-and-fitness/health/conditions/how-good-habits-can-win-gold-medals/article549051/?page=2'],
+  driskell:['Driskell, Copper & Moran 1994, J. Applied Psych: mental practice','https://doi.org/10.1037/0021-9010.79.4.481'],
+  davinci:['NPR: Leonardo’s to-do list','https://www.npr.org/blogs/krulwich/2011/11/18/142467882/leonardos-to-do-list'],
+  gruber:['Gruber, Gelman & Ranganath 2014, Neuron: curiosity and memory','https://doi.org/10.1016/j.neuron.2014.08.060'],
+  qtOpen:['Open Culture 2026: Tarantino’s one-night “detest fest”','https://www.openculture.com/2026/03/how-quentin-tarantinos-one-night-detest-fest-changed-his-life.html'],
+  qtUp:['Upworthy: the “Quentin test”, from Joe Rogan','https://scoop.upworthy.com/tarantino-used-this-night-test-to-curb-excuses-and-change-his-life'],
+  feyn:['Cal Newport: the Feynman notebook method','https://calnewport.com/the-feynman-notebook-method/'],
+  roediger:['Roediger & Karpicke 2006, Psych. Science: retrieval practice','https://doi.org/10.1111/j.1467-9280.2006.01693.x'],
+  ferrissTed:['TED 2017: Tim Ferriss, define your fears','https://www.ted.com/talks/tim_ferriss_why_you_should_define_your_fears_instead_of_your_goals'],
+  ferrissBlog:['tim.blog: the fear-setting worksheet','https://tim.blog/2017/05/15/fear-setting/'],
+  gandhi:['mkgandhi.org: Gandhi’s day of silence','https://mkgandhi.org/gandhiji/12dayofsilence.php'],
+  gandhiDiary:['Hinduism Today: a secretary’s diary of Gandhi’s day','https://www.hinduismtoday.com/magazine/february-1997/1997-02-duty-s-tasks-diurnal-diary'],
+  tharp:['Forte Labs: Twyla Tharp’s box','https://fortelabs.com/blog/the-box-twyla-tharp-on-project-based-organizing/'],
+  masi:['Masicampo & Baumeister 2011, JPSP: plans quiet unfinished goals','https://doi.org/10.1037/a0024192'],
+  carrey:['Far Out: Carrey’s $10 million cheque (Oprah, 1997)','https://faroutmagazine.co.uk/jim-carrey-wrote-himself-10-million-cheque/'],
+  dalio:['Principles by Ray Dalio','https://www.principles.com'],
+  haynes:['Haynes et al. 2009, NEJM: the surgical checklist','https://doi.org/10.1056/NEJMsa0810119'],
+  darwin:['Darwin Online: complete works and autobiography','https://darwin-online.org.uk/'],
+  nickerson:['Nickerson 1998, Review of General Psych: confirmation bias','https://doi.org/10.1037/1089-2680.2.2.175'],
+  jobs:['Stanford: Steve Jobs’ 2005 commencement address','https://news.stanford.edu/stories/2005/06/youve-got-find-love-jobs-says'],
+  bujo:['Bullet Journal, official site','https://bulletjournal.com']
+};
+
+/* ---------------- page drawing helpers ---------------- */
+const S = () => state.sample;
+const hw = t => (S() && t) ? `<span class="hw">${esc(t)}</span>` : '';
+const ln = (lab, t, extra = '') => `<div class="ln">${lab ? `<span class="lab">${lab}</span>` : ''}${hw(t)}${extra}</div>`;
+const lns = (n, arr = []) => Array.from({length:n}, (_, i) => ln('', arr[i])).join('');
+const cb = on => `<span class="cb${S() && on ? ' on' : ''}"></span>`;
+const ring = (on, txt = '') => `<span class="ring${S() && on ? ' on' : ''}">${txt}</span>`;
+const opt = (label, on) => `<span class="opt">${ring(on)}${label}</span>`;
+const DOT = '<svg class="dot" viewBox="0 0 60 60" aria-hidden="true"><circle cx="30" cy="30" r="28" fill="none" stroke="#C9A877" stroke-width="1"/><circle cx="30" cy="30" r="18" fill="none" stroke="#C9A877" stroke-width=".8"/><circle cx="30" cy="30" r="5.5" fill="#3B2A1E"/></svg>';
+
+/* ---------------- daily methods ---------------- */
+const METHODS = [
+ {id:'vision', name:'Vision line', title:'My vision, today', time:'morning', size:'full', min:86,
+  origin:'Andrew Huberman (goals toolkit) · Locke & Latham',
+  why:'Rewriting the goal by hand each morning stops it fading like a sticky note nobody reads any more (Huberman’s “post-it fallacy”), and specific goals beat “do your best” across decades of goal-setting research.',
+  ev:'moderate',
+  caveat:'Daily rewriting itself hasn’t been tested head to head; the evidence is for goal specificity and for refreshing cues. It keeps the current book’s “write it every day” ritual in one line instead of thirty.',
+  links:[L.hubTool, L.locke],
+  prompt:'Write your one-year vision as if it is already true.',
+  body:() => lns(2, ['I run a calm, fully booked design studio and train four days a week.'])},
+
+ {id:'rehearsal', name:'Mental rehearsal', title:'Rehearse it', time:'morning', size:'half', min:168, lw:84,
+  origin:'Dr Joe Dispenza · tested by Pham & Taylor (UCLA)',
+  why:'Rehearsing the steps of the day, not just the result, raised study time and grades in a randomized trial, and mental piano practice alone reshaped the motor cortex: the testable core of Dispenza’s “live it before it happens”.',
+  ev:'strong',
+  caveat:'We keep the rehearsal and drop Dispenza’s healing and “quantum” claims, which lack controlled evidence. Picturing only the outcome did not help in the same trial.',
+  links:[L.pham, L.pascual, L.dispenza],
+  prompt:'60 seconds, eyes closed: play one moment going right.',
+  body:() => ln('The moment','10 am pitch, Anna Nagar office') + ln('Step by step','breathe, their problem first, 3 options') + ln('&nbsp;','then ask for the order, and stop talking') + ln('Feeling I bring','steady', `<span class="ct" style="margin-left:auto">${cb(true)} rehearsed</span>`)},
+
+ {id:'woop', name:'WOOP (mental contrasting)', title:'WOOP', time:'morning', size:'half', min:168, lw:70,
+  origin:'Gabriele Oettingen (NYU) · Peter Gollwitzer',
+  why:'Pairing a wish with its inner obstacle and an if-then plan improved goal attainment across 21 studies (15,907 people), while dreaming only of the outcome lowers effort.',
+  ev:'strong',
+  caveat:'The pooled effect is small to moderate (g ≈ 0.34) and may be smaller once publication bias is allowed for. It works best when the obstacle is inside you: a habit, a fear, a mood.',
+  links:[L.wang, L.woop, L.oettMayer],
+  prompt:'Your wish, the obstacle inside you, and an if-then plan.',
+  body:() => ln('Wish','Sign the studio’s first retainer client') + ln('Outcome','steady income, no rent panic') + ln('Obstacle','I avoid follow-up calls') + ln('If…','it’s 4 pm and I’m reaching for email,') + ln('…then I','call first, email after')},
+
+ {id:'priorities', name:'Top three, with a when and where', title:'Top three', time:'morning', size:'full', min:134,
+  origin:'Gollwitzer & Sheeran (94 studies) · Locke & Latham',
+  why:'Deciding when and where you’ll act (“at 9:30, at my desk, I…”) had a medium-to-large effect on follow-through across 94 studies, and three tasks is few enough to finish.',
+  ev:'strong',
+  caveat:'Three is a practical cap for a printed page, not a number from the research.',
+  links:[L.gollSheeran, L.locke],
+  prompt:'Three actions. Decide when and where now, so you don’t have to decide later.',
+  body:() => `<div class="tr th"><span></span><span>Action</span><span>When / where</span><span>Done</span></div>` +
+    [['Send revised deck to Kumar','9:30, at my desk',true],['Gym: legs','6 pm, Velachery',false],['Draft the Pongal creative','after lunch',true]]
+    .map((r,i) => `<div class="tr"><span class="n">${i+1}</span>${ln('',r[0])}${ln('',r[1])}<span class="c">${cb(r[2])}</span></div>`).join('')},
+
+ {id:'focus', name:'Midday reset', title:'Midday reset', time:'midday', size:'half', min:142, lw:70,
+  origin:'Andrew Huberman (visual target tool) · Harkin et al.',
+  why:'A 30–90 second gaze at a printed dot is Huberman’s cue for narrowing attention, and the “on track?” tick adds a second check-in; more frequent progress checks predicted more goal success.',
+  ev:'moderate',
+  caveat:'The focus-dot step rests on Huberman’s reading of visual-attention research and hasn’t been trialled as a journaling step. The check-in part is well supported.',
+  links:[L.hubTool, L.harkin],
+  prompt:'Gaze at the dot for 30–90 s, then look at the horizon.',
+  body:() => `<div class="fx">${DOT}<div class="fx-r"><div class="ln"><span class="lab">On track?</span>${opt('Yes')}${opt('Partly',1)}${opt('No')}</div>${ln('One change','emails after 5 pm, not before')}${ln('&nbsp;','')}</div></div>`},
+
+ {id:'tracker', name:'Habit tracker', title:'Habits', time:'anytime', size:'half', min:142, lw:40,
+  origin:'Harkin et al. (138 studies) · Lally et al. (UCL)',
+  why:'Progress that is physically recorded helps more (meta-analysis of 138 trials), and new habits took a median of 66 days to stick, so the tracker runs all year, not for 21 days.',
+  ev:'strong',
+  caveat:'Lally’s range was 18 to 254 days, and missing a single day didn’t derail habit formation. That line is printed on the page so a slip doesn’t end the streak mentally.',
+  links:[L.harkin, L.apaHarkin, L.lally],
+  prompt:'Tick today’s habits. Your five are listed on page 4.',
+  body:() => `<div class="hab">${[1,2,3,4,5].map(i => `<div class="hb">${i}${cb(i !== 4)}</div>`).join('')}</div>` +
+    `<div class="ln"><span class="lab">Sleep</span>${hw('7½')}<span class="unit">hours</span><span class="lab" style="margin-left:auto;min-width:0">Energy</span>${[1,2,3,4,5].map(i => ring(i===4, i)).join('')}</div>` +
+    ln('Note','') + `<div class="tiny">Missed a day? Carry on. One miss doesn’t undo a habit.</div>`},
+
+ {id:'win', name:'Today’s small win', title:'Today’s win', time:'evening', size:'half', min:120,
+  origin:'Teresa Amabile & Steven Kramer (Harvard)',
+  why:'In about 12,000 daily work-diary entries, progress on meaningful work was the top driver of good days; writing the win down makes that progress visible.',
+  ev:'moderate',
+  caveat:'This is a correlational diary study of workplaces; the benefit of writing the win down is inferred rather than tested.',
+  links:[L.amabile],
+  prompt:'Today I moved forward by…',
+  body:() => lns(3, ['Signed the retainer, after two follow-up calls!'])},
+
+ {id:'goodthings', name:'Three good things, and why', title:'Three good things', time:'evening', size:'half', min:120,
+  origin:'Martin Seligman (UPenn) · Emmons & McCullough',
+  why:'Writing three things that went well and why, for one week, lifted happiness for six months in a randomized trial; the “why” is what the current gratitude box lacks.',
+  ev:'strong',
+  caveat:'Gratitude goes stale when repeated mechanically: Lyubomirsky found once a week beat three times a week. Rotate the prompt wording through the year.',
+  links:[L.seligman, L.emmons, L.lyubo],
+  prompt:'Three things that went well, and why they happened.',
+  body:() => [['Amma’s call','I picked up, didn’t text'],['Pitch went well','rehearsed it at 7 am'],['Slept early','phone stayed outside']]
+    .map((r,i) => `<div class="gt"><span class="n">${i+1}</span>${ln('',r[0])}<span class="bc">because</span>${ln('',r[1])}</div>`).join('')},
+
+ {id:'offload', name:'Tomorrow, before bed', title:'Tomorrow, before bed', time:'evening', size:'half', min:146,
+  origin:'Michael Scullin (Baylor sleep lab)',
+  why:'Five minutes writing tomorrow’s specific to-dos got people to sleep about nine minutes faster than listing finished tasks, measured overnight in a sleep lab.',
+  ev:'moderate',
+  caveat:'One lab study of 57 healthy young adults. The more specific the list, the faster people fell asleep.',
+  links:[L.scullin, L.baylor],
+  prompt:'Specific tasks for tomorrow, then lights out.',
+  body:() => ['Invoice Kumar for deck v2','Book the 6 pm court','Call printer about A4 proofs','',''].map(t => `<div class="ln">${cb(false)}${hw(t)}</div>`).join('')},
+
+ {id:'values', name:'Values, not slogans', title:'A value I lived', time:'evening', size:'half', min:146, lw:72,
+  origin:'Geoffrey Cohen & David Sherman · Wood et al.',
+  why:'Writing about a value you acted on reduces stress and defensiveness, while “I am lovable”-style slogans made people with low self-esteem feel worse, so this replaces the current affirmation box.',
+  ev:'strong',
+  caveat:'Self-affirmation effects vary by setting and some replications are weaker. The backfire finding applies specifically to people with low self-esteem.',
+  links:[L.cohen, L.wood],
+  prompt:'Not a slogan: a value you actually lived today.',
+  body:() => ln('My value','honesty') + ln('I lived it when','I told the client the deadline') + ln('&nbsp;','was unrealistic, and why') + ln('&nbsp;','')},
+
+ /* ---- bench ---- */
+ {id:'review', name:'Yesterday’s review (after-action)', title:'Yesterday, reviewed', time:'morning', size:'full', min:118, lw:78,
+  origin:'US Army after-action review · Tannenbaum & Cerasoli · Seneca',
+  why:'Structured debriefs improved performance by about 25% (d = 0.67) across 46 samples, for individuals as much as teams: the best case for opening each day by fixing yesterday’s errors.',
+  ev:'strong',
+  benched:'WOOP’s obstacle line already looks for what gets in the way, and the page is full. It is trialled as the June feature (Seneca); if readers pre-order it, it replaces “Today’s win”.',
+  links:[L.tannen, L.ellis, L.seneca],
+  prompt:'Look back at yesterday before you plan today.',
+  body:() => ln('Went well','finished the deck a day early') + ln('Went wrong','scrolled till 1 am, skipped the gym') + ln('Today I’ll','leave the phone in the hall after 10') + ln('&nbsp;','')},
+
+ {id:'wishes', name:'10 wishes, three times a day (current v1)', title:'Ten wishes, three times', time:'anytime', size:'full', min:330,
+  origin:'Current My Vision Book · close to the viral “369 method”',
+  why:'Repetition keeps wishes in mind, but this is pure positive fantasy, which Oettingen’s studies link to lower effort and worse outcomes.',
+  ev:'anecdotal',
+  benched:'It uses most of the page for one technique with no controlled support. Add it back to see what it costs everything else.',
+  links:[L.oettMayer, L.kappes],
+  prompt:'Write your ten wishes this morning, afternoon and evening.',
+  body:() => `<div class="w3">${['Morning','Afternoon','Evening'].map((c,ci) => `<div class="w3c ${['cm','ca','ce'][ci]}"><div class="w3h">${c}</div>${Array.from({length:10}, (_,i) => `<div class="ln"><span class="n">${String(i+1).padStart(2,'0')}</span>${hw(i < 2 ? ['A home with a garden','Studio with five clients'][i] : '')}</div>`).join('')}</div>`).join('')}</div>`},
+
+ {id:'goalAreas', name:'Five life areas, three times a day (current v2)', title:'My life areas', time:'anytime', size:'full', min:300,
+  origin:'Current My Vision Book (v2)',
+  why:'Writing five life areas three times a day spreads attention thin; Huberman’s goal-setting review recommends one or two major goals a year, because chasing many at once tends to sink them all.',
+  ev:'anecdotal',
+  benched:'Life areas work better as a one-time map at the front of the book that feeds the daily vision line.',
+  links:[L.hubGoalsEp, L.hubTool],
+  prompt:'Two goals per area; write each one morning, afternoon and evening.',
+  body:() => ['Financial','Health','Family','Career / business','Travel'].flatMap(a => [a,'']).map(a => `<div class="ga"><span class="gal">${a}</span>${['Morning','Afternoon','Evening'].map(x => `<div class="ln"><span class="lab">${x}</span></div>`).join('')}</div>`).join('')},
+
+ {id:'bps', name:'Best possible self', title:'Best possible self', time:'anytime', size:'full', min:110,
+  origin:'Laura King (2001) · Meevissen et al. (2011)',
+  why:'Writing about your best possible future self for 20 minutes on four days improved well-being, and two weeks of it raised optimism in a later trial.',
+  ev:'strong',
+  benched:'It works as a longer front-of-book exercise, refreshed each quarter, rather than a two-line daily box.',
+  links:[L.king, L.meev],
+  prompt:'Everything went as well as it could. It’s one year from now: describe an ordinary day.',
+  body:() => lns(4, ['It’s Dec 2027. I wake at 6, walk to the studio, three desks, all busy…'])},
+
+ {id:'expressive', name:'Hard-day writing', title:'Hard-day page', time:'anytime', size:'full', min:120,
+  origin:'James Pennebaker (UT Austin)',
+  why:'Writing 15–20 minutes about a difficult experience on three or four days led to fewer doctor visits and better health markers in Pennebaker’s studies.',
+  ev:'strong',
+  benched:'It’s a when-you-need-it tool, better as blank “hard day” pages at the back of the book than a daily box.',
+  links:[L.penne],
+  prompt:'Only on hard days. Fifteen minutes, honest, for nobody else’s eyes.',
+  body:() => lns(5)},
+
+ {id:'affect', name:'Name the feeling', title:'Name the feeling', time:'midday', size:'half', min:100, lw:96,
+  origin:'Matthew Lieberman (UCLA)',
+  why:'Putting a feeling into words dampened the amygdala’s response in an fMRI study; a one-word check-in is the cheapest calming tool in the set.',
+  ev:'moderate',
+  benched:'The one-word feeling inside “Mental rehearsal” already covers part of this.',
+  links:[L.lieber],
+  prompt:'Name it precisely. The word matters more than the mood.',
+  body:() => ln('Right now I feel','restless, then relieved') + `<div class="bank">${['calm','tense','hopeful','flat','proud','anxious','grateful','restless','tired'].map(w => `<span>${w}</span>`).join('')}</div>` + ln('&nbsp;','')},
+
+ {id:'futureSelf', name:'A note from future me', title:'From future me', time:'evening', size:'half', min:104, lw:52,
+  origin:'Hal Hershfield (UCLA Anderson)',
+  why:'People who saw aged images of themselves put more money toward retirement; feeling close to your future self shifts today’s choices.',
+  ev:'moderate',
+  benched:'Stronger as a quarterly letter than a daily line.',
+  links:[L.hersh],
+  prompt:'A short note to you, from you, one year from now.',
+  body:() => ln('Dear me,','keep calling clients back. It worked.') + ln('&nbsp;','') + ln('&nbsp;','')},
+
+ {id:'foundations', name:'Daily foundations', title:'Foundations', time:'morning', size:'half', min:104,
+  origin:'Andrew Huberman (light and sleep toolkits)',
+  why:'Morning daylight sets the body clock for that night’s sleep; Huberman ranks it among his top five daily levers with sleep, movement, nutrition and relationships.',
+  ev:'moderate',
+  benched:'Sleep and movement already sit in the habit tracker. Promote this if the client wants a stronger health angle.',
+  links:[L.hubLight, L.hubSleep],
+  prompt:'The basics that make the rest of the page work.',
+  body:() => `<div class="chk2">${[['Daylight in the first hour',1],['Moved 30 minutes',1],['Screens down before bed',0],['Water before coffee',1]].map(([t,on]) => `<div class="ln"><span class="ct">${cb(on)}${t}</span></div>`).join('')}</div>` + ln('Woke at','6:10')},
+
+ {id:'compassion', name:'If I slipped', title:'If I slipped', time:'evening', size:'half', min:100,
+  origin:'Juliana Breines & Serena Chen (UC Berkeley)',
+  why:'After recalling a failure, people prompted to be kind to themselves studied longer for a retest than those given a self-esteem boost.',
+  ev:'moderate',
+  benched:'Could merge into the evening review if that gets promoted.',
+  links:[L.breines],
+  prompt:'What would you tell a friend who slipped the way you did?',
+  body:() => lns(3, ['Rest. Start again tomorrow. One bad day isn’t a pattern.'])},
+
+ {id:'board', name:'Vision image', title:'My picture', time:'anytime', size:'half', min:140,
+  origin:'Vision boards · “reticular activating system” claims',
+  why:'Popular but thin: outcome-only imagery didn’t help in Pham & Taylor’s trial, and the “reticular activating system filter” story is a pop-science stretch.',
+  ev:'anecdotal',
+  benched:'One vision-collage spread in the front matter keeps the visual appeal without using daily space.',
+  links:[L.pham, L.kappes],
+  prompt:'Paste or sketch the picture you’re working toward.',
+  body:() => `<div class="frame">${S() ? '<span class="hw">sketch: studio window, plants, three desks</span>' : 'picture or sketch'}</div>`},
+
+ {id:'accountability', name:'Weekly report to a friend', title:'Weekly check-in', time:'anytime', size:'full', min:80, lw:74,
+  origin:'Gail Matthews (Dominican University) · Gollwitzer et al.',
+  why:'Matthews’ small study found written goals plus weekly updates to a friend worked best, but it wasn’t peer reviewed and is the source of the shaky “42% more likely” figure.',
+  ev:'emerging',
+  benched:'Weak evidence, and announcing identity goals publicly can reduce effort (Gollwitzer 2009). Useful weekly, not daily.',
+  links:[L.matthews, L.gollPublic],
+  prompt:'Once a week: share progress with one person you trust.',
+  body:() => `<div class="ln"><span class="lab">Shared with</span>${hw('Karthik')}<span class="ct" style="margin-left:auto">${cb(true)} sent</span></div>` + ln('I reported','')}
+];
+const M = Object.fromEntries(METHODS.map(m => [m.id, m]));
+
+const BOOK_WHY = [
+  {h:'Three touchpoints a day', p:'Keeps the current book’s morning, afternoon and evening rhythm. Huberman points to attention peaks roughly 30 minutes, 3 hours and 11 hours after waking, and more frequent progress checks predicted more goal success.', links:[L.hubTool, L.harkin]},
+  {h:'Printed and handwritten', p:'Progress monitoring worked best when it was physically recorded, and handwriting produced far richer brain connectivity than typing in a 2024 EEG study. Critics note that isn’t yet proof of better learning.', links:[L.harkin, L.weel, L.pinet]},
+  {h:'A new method one Sunday a month', p:'New months and weeks act as “fresh starts” that measurably lift goal pursuit, and changing the exercise guards against the staleness that made thrice-weekly gratitude weaker than weekly.', links:[L.dai, L.lyubo]}
+];
+
+/* ---------------- feature Sundays ---------------- */
+const FEATURES = [
+ {id:'franklin', name:'Benjamin Franklin', short:'Franklin', role:'Statesman, printer and scientist', method:'The virtue scorecard', ev:'moderate',
+  why:'Franklin’s weekly chart is an early habit tracker, and modern meta-analysis finds that physically recording progress strengthens goal attainment.',
+  how:['Pick one virtue for the week; Franklin worked through thirteen, one at a time.','Morning: answer “What good shall I do this day?”','Night: mark a dot for each slip, then answer “What good have I done today?”'],
+  edition:'The Franklin Edition', links:[L.franklin, L.harkin],
+  fields:[{t:'pair', items:[{t:'box', label:'Morning: what good shall I do this day?'},{t:'box', label:'Evening: what good have I done today?'}], flex:1},
+          {t:'grid', label:'This week’s scorecard (a dot for each slip)', flex:3}]},
+ {id:'lynch', name:'David Lynch', short:'Lynch', role:'Filmmaker and painter', method:'Catching the big fish', ev:'moderate',
+  why:'Stepping away before you write mirrors the incubation effect: breaks from a problem reliably improved creative problem-solving in a meta-analysis of over a hundred studies.',
+  how:['Sit still for twenty minutes; Lynch meditated twice a day for decades.','Then write every idea fragment that surfaces, without judging any of it.','Circle the one you love. Lynch said desire is the bait that pulls more in.'],
+  edition:'The Lynch Edition', links:[L.lynchWiki, L.lynchMarg, L.sio],
+  fields:[{t:'inline', html:'Stillness from <span class="blank s"></span> to <span class="blank s"></span>'},
+          {t:'lines', label:'Fragments I caught', n:11, flex:3},
+          {t:'box', label:'The one I love, and what it pulled in', flex:1.4}]},
+ {id:'cameron', name:'Julia Cameron', short:'Cameron', role:'Writer and creativity teacher', method:'Morning pages', ev:'emerging',
+  why:'Free writing by hand overlaps with expressive-writing research on processing thoughts; the three-page ritual itself hasn’t been trialled.',
+  how:['First thing on waking, before you touch your phone.','Write three pages by hand, about anything. “I don’t know what to write” counts.','Don’t reread them for the first few weeks.'],
+  edition:'The Morning Pages Edition', links:[L.cameron, L.penne],
+  fields:[{t:'lines', label:'Page one of three (pages two and three follow)', n:24, flex:1}]},
+ {id:'phelps', name:'Michael Phelps and Bob Bowman', short:'Phelps', role:'Olympic swimmer and his coach', method:'Play the videotape', ev:'strong',
+  why:'Mental practice improved real performance in a meta-analysis of 35 studies, most of all on tasks that need planning, which is what Bowman’s nightly “videotape” trains.',
+  how:['At night and again on waking, play tomorrow’s big moment in slow motion.','Watch it from your own eyes and from the stands, as Phelps did.','Then play the what-ifs, so a surprise feels rehearsed.'],
+  edition:'The Videotape Edition', links:[L.phelps, L.driskell],
+  fields:[{t:'lines', label:'My perfect version, in slow motion', n:7, flex:2},
+          {t:'cols', label:'The what-ifs', cols:['What could go wrong','What I do then'], n:5, flex:2},
+          {t:'inline', html:'Played tonight <span class="cb"></span> &nbsp; Played on waking <span class="cb"></span>'}]},
+ {id:'davinci', name:'Leonardo da Vinci', short:'Leonardo', role:'Painter, engineer and anatomist', method:'The curiosity list', ev:'moderate',
+  why:'When curiosity is piqued, people remember the answer and even unrelated details better, with reward circuits more active (Neuron, 2014).',
+  how:['Carry the list all week, like the notebook Leonardo kept on his belt.','Write things to find out, not things to finish: “describe the tongue of the woodpecker”.','Next to each, write who or what could teach you.'],
+  edition:'The Leonardo Edition', links:[L.davinci, L.gruber],
+  fields:[{t:'cols', label:'This week I want to find out', cols:['I want to find out…','Who or what could teach me'], n:10, flex:3},
+          {t:'box', label:'Sketch one thing you looked at closely', flex:1.6}]},
+ {id:'seneca', name:'Seneca', short:'Seneca', role:'Stoic philosopher and statesman', method:'The evening court', ev:'strong',
+  why:'This is the “evaluate yesterday” idea from our bench: structured self-debriefs improved performance by about 25% across 46 samples.',
+  how:['When the light is out, go over the whole day. Seneca did it nightly, hiding nothing from himself.','Answer the three questions his teacher Sextius asked.','Close by pardoning yourself once: “See that you never do that again.”'],
+  edition:'The Stoic Edition', links:[L.seneca, L.tannen],
+  fields:[{t:'box', label:'What bad habit did I cure today?', flex:1},{t:'box', label:'What fault did I resist?', flex:1},{t:'box', label:'In what way am I better?', flex:1},
+          {t:'inline', html:'Verdict: I pardon you this time. <span class="blank"></span>'}]},
+ {id:'tarantino', name:'Quentin Tarantino', short:'Tarantino', role:'Filmmaker', method:'The one-night reckoning', ev:'emerging',
+  why:'Facing the gap between where you are and where you want to be is mental contrasting, the step that turns wishes into binding plans. Tarantino’s nights started at 25, while he worked in a video store.',
+  how:['Pick one night and don’t go to bed until it’s done.','List everything you’re doing wrong: the active mistakes and the passive drifting. No excuses.','Spend the last stretch of the night on how you’ll change each one.'],
+  edition:'The Tarantino Edition', links:[L.qtOpen, L.qtUp, L.wang],
+  fields:[{t:'inline', html:'Started at <span class="blank s"></span> pm &nbsp; Finished at <span class="blank s"></span> am'},
+          {t:'cols', label:'The reckoning', cols:['What I’m doing wrong, no excuses','How I’ll change it'], n:12, flex:3},
+          {t:'box', label:'The one move I make this month', flex:1}]},
+ {id:'feynman', name:'Richard Feynman', short:'Feynman', role:'Physicist', method:'Notebook of things I don’t know', ev:'strong',
+  why:'Explaining something from memory is retrieval practice, which beat re-studying for long-term retention in Roediger and Karpicke’s experiments.',
+  how:['Title the page the way Feynman titled his notebook as a graduate student.','List what you don’t truly understand in your work or your goal.','Pick one and explain it in plain words, as if to a twelve-year-old. Note where you got stuck.'],
+  edition:'The Feynman Edition', links:[L.feyn, L.roediger],
+  fields:[{t:'lines', label:'Things I don’t know about', n:8, flex:2},{t:'box', label:'One of them, explained simply', flex:1.6},{t:'lines', label:'Where my explanation broke', n:3, flex:0.8}]},
+ {id:'ferriss', name:'Tim Ferriss', short:'Ferriss', role:'Entrepreneur and author', method:'Fear-setting', ev:'emerging',
+  why:'A written Stoic premortem that Ferriss does monthly or quarterly; spelling out obstacles and plans is the same move that drives the mental-contrasting effect.',
+  how:['At the top, write the decision you keep avoiding.','In three columns: define the worst cases, how you’d prevent them, how you’d repair them.','Then the upside of even partial success, and the cost of doing nothing.'],
+  edition:'The Fear-setting Edition', links:[L.ferrissTed, L.ferrissBlog],
+  fields:[{t:'inline', html:'What if I… <span class="blank" style="width:420px"></span>'},
+          {t:'cols', label:'Fear-setting', cols:['Define: worst cases','Prevent','Repair'], n:6, flex:2.4},
+          {t:'box', label:'The upside of an attempt, even a partial one', flex:0.9},
+          {t:'tri', label:'The cost of doing nothing', items:['In 6 months','In 1 year','In 3 years'], flex:1}]},
+ {id:'gandhi', name:'Mahatma Gandhi', short:'Gandhi', role:'Leader of India’s independence movement', method:'The silent day', ev:'anecdotal',
+  why:'Writing instead of speaking forces a pause between impulse and reply; Gandhi kept Mondays silent and used them to clear the week’s pending work. The evidence here is historical, not experimental.',
+  how:['Choose a stretch of silence; Gandhi kept every Monday silent for years.','If you must communicate, write it on a slip of paper, as he did.','Use the quiet to clear pending work, then note what you noticed.'],
+  edition:'The Maun Edition', links:[L.gandhi, L.gandhiDiary],
+  fields:[{t:'inline', html:'Silent from <span class="blank s"></span> to <span class="blank s"></span>'},
+          {t:'lines', label:'Notes I wrote instead of speaking', n:6, flex:1.6},
+          {t:'check', label:'Pending work I cleared', n:6, flex:1.4},
+          {t:'lines', label:'What I noticed in the silence', n:4, flex:1.1}]},
+ {id:'tharp', name:'Twyla Tharp', short:'Tharp', role:'Choreographer', method:'Start with a box', ev:'moderate',
+  why:'Writing a concrete plan for an unfinished goal stopped it intruding on other tasks in Masicampo and Baumeister’s experiments; the box makes that plan physical.',
+  how:['Label a real box with one project’s name.','Write the project’s spine, one sentence of intention, on the first card that goes in.','Drop in everything that feeds it. When stuck, go through the box.'],
+  edition:'The Box Edition', links:[L.tharp, L.masi],
+  fields:[{t:'inline', html:'Project on the box: <span class="blank" style="width:380px"></span>'},
+          {t:'box', label:'The spine: one sentence of intention', flex:1},
+          {t:'check', label:'The first ten things going in', n:10, flex:2.2}]},
+ {id:'carrey', name:'Jim Carrey', short:'Carrey', role:'Actor and comedian', method:'The future cheque', ev:'anecdotal',
+  why:'Carrey’s cheque is pure manifestation; writing the obstacles and if-then plans underneath turns the fantasy into a plan, the combination Oettingen’s research supports.',
+  how:['Write yourself a cheque for what you’re working toward, dated a year from now. Carrey’s said “for acting services rendered”.','Cut it out and keep it in your wallet.','Our twist: fill in the obstacles below it, because fantasy alone can drain effort.'],
+  edition:'next year’s Vision Book', links:[L.carrey, L.kappes, L.woop],
+  fields:[{t:'cheque'},{t:'cols', label:'What stands between me and cashing it', cols:['The obstacle','If that happens, then I will…'], n:6, flex:1}]}
+];
+const ALTS = [
+ {id:'dalio', name:'Ray Dalio', short:'Dalio', role:'Investor, founder of Bridgewater', method:'Pain plus reflection equals progress', ev:'emerging',
+  why:'Turning a setback into a written rule is a self-debrief, the same mechanism behind the roughly 25% gains from after-action reviews.',
+  how:['Log one painful moment from the week.','Dig for the root cause, not the symptom.','Write the principle you’ll follow next time.'],
+  edition:'The Principles Edition', links:[L.dalio, L.tannen],
+  fields:[{t:'cols', label:'Pain into principles', cols:['The pain','Root cause','My principle for next time'], n:8, flex:1}]},
+ {id:'gawande', name:'Atul Gawande', short:'Gawande', role:'Surgeon and writer', method:'Your personal checklist', ev:'strong',
+  why:'A simple surgical checklist cut deaths from 1.5% to 0.8% and complications from 11% to 7% across eight hospitals (NEJM, 2009).',
+  how:['Pick one recurring task where a slip is costly.','Write the five to seven items you must never skip.','Choose the pause point when you’ll run the list.'],
+  edition:'The Checklist Edition', links:[L.haynes],
+  fields:[{t:'inline', html:'Task: <span class="blank" style="width:240px"></span> &nbsp; Pause point: <span class="blank"></span>'},
+          {t:'check', label:'My never-skip items', n:7, flex:2},{t:'lines', label:'If an item fails, I…', n:4, flex:1}]},
+ {id:'darwin', name:'Charles Darwin', short:'Darwin', role:'Naturalist', method:'The golden rule', ev:'moderate',
+  why:'Darwin wrote down any fact against his theory at once, because those slipped from memory fastest: a deliberate counter to confirmation bias.',
+  how:['Write down a belief you’re building on.','Whenever you meet a fact against it, note it immediately.','Read the list before you decide anything big.'],
+  edition:'The Darwin Edition', links:[L.darwin, L.nickerson],
+  fields:[{t:'box', label:'A belief I’m building on', flex:0.8},{t:'lines', label:'Facts against it, written the moment I saw them', n:12, flex:3}]},
+ {id:'jobs', name:'Steve Jobs', short:'Jobs', role:'Co-founder of Apple', method:'The mirror question', ev:'anecdotal',
+  why:'Jobs asked himself every morning whether he’d want to do today’s plan if it were his last day; a 30-day tally turns that into progress monitoring you can see.',
+  how:['Each morning ask: if today were my last day, would I want to do what I’m about to do?','Tick yes or no.','Too many no’s in a row means something needs to change.'],
+  edition:'The Mirror Edition', links:[L.jobs, L.harkin],
+  fields:[{t:'tally', label:'Thirty mornings', flex:1.3},{t:'lines', label:'What I’ll change', n:6, flex:1.4}]},
+ {id:'carroll', name:'Ryder Carroll', short:'Carroll', role:'Designer, creator of the Bullet Journal', method:'Rapid logging', ev:'emerging',
+  why:'Getting open loops onto paper frees attention (Masicampo and Baumeister, 2011); the bullet journal is the best-known print system for doing it.',
+  how:['Log in short bullets: a dot for a task, a circle for an event, a dash for a note.','At day’s end, move unfinished tasks forward or drop them.','Star what matters most.'],
+  edition:'The Rapid Log Edition', links:[L.bujo, L.masi],
+  fields:[{t:'lines', label:'Today’s log', n:24, flex:1}]}
+];
+const F = Object.fromEntries([...FEATURES, ...ALTS].map(f => [f.id, f]));
+
+/* ---------------- state ---------------- */
+const DEFAULT_ORDER = ['vision','rehearsal','woop','priorities','focus','tracker','win','goodthings','offload','values'];
+const DEFAULT_ASSIGN = FEATURES.map(f => f.id);
+const KEY = 'mvb-proposal-2027';
+let state = {order:[...DEFAULT_ORDER], assign:[...DEFAULT_ASSIGN], view:'daily', feat:0, sample:false, notes:{}, flags:{}, tab:'daily'};
+let SCALE = 1, LAST_FILL = 0, LAST_PAGES = 1;
+
+function load(){
+  try { const s = JSON.parse(localStorage.getItem(KEY) || 'null'); if (s) ['order','assign','sample','notes','flags'].forEach(k => { if (s[k] !== undefined) state[k] = s[k]; }); } catch(e) {}
+  const h = new URLSearchParams(location.hash.slice(1));
+  if (h.get('o') !== null) state.order = h.get('o') ? h.get('o').split('.') : [];
+  if (h.get('a')) { const a = h.get('a').split('.'); if (a.length === 12 && a.every(id => F[id])) state.assign = a; }
+  if (['daily','sunday','year'].includes(h.get('v'))) state.view = h.get('v');
+  if (h.get('f') !== null && +h.get('f') >= 0 && +h.get('f') < 12) state.feat = +h.get('f');
+  state.order = [...new Set(state.order.filter(id => M[id]))];
+  if (!Array.isArray(state.assign) || state.assign.length !== 12 || !state.assign.every(id => F[id]) || new Set(state.assign).size !== 12) state.assign = [...DEFAULT_ASSIGN];
+  state.notes = state.notes || {}; state.flags = state.flags || {};
+}
+function save(){
+  try { localStorage.setItem(KEY, JSON.stringify({order:state.order, assign:state.assign, sample:state.sample, notes:state.notes, flags:state.flags})); } catch(e) {}
+}
+const linkURL = () => location.href.split('#')[0] + '#' + new URLSearchParams({o:state.order.join('.'), a:state.assign.join('.'), v:state.view, f:String(state.feat)}).toString();
+
+/* ---------------- dates ---------------- */
+const firstSunday = (y, m) => 1 + ((7 - new Date(Date.UTC(y, m, 1)).getUTCDay()) % 7);
+const dayOfYear = (y, m, d) => Math.round((Date.UTC(y, m, d) - Date.UTC(y, 0, 1)) / 864e5) + 1;
+const pad3 = n => String(n).padStart(3, '0');
+
+/* ---------------- page layout engine ---------------- */
+function packRows(ms){
+  const rows = []; let pending = null;
+  for (const m of ms){
+    if (m.size === 'half'){ if (pending){ rows.push([pending, m]); pending = null; } else pending = m; }
+    else { if (pending){ rows.push([pending]); pending = null; } rows.push([m]); }
+  }
+  if (pending) rows.push([pending]);
+  return rows.map(r => ({r, h:Math.max(...r.map(m => m.min))}));
+}
+function layout(){
+  const rows = packRows(state.order.map(id => M[id]));
+  const total = rows.reduce((s, x, i) => s + x.h + (i ? GAP : 0), 0);
+  const pages = [[]]; let used = 0;
+  rows.forEach(x => {
+    const cur = pages[pages.length - 1];
+    const add = (cur.length ? GAP : 0) + x.h;
+    if (cur.length && used + add > BODY_H){ pages.push([x]); used = x.h; }
+    else { cur.push(x); used += add; }
+  });
+  return {pages, total, fill: total / BODY_H};
+}
+
+function pageHead({chip, chipFeat, date, dayOn}){
+  return `<header class="pg-h"><div><div class="pg-title">MY VISION BOOK</div><div class="pg-tag">Write. Feel. Believe. Get it.</div><div class="pg-sub">VISUALISE &nbsp;•&nbsp; ACT &nbsp;•&nbsp; REVIEW</div></div>
+    <div class="pg-meta"><div class="pg-chip${chipFeat ? ' feat' : ''}">${chip}</div><div class="pg-date">${date}</div>
+    <div class="pg-wd" aria-hidden="true">${['M','T','W','T','F','S','S'].map((c,i) => `<span class="${dayOn === i ? 'on' : ''}">${c}</span>`).join('')}</div></div></header>`;
+}
+const pageFoot = (l, r) => `<footer class="pg-f"><span>${l}</span><span>${r}</span></footer>`;
+
+function segHTML(m){
+  return `<section class="sg t-${m.time}" data-id="${m.id}" tabindex="0" aria-label="${esc(m.title)}: show research">
+    <div class="sg-h"><span class="sg-t">${esc(m.title)}</span><span class="sg-ic">${ICON[m.time]}${TIME[m.time].label}</span></div>
+    <div class="sg-p">${esc(m.prompt)}</div>
+    <div class="sg-b"${m.lw ? ` style="--lw:${m.lw}px"` : ''}>${m.body()}</div></section>`;
+}
+
+function renderDaily(){
+  const {pages, fill} = layout();
+  LAST_FILL = fill; LAST_PAGES = pages.length;
+  const n = pages.length;
+  return pages.map((pg, pi) => {
+    const chip = S() ? `DAY <span class="hw" style="font-size:19px">014</span>` : 'DAY ______';
+    const date = S() ? `DATE <span class="hw">14 / 01 / 2027</span>` : 'DATE ____ / ____ / ________';
+    const CAP = 1.6;
+    const stretched = pg.reduce((s, x, i) => s + Math.round(x.h * CAP) + (i ? GAP : 0), 0);
+    const filler = pg.length && stretched < BODY_H - 50;
+    const body = pg.length
+      ? pg.map(({r, h}) => `<div class="pg-row" style="flex:${h} 1 ${h}px;max-height:${Math.round(h * CAP)}px">${r.map(segHTML).join('')}</div>`).join('')
+        + (filler ? `<div class="fill-notes"><span>Notes</span></div>` : '')
+      : `<div class="empty">This page is empty.<br>Add a method from the panel and it will appear here.</div>`;
+    return `<article class="page" aria-label="Daily page${n > 1 ? `, sheet ${pi+1} of ${n}` : ''}">
+      ${pageHead({chip: pi ? chip + '<span style="font-size:11px;font-weight:400"> cont.</span>' : chip, date, dayOn: S() ? 3 : -1})}
+      <div class="pg-body">${body}</div>
+      ${pageFoot('365 DAYS &nbsp;•&nbsp; MORNING, MIDDAY, EVENING &nbsp;•&nbsp; A NEW METHOD EACH MONTH', n > 1 ? `SHEET ${pi+1} OF ${n}` : '')}</article>`;
+  }).join('');
+}
+
+/* feature page fields */
+function fField(f){
+  const flex = f.flex ? ` style="flex:${f.flex} 1 0"` : '';
+  switch (f.t){
+    case 'lines': return `<div class="ff"${flex}><div class="ff-l">${f.label}</div><div class="ff-b">${lns(f.n)}</div></div>`;
+    case 'box': return `<div class="ff"${flex}><div class="ff-l">${f.label}</div><div class="ff-box"></div></div>`;
+    case 'pair': return `<div class="ff-pair"${flex}>${f.items.map(fField).join('')}</div>`;
+    case 'inline': return `<div class="ff-inline">${f.html}</div>`;
+    case 'cols': {
+      const c = f.cols.length;
+      const head = f.cols.map(h => `<span class="ch">${h}</span>`).join('');
+      const cells = Array.from({length:f.n * c}, () => '<div class="ln"></div>').join('');
+      return `<div class="ff"${flex}><div class="ff-l">${f.label}</div><div class="cols" style="grid-template-columns:repeat(${c},1fr);grid-template-rows:auto">${head}${cells}</div></div>`;
+    }
+    case 'check': {
+      const half = Math.ceil(f.n / 2);
+      const col = k => Array.from({length:k}, () => `<div class="ln">${cb(false)}</div>`).join('');
+      return `<div class="ff"${flex}><div class="ff-l">${f.label}</div><div class="chk2" style="grid-auto-rows:1fr">${col(half)}${col(f.n - half)}</div></div>`;
+    }
+    case 'grid': {
+      const v = ['Temperance','Silence','Order','Resolution','Frugality','Industry','Sincerity','Justice','Moderation','Cleanliness','Tranquility','Chastity','Humility'];
+      const head = `<span class="vh"></span>${['M','T','W','T','F','S','S'].map(d => `<span class="vh">${d}</span>`).join('')}`;
+      return `<div class="ff"${flex}><div class="ff-l">${f.label}</div><div class="vgrid">${head}${v.map(x => `<span>${x}</span>${'<span></span>'.repeat(7)}`).join('')}</div></div>`;
+    }
+    case 'tri': return `<div class="ff"${flex}><div class="ff-l">${f.label}</div><div class="tri">${f.items.map(i => `<div class="ff" style="padding:5px 8px"><div class="lab">${i}</div></div>`).join('')}</div></div>`;
+    case 'tally': return `<div class="ff"${flex}><div class="ff-l">${f.label}</div><div class="tally">${Array.from({length:30}, (_, i) => `<span>${i+1}<i style="font-style:normal">Y <span class="cb" style="display:inline-block;vertical-align:middle;margin:0"></span></i><i style="font-style:normal">N <span class="cb" style="display:inline-block;vertical-align:middle;margin:0"></span></i></span>`).join('')}</div></div>`;
+    case 'cheque': return `<div class="cheque"><div class="bank-n">THE BANK OF MY VISION</div><div style="text-align:right;white-space:nowrap">DATE <span class="blank" style="width:34px"></span> / <span class="blank" style="width:34px"></span> / ${YEAR + 1}</div>
+      <div class="cl"><div>PAY <i></i></div><div>THE SUM OF <i></i></div><div>FOR <i></i> RENDERED</div></div><div class="amt">₹ / $</div>
+      <div style="font-size:8.5px;align-self:end;color:var(--brown-2)">Cut along the edge and keep it in your wallet.</div><div class="sig">SIGNED</div></div>`;
+  }
+  return '';
+}
+
+function renderFeature(i){
+  const f = F[state.assign[i]];
+  const d = firstSunday(YEAR, i), doy = dayOfYear(YEAR, i, d);
+  return `<article class="page" aria-label="${MONTHS[i]} feature Sunday: ${esc(f.name)}">
+    ${pageHead({chip:'FEATURE SUNDAY', chipFeat:true, date:`SUNDAY ${d} ${MONTHS[i].toUpperCase()} ${YEAR} &nbsp; DAY ${pad3(doy)}`, dayOn:6})}
+    <div class="pg-body fb">
+      <div class="ft-intro"><div><div class="ft-k">${MONTHS[i]}’s detour</div><div class="ft-name">${esc(f.name)}</div><div class="ft-role">${esc(f.role)}</div><div class="ft-method">${esc(f.method)}</div></div>
+        <ol class="ft-how">${f.how.map(s => `<li>${esc(s)}</li>`).join('')}</ol></div>
+      <p class="ft-why"><b>Why it can work.</b> ${esc(f.why)}</p>
+      <div class="ft-fields">${f.fields.map(fField).join('')}</div>
+      <div class="coupon"><span class="sc" aria-hidden="true">✂</span><div style="grid-column:1/3"><span class="lead">Want a whole year of ${esc(f.short)}’s method?</span> Pre-order <i>${esc(f.edition)}</i>: 365 days built around this page, ready for January ${YEAR + 1}. Scan the code or ask your stockist.</div><div class="qr">QR</div></div>
+    </div>
+    ${pageFoot('ONE SUNDAY A MONTH, A DIFFERENT MIND', `${MONTHS[i].toUpperCase()} FEATURE`)}</article>`;
+}
+
+function renderYear(){
+  const fm = state.assign.map((id, i) => ({d:firstSunday(YEAR, i), f:F[id]}));
+  const spread = LAST_PAGES > 1;
+  let rows = '';
+  for (let m = 0; m < 12; m++){
+    const dim = new Date(Date.UTC(YEAR, m + 1, 0)).getUTCDate();
+    let cells = '';
+    for (let d = 1; d <= 31; d++){
+      if (d > dim){ cells += '<span class="yc nil"></span>'; continue; }
+      const wd = new Date(Date.UTC(YEAR, m, d)).getUTCDay(), feat = d === fm[m].d;
+      cells += `<span class="yc${wd === 0 ? ' sun' : ''}${d === 1 ? ' fresh' : ''}${feat ? ' feat' : ''}" title="${WD[wd]} ${d} ${MON3[m]}${feat ? ': ' + esc(fm[m].f.name) + ', ' + esc(fm[m].f.method) : ''}">${feat ? esc(fm[m].f.short[0]) : ''}</span>`;
+    }
+    rows += `<div class="yr"><span class="ym">${MON3[m].toUpperCase()}</span><div class="ycells">${cells}</div><span class="yf">${esc(fm[m].f.name)}, <i>${esc(fm[m].f.method)}</i></span></div>`;
+  }
+  return `<article class="yearsheet" aria-label="Year map">
+    <div class="ys-h"><div><h2>The year at a glance, ${YEAR}</h2><p>Every day gets the same daily page, except the first Sunday of each month, which becomes a feature page built on one person’s method. The first of each month is marked too: new months work as “fresh starts”, so monthly resets land there.</p></div>
+    <div class="ys-count"><b>353 + 12</b>daily pages + feature Sundays${spread ? '<br><span style="color:#9A3F2B">current layout prints as 2 sheets a day</span>' : '<br>one A4 sheet per day'}</div></div>
+    <div class="ys-grid">${rows}</div>
+    <div class="ys-legend"><span><i></i>Daily page</span><span><i style="background:#E3D5BB"></i>Sunday, daily page</span><span><i style="background:var(--brown)"></i>Feature Sunday (initial shown)</span><span><i style="box-shadow:inset 3px 0 0 var(--gold)"></i>First of the month: fresh start</span></div>
+    <div class="ys-order"><h3>Proposed running order of the book</h3><ol>
+      <li>Cover, then one page on how the book works and why each box is there.</li>
+      <li>Best possible self: a longer letter about your life one year out (King, 2001).</li>
+      <li>Your one-year vision and your five habits; these feed every daily page.</li>
+      <li>365 days of daily pages, with the twelve feature Sundays in place.</li>
+      <li>Hard-day pages at the back, for expressive writing when it’s needed (Pennebaker).</li>
+      <li>A pre-order card for next year’s book, opposite December’s future cheque.</li></ol></div>
+  </article>`;
+}
+
+/* ---------------- stage rendering ---------------- */
+function snapshot(){ const m = new Map(); $$('#sheets .sg').forEach(el => m.set(el.dataset.id, el.getBoundingClientRect())); return m; }
+function flip(prev){
+  if (reduceMotion || !prev || !prev.size) return;
+  $$('#sheets .sg').forEach(el => {
+    const a = prev.get(el.dataset.id), b = el.getBoundingClientRect();
+    if (a){
+      const dx = (a.left - b.left) / SCALE, dy = (a.top - b.top) / SCALE, sx = a.width / b.width, sy = a.height / b.height;
+      if (Math.abs(dx) + Math.abs(dy) > 1 || Math.abs(sx - 1) > .01 || Math.abs(sy - 1) > .01)
+        el.animate([{transformOrigin:'0 0', transform:`translate(${dx}px,${dy}px) scale(${sx},${sy})`}, {transformOrigin:'0 0', transform:'none'}], {duration:420, easing:'cubic-bezier(.2,.7,.2,1)'});
+    } else el.animate([{opacity:0, transform:'scale(.96)'}, {opacity:1, transform:'none'}], {duration:380, easing:'ease-out'});
+  });
+}
+function fit(){
+  const c = $('#canvas'), s = $('#sheets'), w = $('#sheetsWrap');
+  s.style.transform = 'none';
+  const nw = s.offsetWidth, nh = s.offsetHeight;
+  const mobile = matchMedia('(max-width: 1000px)').matches;
+  const cw = c.clientWidth - 44, ch = c.clientHeight - 44;
+  let sc = mobile ? cw / nw : Math.min(cw / nw, ch / nh);
+  sc = Math.max(.15, Math.min(sc, 1.2));
+  s.style.transform = `scale(${sc})`;
+  w.style.width = nw * sc + 'px'; w.style.height = nh * sc + 'px';
+  SCALE = sc;
+}
+function renderSubbar(){
+  const sb = $('#subbar');
+  if (state.view === 'daily'){
+    const pct = Math.round(LAST_FILL * 100);
+    sb.innerHTML = `<span>A4 portrait, 210 × 297 mm.</span>` + (LAST_PAGES > 1
+      ? `<span class="warn">Over one page by ${pct - 100}%: this layout now needs two sheets a day (${365 * 2 - 12} pages a year).</span>`
+      : `<span>Page ${pct}% full. Click any box to see its research.</span>`);
+  } else if (state.view === 'sunday'){
+    sb.innerHTML = `<button class="btn nav" data-nav="-1" aria-label="Previous month">‹</button>
+      <select id="featSel" aria-label="Choose month">${state.assign.map((id, i) => `<option value="${i}"${i === state.feat ? ' selected' : ''}>${MONTHS[i]}: ${esc(F[id].name)}, ${esc(F[id].method)}</option>`).join('')}</select>
+      <button class="btn nav" data-nav="1" aria-label="Next month">›</button>`;
+  } else sb.innerHTML = `<span>Hover a day to see what's on it. Feature Sundays follow the swaps you make in the panel.</span>`;
+}
+function renderStage(animate){
+  const prev = animate && state.view === 'daily' ? snapshot() : null;
+  if (state.view !== 'daily') layoutStats();
+  $('#sheets').innerHTML = state.view === 'daily' ? renderDaily() : state.view === 'sunday' ? renderFeature(state.feat) : renderYear();
+  renderSubbar();
+  fit();
+  if (prev) flip(prev);
+  $$('.views button').forEach(b => b.setAttribute('aria-selected', String(b.dataset.view === state.view)));
+}
+function layoutStats(){ const l = layout(); LAST_FILL = l.fill; LAST_PAGES = l.pages.length; }
+
+/* ---------------- panel rendering ---------------- */
+function linksHTML(ls){ return `<ul class="links">${ls.map(([t,u]) => `<li><a href="${u}" target="_blank" rel="noopener">${esc(t)}</a></li>`).join('')}</ul>`; }
+function rowHTML(m, idx, inBook){
+  const ev = EV[m.ev], last = state.order.length - 1;
+  return `<li class="row t-${m.time}${state.flags[m.id] ? ' flagged' : ''}" data-id="${m.id}" draggable="true">
+    <div class="row-top">
+      <span class="num">${inBook ? idx + 1 : ''}</span>
+      <div class="rt"><h3>${esc(m.name)}</h3><span class="origin">${esc(m.origin)}</span></div>
+      <div class="acts">${inBook
+        ? `<button class="ib" data-act="up" aria-label="Move ${esc(m.name)} up"${idx === 0 ? ' disabled' : ''}>${UP}</button><button class="ib" data-act="down" aria-label="Move ${esc(m.name)} down"${idx === last ? ' disabled' : ''}>${DOWN}</button><button class="tb" data-act="remove">Remove</button>`
+        : `<button class="tb add" data-act="add">Add to page</button>`}</div>
+    </div>
+    <p class="why">${esc(m.why)}</p>
+    ${!inBook && m.benched ? `<p class="benched"><b>Why it’s not on the page:</b> ${esc(m.benched)}</p>` : ''}
+    <div class="meta"><span class="tchip">${ICON[m.time]}${TIME[m.time].label}</span><span class="ev" title="${esc(ev.desc)}">${bars(ev.n)}${ev.label} evidence</span><span>${m.size === 'half' ? 'Half width' : 'Full width'}</span></div>
+    ${linksHTML(m.links)}
+    <details class="more"${state.notes[m.id] ? ' open' : ''}><summary>${m.caveat ? 'Caveat and notes' : 'Notes'}</summary>
+      ${m.caveat ? `<p class="caveat">${esc(m.caveat)}</p>` : ''}
+      <textarea data-note="${m.id}" rows="2" placeholder="Note for the client meeting">${esc(state.notes[m.id] || '')}</textarea>
+      <label class="flag"><input type="checkbox" data-flag="${m.id}"${state.flags[m.id] ? ' checked' : ''}> Flag for discussion</label></details>
+  </li>`;
+}
+function renderMeter(){
+  const pct = Math.round(LAST_FILL * 100), over = LAST_PAGES > 1;
+  const counts = {strong:0, moderate:0, emerging:0, anecdotal:0};
+  state.order.forEach(id => counts[M[id].ev]++);
+  $('#meter').innerHTML = `<div class="m-top"><span>How full the page is</span><b>${pct}%</b></div>
+    <div class="m-bar${over ? ' over' : ''}"><i style="width:${Math.min(100, pct)}%"></i></div>
+    <p class="m-msg${over ? ' over' : ''}">${over
+      ? `Over one A4 page by ${pct - 100}%. It now prints as two sheets a day (${365 * 2 - 12} pages a year). Remove a method to get back to one.`
+      : state.order.length ? `Fits one A4 page with ${100 - pct}% to spare; spare space becomes extra writing lines.` : 'Nothing on the page yet.'}</p>
+    <div class="mix">Evidence on the page: ${Object.entries(counts).filter(([,n]) => n).map(([k,n]) => `<span><b>${n}</b> ${EV[k].label.toLowerCase()}</span>`).join('') || '<span>none</span>'}</div>`;
+}
+function renderDailyPanel(){
+  renderMeter();
+  $('#inList').innerHTML = state.order.map((id, i) => rowHTML(M[id], i, true)).join('');
+  const bench = METHODS.filter(m => !state.order.includes(m.id));
+  $('#benchList').innerHTML = bench.map(m => rowHTML(m, 0, false)).join('') || '<li class="row" style="color:var(--muted)">Everything is on the page.</li>';
+  $('#cntDaily').textContent = `${state.order.length}/${METHODS.length}`;
+}
+function sunRowHTML(f, i){
+  const d = firstSunday(YEAR, i), ev = EV[f.ev];
+  return `<li class="srow${state.view === 'sunday' && state.feat === i ? ' active' : ''}" data-m="${i}">
+    <div class="sdate"><b>${d}</b><span>${MON3[i]}</span></div>
+    <div><h3 class="rt" style="margin:0"><span style="font:700 16px 'Libre Caslon Text',serif">${esc(f.name)}</span></h3><span class="origin">${esc(f.role)}</span>
+      <p class="smethod">${esc(f.method)}</p><p class="why" style="margin-left:0">${esc(f.why)}</p>
+      <div class="meta" style="margin-left:0"><span class="ev" title="${esc(ev.desc)}">${bars(ev.n)}${ev.label} evidence</span><span>Pre-order: ${esc(f.edition)}</span></div>
+      ${linksHTML(f.links).replace('class="links"', 'class="links" style="margin-left:0"')}
+      <div class="sacts"><button class="tb" data-act="preview" data-m="${i}">Preview ${MONTHS[i]}’s page</button></div></div></li>`;
+}
+function renderSundaysPanel(){
+  $('#sunList').innerHTML = state.assign.map((id, i) => sunRowHTML(F[id], i)).join('');
+  const alts = Object.values(F).filter(f => !state.assign.includes(f.id));
+  $('#altList').innerHTML = alts.map(f => { const ev = EV[f.ev]; return `<li class="srow" data-alt="${f.id}"><div class="sdate"><span>alt</span></div>
+    <div><span style="font:700 16px 'Libre Caslon Text',serif">${esc(f.name)}</span><span class="origin">${esc(f.role)}</span>
+    <p class="smethod">${esc(f.method)}</p><p class="why" style="margin-left:0">${esc(f.why)}</p>
+    <div class="meta" style="margin-left:0"><span class="ev" title="${esc(ev.desc)}">${bars(ev.n)}${ev.label} evidence</span></div>
+    ${linksHTML(f.links).replace('class="links"', 'class="links" style="margin-left:0"')}
+    <div class="sacts"><select data-swap="${f.id}" aria-label="Swap ${esc(f.name)} into a month"><option value="">Swap into a month…</option>${state.assign.map((id, i) => `<option value="${i}">${MONTHS[i]}, replacing ${esc(F[id].short)}</option>`).join('')}</select></div></div></li>`; }).join('');
+}
+function renderPanel(){
+  layoutStats();
+  renderDailyPanel(); renderSundaysPanel();
+  $$('.ptabs button').forEach(b => b.setAttribute('aria-selected', String(b.dataset.tab === state.tab)));
+  $('#tab-daily').hidden = state.tab !== 'daily'; $('#tab-sundays').hidden = state.tab !== 'sundays';
+}
+function renderAll(animate){ renderPanel(); renderStage(animate); save(); }
+
+/* ---------------- static panel blocks ---------------- */
+$('#whyBook').innerHTML = BOOK_WHY.map(b => `<h4>${b.h}</h4><p>${b.p}</p>${linksHTML(b.links)}`).join('');
+$('#legend').innerHTML = Object.values(EV).map(e => `<dt class="ev">${bars(e.n)} ${e.label}</dt><dd>${e.desc}</dd>`).join('');
+
+/* ---------------- toast ---------------- */
+let toastTimer;
+function toast(msg, undo){
+  const t = $('#toast');
+  t.innerHTML = `<span>${msg}</span>${undo ? '<button type="button">Undo</button>' : ''}`;
+  if (undo) t.querySelector('button').onclick = () => { undo(); t.classList.remove('show'); };
+  t.classList.add('show'); clearTimeout(toastTimer); toastTimer = setTimeout(() => t.classList.remove('show'), undo ? 7000 : 3500);
+}
+
+/* ---------------- actions ---------------- */
+function insertIndexFor(id){
+  const r = TIME[M[id].time].rank; let idx = 0;
+  state.order.forEach((x, i) => { if (TIME[M[x].time].rank <= r) idx = i + 1; });
+  return idx;
+}
+function addMethod(id, at){
+  if (state.order.includes(id)) return;
+  const idx = at ?? insertIndexFor(id);
+  state.order.splice(idx, 0, id);
+  renderAll(true);
+  const after = idx > 0 ? `after “${M[state.order[idx - 1]].title}”` : 'at the top';
+  toast(`Added “${M[id].title}” ${after}. ${LAST_PAGES > 1 ? 'The page is now over A4, so it spills onto a second sheet.' : 'The page re-flowed.'}`);
+}
+function removeMethod(id){
+  const i = state.order.indexOf(id); if (i < 0) return;
+  state.order.splice(i, 1);
+  renderAll(true);
+  toast(`Removed “${M[id].title}”. The page re-flowed.`, () => { state.order.splice(i, 0, id); renderAll(true); });
+}
+function moveMethod(id, dir){
+  const i = state.order.indexOf(id), j = i + dir;
+  if (i < 0 || j < 0 || j >= state.order.length) return;
+  [state.order[i], state.order[j]] = [state.order[j], state.order[i]];
+  renderAll(true);
+  const btn = $(`#inList .row[data-id="${id}"] [data-act="${dir < 0 ? 'up' : 'down'}"]`);
+  if (btn && !btn.disabled) btn.focus(); else $(`#inList .row[data-id="${id}"] [data-act="remove"]`)?.focus();
+}
+function setView(v, opts = {}){
+  state.view = v;
+  if (v === 'daily') state.tab = 'daily';
+  if (v === 'sunday') state.tab = 'sundays';
+  renderPanel(); renderStage(false);
+  if (opts.scrollFeat){ $(`#sunList .srow[data-m="${state.feat}"]`)?.scrollIntoView({block:'nearest'}); }
+}
+
+/* panel events */
+const panel = $('.panel');
+panel.addEventListener('click', e => {
+  const tab = e.target.closest('[data-tab]');
+  if (tab){ state.tab = tab.dataset.tab; renderPanel(); return; }
+  const btn = e.target.closest('[data-act]'); if (!btn) return;
+  const row = btn.closest('[data-id]'); const id = row?.dataset.id;
+  switch (btn.dataset.act){
+    case 'up': moveMethod(id, -1); break;
+    case 'down': moveMethod(id, 1); break;
+    case 'remove': removeMethod(id); break;
+    case 'add': addMethod(id); break;
+    case 'preview': state.feat = +btn.dataset.m; setView('sunday'); break;
+  }
+});
+panel.addEventListener('input', e => {
+  const n = e.target.dataset.note;
+  if (n !== undefined){ const v = e.target.value.trim(); if (v) state.notes[n] = e.target.value; else delete state.notes[n]; save(); }
+});
+panel.addEventListener('change', e => {
+  const fl = e.target.dataset.flag;
+  if (fl !== undefined){ if (e.target.checked) state.flags[fl] = true; else delete state.flags[fl]; e.target.closest('.row').classList.toggle('flagged', e.target.checked); save(); return; }
+  const sw = e.target.dataset.swap;
+  if (sw !== undefined && e.target.value !== ''){
+    const i = +e.target.value, old = F[state.assign[i]];
+    state.assign[i] = sw; state.feat = i;
+    setView('sunday', {scrollFeat:true}); save();
+    toast(`${F[sw].name} now takes ${MONTHS[i]}. ${old.name} moved to the alternates.`);
+  }
+});
+panel.addEventListener('mouseover', e => {
+  const row = e.target.closest('.row[data-id]');
+  $$('#sheets .sg.hl').forEach(s => s.classList.remove('hl'));
+  if (row && state.view === 'daily') $(`#sheets .sg[data-id="${row.dataset.id}"]`)?.classList.add('hl');
+});
+panel.addEventListener('mouseleave', () => $$('#sheets .sg.hl').forEach(s => s.classList.remove('hl')));
+
+/* drag and drop between lists */
+let dragId = null;
+panel.addEventListener('dragstart', e => {
+  const row = e.target.closest('.row[data-id]'); if (!row) return;
+  if (e.target.closest('textarea,a,button,select,input,summary')) { e.preventDefault(); return; }
+  dragId = row.dataset.id; row.classList.add('dragging');
+  e.dataTransfer.effectAllowed = 'move'; e.dataTransfer.setData('text/plain', dragId);
+});
+panel.addEventListener('dragend', () => { dragId = null; $$('.row.dragging,.row.drop-before,.row.drop-after').forEach(r => r.classList.remove('dragging','drop-before','drop-after')); $$('.list.drop').forEach(l => l.classList.remove('drop')); });
+function dropTarget(e){
+  const list = e.target.closest('#inList,#benchList'); if (!list) return null;
+  const row = e.target.closest('.row[data-id]');
+  let before = true;
+  if (row){ const r = row.getBoundingClientRect(); before = e.clientY < r.top + r.height / 2; }
+  return {list, row, before};
+}
+panel.addEventListener('dragover', e => {
+  if (!dragId) return; const t = dropTarget(e); if (!t) return;
+  e.preventDefault();
+  $$('.row.drop-before,.row.drop-after').forEach(r => r.classList.remove('drop-before','drop-after'));
+  $$('.list.drop').forEach(l => l.classList.remove('drop'));
+  if (t.list.id === 'inList' && t.row) t.row.classList.add(t.before ? 'drop-before' : 'drop-after');
+  else t.list.classList.add('drop');
+});
+panel.addEventListener('drop', e => {
+  if (!dragId) return; const t = dropTarget(e); if (!t) return;
+  e.preventDefault();
+  const id = dragId, wasIn = state.order.includes(id);
+  if (t.list.id === 'benchList'){ if (wasIn) removeMethod(id); return; }
+  let idx = state.order.length;
+  if (t.row){ idx = state.order.indexOf(t.row.dataset.id) + (t.before ? 0 : 1); }
+  if (wasIn){
+    const from = state.order.indexOf(id); state.order.splice(from, 1); if (from < idx) idx--;
+    state.order.splice(idx, 0, id); renderAll(true); toast(`Moved “${M[id].title}”. The page re-flowed.`);
+  } else addMethod(id, idx);
+});
+
+/* stage events */
+$('.views').addEventListener('click', e => { const b = e.target.closest('[data-view]'); if (b) setView(b.dataset.view); });
+$('#subbar').addEventListener('click', e => {
+  const n = e.target.closest('[data-nav]'); if (!n) return;
+  state.feat = (state.feat + +n.dataset.nav + 12) % 12; setView('sunday', {scrollFeat:true});
+});
+$('#subbar').addEventListener('change', e => { if (e.target.id === 'featSel'){ state.feat = +e.target.value; setView('sunday', {scrollFeat:true}); } });
+function focusRow(id){
+  state.tab = 'daily'; renderPanel();
+  const row = $(`#inList .row[data-id="${id}"]`); if (!row) return;
+  row.scrollIntoView({block:'center', behavior: reduceMotion ? 'auto' : 'smooth'});
+  row.classList.remove('flash'); void row.offsetWidth; row.classList.add('flash');
+}
+$('#sheets').addEventListener('click', e => { const sg = e.target.closest('.sg'); if (sg) focusRow(sg.dataset.id); });
+$('#sheets').addEventListener('keydown', e => { if ((e.key === 'Enter' || e.key === ' ') && e.target.classList.contains('sg')){ e.preventDefault(); focusRow(e.target.dataset.id); } });
+$('#sampleToggle').addEventListener('change', e => { state.sample = e.target.checked; renderStage(false); save(); });
+$('#printBtn').addEventListener('click', () => window.print());
+
+/* footer actions */
+async function copyText(text, okMsg){
+  try { await navigator.clipboard.writeText(text); toast(okMsg); }
+  catch(err){
+    const ta = document.createElement('textarea'); ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0'; document.body.appendChild(ta); ta.select();
+    try { document.execCommand('copy'); toast(okMsg); } catch(e2){ toast('Couldn’t reach the clipboard. Select the text in the address bar instead.'); }
+    ta.remove();
+  }
+}
+function summaryText(){
+  const today = new Date().toLocaleDateString('en-GB', {day:'numeric', month:'long', year:'numeric'});
+  const line = (m, i) => `${i !== undefined ? (i + 1) + '. ' : '- '}${m.name} (${TIME[m.time].label}, ${EV[m.ev].label.toLowerCase()} evidence)${state.flags[m.id] ? ' [FLAGGED]' : ''}${state.notes[m.id] ? `\n   Note: ${state.notes[m.id].trim()}` : ''}`;
+  const bench = METHODS.filter(m => !state.order.includes(m.id));
+  return [
+    `My Vision Book ${YEAR}: layout decisions, ${today}`, '',
+    `Daily page (${Math.round(LAST_FILL * 100)}% of one A4 page${LAST_PAGES > 1 ? ', currently two sheets a day' : ''}):`,
+    ...state.order.map((id, i) => line(M[id], i)), '',
+    'Considered, not on the page:', ...bench.map(m => line(m)), '',
+    'Feature Sundays:', ...state.assign.map((id, i) => `- Sun ${firstSunday(YEAR, i)} ${MON3[i]}: ${F[id].name}, ${F[id].method}`), '',
+    `Live layout: ${linkURL()}`
+  ].join('\n');
+}
+$('#copySummary').addEventListener('click', () => copyText(summaryText(), 'Decision summary copied. Paste it into an email or chat.'));
+$('#copyLink').addEventListener('click', () => { const u = linkURL(); history.replaceState(null, '', u); copyText(u, 'Link copied. It opens with this exact layout and these Sundays.'); });
+$('#resetBtn').addEventListener('click', () => {
+  const before = JSON.stringify({order:state.order, assign:state.assign});
+  state.order = [...DEFAULT_ORDER]; state.assign = [...DEFAULT_ASSIGN];
+  renderAll(true);
+  toast('Back to the original proposal. Notes and flags were kept.', () => { const b = JSON.parse(before); state.order = b.order; state.assign = b.assign; renderAll(true); });
+});
+
+/* boot */
+load();
+$('#sampleToggle').checked = state.sample;
+if (state.view === 'sunday') state.tab = 'sundays';
+let resizeT; addEventListener('resize', () => { clearTimeout(resizeT); resizeT = setTimeout(fit, 60); });
+renderAll(false);
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
+})();
+</script>
+</body>
+</html>
