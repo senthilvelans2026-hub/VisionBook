@@ -8,9 +8,10 @@
 <meta name="description" content="Proposed 365-day page layout for My Vision Book, with the research behind every section and twelve feature Sundays.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&family=Jost:wght@400;500;600&family=Kalam&family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,700;12..96,800&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Hanken+Grotesk:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&family=Jost:wght@400;500;600&family=Kalam&family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
 <style>
 :root{
+  --pf:'Libre Caslon Text',Georgia,serif; --lf:'Jost',sans-serif;
   --desk:#1E2536; --desk-hi:#2C3653;
   --paper:#F1F3F6; --paper-2:#E7EBF1; --ink:#1B2232; --muted:#586174; --rule:#D3D8E1; --link:#244A8F;
   --gold:#A97C34; --gold-soft:#E2B867;
@@ -33,11 +34,11 @@ a{color:var(--link)}
 .app{display:grid;grid-template-columns:minmax(0,1fr) minmax(400px,470px);height:100vh}
 .stage{display:flex;flex-direction:column;min-width:0;min-height:0;color:#E9E3D6;
   background:radial-gradient(110% 75% at 50% 28%,var(--desk-hi) 0%,var(--desk) 55%,#181D2B 100%)}
-.bar{display:flex;align-items:center;gap:18px;padding:14px 22px;border-bottom:1px solid rgba(255,255,255,.08);flex-wrap:wrap}
+.bar{display:flex;align-items:center;gap:14px;padding:12px 22px;border-bottom:1px solid rgba(255,255,255,.08);flex-wrap:wrap}
 .brand h1{font:700 19px/1.15 'Libre Caslon Text',Georgia,serif;margin:0;color:#F6EEDC}
 .brand p{margin:3px 0 0;font-size:12.5px;color:#A9B1C4}
 .views{display:flex;background:rgba(255,255,255,.07);border-radius:999px;padding:3px;margin-left:auto}
-.views button{border:0;background:none;padding:7px 15px;border-radius:999px;font-size:13.5px;color:#C9CFDC}
+.views button{border:0;background:none;padding:7px 12px;border-radius:999px;font-size:13px;color:#C9CFDC;white-space:nowrap}
 .views button[aria-selected=true]{background:#F6EEDC;color:var(--desk);font-weight:600}
 .tools{display:flex;align-items:center;gap:14px}
 .switch{display:flex;align-items:center;gap:8px;font-size:13px;color:#C9CFDC;cursor:pointer;user-select:none}
@@ -62,22 +63,22 @@ a{color:var(--link)}
 /* ---------- printed page (client brand) ---------- */
 .page{width:794px;height:1123px;flex:none;background:var(--cream);color:var(--brown);position:relative;overflow:hidden;
   padding:36px 40px 30px;display:grid;grid-template-rows:96px minmax(0,1fr) 20px;row-gap:14px;
-  font-family:'Libre Caslon Text',Georgia,serif;box-shadow:0 30px 60px -20px rgba(0,0,0,.55),0 2px 6px rgba(0,0,0,.25);border-radius:2px}
+  font-family:var(--pf);box-shadow:0 30px 60px -20px rgba(0,0,0,.55),0 2px 6px rgba(0,0,0,.25);border-radius:2px}
 .pg-h{display:grid;grid-template-columns:1fr auto;align-items:start;border-bottom:1px solid var(--gold);padding-bottom:10px}
 .pg-title{font-weight:700;font-size:31px;letter-spacing:.015em;line-height:1}
 .pg-tag{font-style:italic;color:var(--gold);font-size:16px;margin-top:8px}
-.pg-sub{font:500 8.5px/1 'Jost',sans-serif;letter-spacing:.3em;margin-top:9px;color:var(--brown)}
+.pg-sub{font:500 8.5px/1 var(--lf);letter-spacing:.3em;margin-top:9px;color:var(--brown)}
 .pg-meta{display:flex;flex-direction:column;align-items:flex-end;gap:7px}
 .pg-chip{background:var(--m-bg);border-radius:8px;padding:9px 16px;font-weight:700;font-size:17px;letter-spacing:.04em;min-width:150px;text-align:center;white-space:nowrap}
 .pg-chip.feat{background:var(--brown);color:var(--cream);font-size:13px;letter-spacing:.14em;padding:11px 16px}
-.pg-date{font:400 10px 'Jost',sans-serif;letter-spacing:.06em;white-space:nowrap}
+.pg-date{font:400 10px var(--lf);letter-spacing:.06em;white-space:nowrap}
 .pg-date .hw{font-size:14px;margin-left:4px}
 .pg-wd{display:flex;gap:4px}
-.pg-wd span{width:15px;height:15px;border:1px solid var(--pline);border-radius:50%;font:500 7.5px/13px 'Jost',sans-serif;text-align:center}
+.pg-wd span{width:15px;height:15px;border:1px solid var(--pline);border-radius:50%;font:500 7.5px/13px var(--lf);text-align:center}
 .pg-wd span.on{border-color:var(--pen);box-shadow:0 0 0 1px var(--pen)}
 .pg-body{display:flex;flex-direction:column;gap:12px;min-height:0}
 .pg-row{display:flex;gap:12px;min-height:0}
-.pg-f{display:flex;justify-content:space-between;align-items:center;font:400 8.5px 'Jost',sans-serif;letter-spacing:.22em;color:var(--brown-2);border-top:1px solid var(--pline);padding-top:6px}
+.pg-f{display:flex;justify-content:space-between;align-items:center;font:400 8.5px var(--lf);letter-spacing:.22em;color:var(--brown-2);border-top:1px solid var(--pline);padding-top:6px}
 .fill-notes{flex:1 1 0;min-height:0;border:1px solid var(--pline);border-radius:10px;padding:8px 12px;
   background:#FFFDF8 repeating-linear-gradient(to bottom,transparent 0 21px,var(--pline) 21px 22px);background-origin:content-box;background-clip:content-box}
 .fill-notes span{font-weight:700;font-size:12px;letter-spacing:.08em;text-transform:uppercase;background:#FFFDF8;padding-right:8px}
@@ -91,44 +92,44 @@ a{color:var(--link)}
 .t-anytime{--bg:var(--x-bg);--bd:var(--x-bd);--tc:var(--x-rule)}
 .sg-h{background:var(--bg);display:flex;justify-content:space-between;align-items:center;padding:6px 12px 5px;border-bottom:1px solid var(--bd);flex:none}
 .sg-t{font-weight:700;font-size:12px;letter-spacing:.08em;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.sg-ic{display:flex;align-items:center;gap:4px;font:500 7.5px 'Jost',sans-serif;letter-spacing:.18em;text-transform:uppercase;color:var(--brown-2);flex:none}
+.sg-ic{display:flex;align-items:center;gap:4px;font:500 7.5px var(--lf);letter-spacing:.18em;text-transform:uppercase;color:var(--brown-2);flex:none}
 .sg-ic svg{width:11px;height:11px}
 .sg-p{font-style:italic;font-size:10.8px;color:var(--brown-2);padding:5px 12px 0;flex:none;line-height:1.35}
 .sg-b{flex:1;min-height:0;display:flex;flex-direction:column;padding:0 12px 8px;--lw:0px}
 .ln{flex:1 1 0;min-height:19px;border-bottom:1px solid var(--pline);display:flex;align-items:flex-end;gap:6px;padding-bottom:2px;min-width:0}
-.lab{font:500 7.6px/1.1 'Jost',sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--brown-2);flex:none;min-width:var(--lw);padding-bottom:2px}
+.lab{font:500 7.6px/1.1 var(--lf);letter-spacing:.12em;text-transform:uppercase;color:var(--brown-2);flex:none;min-width:var(--lw);padding-bottom:2px}
 .hw{font-family:'Kalam',cursive;font-size:12.5px;line-height:1;color:var(--pen);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;padding-bottom:1px}
 .cb{width:10px;height:10px;border:1px solid var(--brown-2);border-radius:2px;flex:none;position:relative;margin-bottom:3px}
 .cb.on::after{content:'';position:absolute;left:2px;top:-3px;width:4px;height:8px;border:solid var(--pen);border-width:0 2px 2px 0;transform:rotate(40deg)}
-.ring{width:11px;height:11px;border:1px solid var(--brown-2);border-radius:50%;display:inline-grid;place-items:center;font:500 7px 'Jost',sans-serif;flex:none;margin-bottom:2px}
+.ring{width:11px;height:11px;border:1px solid var(--brown-2);border-radius:50%;display:inline-grid;place-items:center;font:500 7px var(--lf);flex:none;margin-bottom:2px}
 .ring.on{border-color:var(--pen);box-shadow:0 0 0 1.5px var(--pen)}
-.opt{display:inline-flex;align-items:center;gap:4px;font:400 9px 'Jost',sans-serif;margin-right:8px;padding-bottom:1px}
-.ct{font:400 9px 'Jost',sans-serif;color:var(--brown);display:inline-flex;align-items:center;gap:5px;padding-bottom:1px}
-.tiny{font:italic 8.5px/1.3 'Libre Caslon Text',serif;color:var(--brown-2);padding-top:4px;flex:none}
-.n{font:600 9px 'Jost',sans-serif;color:var(--brown-2);padding-bottom:3px;flex:none}
+.opt{display:inline-flex;align-items:center;gap:4px;font:400 9px var(--lf);margin-right:8px;padding-bottom:1px}
+.ct{font:400 9px var(--lf);color:var(--brown);display:inline-flex;align-items:center;gap:5px;padding-bottom:1px}
+.tiny{font:italic 8.5px/1.3 var(--pf);color:var(--brown-2);padding-top:4px;flex:none}
+.n{font:600 9px var(--lf);color:var(--brown-2);padding-bottom:3px;flex:none}
 .tr{display:grid;grid-template-columns:14px 1fr 160px 30px;gap:10px;flex:1 1 0;min-height:22px;align-items:end}
 .tr .ln{height:100%;min-height:0}
 .tr.th{flex:none;min-height:0;padding-top:5px}
-.tr.th span{font:500 7.4px 'Jost',sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--brown-2)}
+.tr.th span{font:500 7.4px var(--lf);letter-spacing:.14em;text-transform:uppercase;color:var(--brown-2)}
 .tr .c{display:flex;justify-content:center;padding-bottom:2px}
 .gt{display:grid;grid-template-columns:10px 1fr auto 1fr;gap:6px;flex:1 1 0;min-height:21px;align-items:end}
 .gt .ln{height:100%;min-height:0}
-.bc{font:italic 9px 'Libre Caslon Text',serif;color:var(--brown-2);padding-bottom:3px}
+.bc{font:italic 9px var(--pf);color:var(--brown-2);padding-bottom:3px}
 .fx{display:flex;gap:12px;flex:1;min-height:0;padding-top:6px}
 .fx .dot{width:58px;height:58px;flex:none;align-self:center}
 .fx-r{flex:1;display:flex;flex-direction:column;min-width:0}
 .hab{display:flex;justify-content:space-between;gap:6px;padding:8px 0 4px;flex:none}
-.hb{display:flex;flex-direction:column;align-items:center;gap:3px;font:600 8px 'Jost',sans-serif;color:var(--brown-2);flex:1;border:1px solid var(--pline);border-radius:6px;padding:4px 0 2px}
+.hb{display:flex;flex-direction:column;align-items:center;gap:3px;font:600 8px var(--lf);color:var(--brown-2);flex:1;border:1px solid var(--pline);border-radius:6px;padding:4px 0 2px}
 .hb .cb{width:12px;height:12px;margin:0}
-.unit{font:400 8px 'Jost',sans-serif;color:var(--brown-2);padding-bottom:3px}
+.unit{font:400 8px var(--lf);color:var(--brown-2);padding-bottom:3px}
 .w3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;flex:1;min-height:0;padding-top:6px}
 .w3c{display:flex;flex-direction:column;min-height:0}
-.w3h{font:500 8px 'Jost',sans-serif;letter-spacing:.2em;text-transform:uppercase;text-align:center;background:var(--bg);border-radius:4px;padding:4px 0;flex:none}
+.w3h{font:500 8px var(--lf);letter-spacing:.2em;text-transform:uppercase;text-align:center;background:var(--bg);border-radius:4px;padding:4px 0;flex:none}
 .w3c.cm{--bg:var(--m-bg)} .w3c.ca{--bg:var(--a-bg)} .w3c.ce{--bg:var(--e-bg)}
 .ga{display:grid;grid-template-columns:100px repeat(3,1fr);gap:8px;flex:1 1 0;min-height:20px;align-items:end}
 .ga .ln{height:100%;min-height:0}
-.gal{font:700 9.5px 'Libre Caslon Text',serif;padding-bottom:3px}
-.bank{display:flex;flex-wrap:wrap;gap:4px 10px;font:400 8.6px 'Jost',sans-serif;color:var(--brown-2);padding:5px 0 2px;flex:none}
+.gal{font:700 9.5px var(--pf);padding-bottom:3px}
+.bank{display:flex;flex-wrap:wrap;gap:4px 10px;font:400 8.6px var(--lf);color:var(--brown-2);padding:5px 0 2px;flex:none}
 .bank span{border-bottom:1px dotted var(--pline)}
 .chk2{display:grid;grid-template-columns:1fr 1fr;column-gap:12px;flex:1;min-height:0}
 .chk2 .ln{min-height:20px}
@@ -139,11 +140,11 @@ a{color:var(--link)}
 .ft-intro{display:grid;grid-template-columns:250px 1fr;gap:22px;flex:none;padding-top:2px}
 .ft-k{font-style:italic;color:var(--gold);font-size:13px}
 .ft-name{font-weight:700;font-size:26px;line-height:1.05;margin-top:3px}
-.ft-role{font:500 9px 'Jost',sans-serif;letter-spacing:.18em;text-transform:uppercase;color:var(--brown-2);margin-top:6px}
+.ft-role{font:500 9px var(--lf);letter-spacing:.18em;text-transform:uppercase;color:var(--brown-2);margin-top:6px}
 .ft-method{font-style:italic;font-size:16px;margin-top:10px;border-left:3px solid var(--gold);padding-left:9px;line-height:1.25}
 .ft-how{margin:0;padding:0 0 0 18px;font-size:12.4px;line-height:1.45;color:var(--brown)}
 .ft-how li{margin-bottom:5px;padding-left:2px}
-.ft-how li::marker{font:600 10px 'Jost',sans-serif;color:var(--gold)}
+.ft-how li::marker{font:600 10px var(--lf);color:var(--gold)}
 .ft-why{margin:0;font-size:11.6px;line-height:1.45;background:var(--m-bg);border-radius:8px;padding:8px 12px;flex:none}
 .ft-why b{font-weight:700}
 .ft-fields{flex:1;min-height:0;display:flex;flex-direction:column;gap:10px}
@@ -153,20 +154,20 @@ a{color:var(--link)}
 .ff-box{flex:1;min-height:30px}
 .ff-pair{display:flex;gap:10px;min-height:0}
 .ff-pair>.ff{flex:1 1 0;min-width:0}
-.ff-inline{flex:none;font:400 10px 'Jost',sans-serif;letter-spacing:.04em;display:flex;gap:18px;flex-wrap:wrap;align-items:flex-end;padding:2px 2px 0}
+.ff-inline{flex:none;font:400 10px var(--lf);letter-spacing:.04em;display:flex;gap:18px;flex-wrap:wrap;align-items:flex-end;padding:2px 2px 0}
 .blank{display:inline-block;width:110px;border-bottom:1px solid var(--brown-2);margin-left:4px}
 .blank.s{width:54px}
 .cols{display:grid;gap:0 12px;flex:1;min-height:0;grid-auto-rows:minmax(18px,1fr)}
-.cols .ch{font:500 7.6px 'Jost',sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--brown-2);align-self:end;padding-bottom:2px;border-bottom:1px solid var(--brown-2)}
+.cols .ch{font:500 7.6px var(--lf);letter-spacing:.14em;text-transform:uppercase;color:var(--brown-2);align-self:end;padding-bottom:2px;border-bottom:1px solid var(--brown-2)}
 .cols .ln{min-height:0}
-.vgrid{display:grid;grid-template-columns:100px repeat(7,1fr);flex:1;min-height:0;font:400 8.5px 'Jost',sans-serif;grid-auto-rows:1fr;border-top:1px solid var(--pline);border-left:1px solid var(--pline)}
+.vgrid{display:grid;grid-template-columns:100px repeat(7,1fr);flex:1;min-height:0;font:400 8.5px var(--lf);grid-auto-rows:1fr;border-top:1px solid var(--pline);border-left:1px solid var(--pline)}
 .vgrid span{border-right:1px solid var(--pline);border-bottom:1px solid var(--pline);display:flex;align-items:center;padding:0 6px;min-height:0;overflow:hidden}
 .vgrid .vh{font-weight:600;letter-spacing:.1em;justify-content:center;background:var(--m-bg)}
 .tri{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;flex:1;min-height:0}
 .tally{display:grid;grid-template-columns:repeat(15,1fr);gap:5px;flex:1;min-height:0;padding-top:4px}
-.tally span{border:1px solid var(--pline);border-radius:4px;display:flex;flex-direction:column;align-items:center;justify-content:space-between;font:500 7.5px 'Jost',sans-serif;padding:3px 0}
-.cheque{flex:none;height:150px;border:1.5px solid var(--brown);border-radius:6px;background:repeating-linear-gradient(135deg,#FBF3E3 0 6px,#F7EEDB 6px 12px);padding:14px 18px;display:grid;grid-template-columns:1fr 160px;grid-template-rows:auto 1fr auto;gap:8px 20px;font:400 10px 'Jost',sans-serif;letter-spacing:.06em}
-.cheque .bank-n{font:700 13px 'Libre Caslon Text',serif;letter-spacing:.06em}
+.tally span{border:1px solid var(--pline);border-radius:4px;display:flex;flex-direction:column;align-items:center;justify-content:space-between;font:500 7.5px var(--lf);padding:3px 0}
+.cheque{flex:none;height:150px;border:1.5px solid var(--brown);border-radius:6px;background:repeating-linear-gradient(135deg,#FBF3E3 0 6px,#F7EEDB 6px 12px);padding:14px 18px;display:grid;grid-template-columns:1fr 160px;grid-template-rows:auto 1fr auto;gap:8px 20px;font:400 10px var(--lf);letter-spacing:.06em}
+.cheque .bank-n{font:700 13px var(--pf);letter-spacing:.06em}
 .cheque .amt{border:1px solid var(--brown);border-radius:4px;display:flex;align-items:center;padding:0 8px;font-weight:600;height:30px}
 .cheque .cl{display:flex;flex-direction:column;justify-content:space-around}
 .cheque .cl div{display:flex;align-items:flex-end;gap:6px}
@@ -174,7 +175,7 @@ a{color:var(--link)}
 .cheque .sig{grid-column:2;border-top:1px solid var(--brown);text-align:center;padding-top:3px;font-size:8.5px}
 .coupon{flex:none;border-top:1.5px dashed var(--gold);padding-top:10px;display:grid;grid-template-columns:auto 1fr 64px;gap:12px;align-items:center;font-size:11px;line-height:1.4;position:relative}
 .coupon .sc{font-size:15px;color:var(--gold);position:absolute;top:-12px;left:-4px;background:var(--cream);padding:0 4px}
-.coupon .qr{width:64px;height:64px;border:1.5px dashed var(--brown-2);border-radius:6px;display:grid;place-items:center;font:600 9px 'Jost',sans-serif;letter-spacing:.2em;color:var(--brown-2)}
+.coupon .qr{width:64px;height:64px;border:1.5px dashed var(--brown-2);border-radius:6px;display:grid;place-items:center;font:600 9px var(--lf);letter-spacing:.2em;color:var(--brown-2)}
 .coupon .lead{font-weight:700}
 
 /* year sheet */
@@ -287,20 +288,392 @@ details.more textarea{width:100%;margin-top:6px;border:1px solid var(--rule);bor
 .toast button{background:none;border:1px solid rgba(255,255,255,.4);color:#fff;border-radius:6px;padding:4px 9px;font-size:12.5px}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 
+
+/* ---------- design rail ---------- */
+.stage-body{flex:1;min-height:0;display:flex}
+.stage-body .canvas{min-width:0}
+.rail{flex:none;width:132px;padding:22px 0 22px 20px;display:flex;flex-direction:column;gap:16px;overflow:auto}
+.rail button{background:none;border:0;padding:0;text-align:left;color:#C9CFDC}
+.thumb{width:96px;height:136px;overflow:hidden;border-radius:3px;position:relative;box-shadow:0 6px 16px rgba(0,0,0,.35);outline:2px solid transparent;outline-offset:3px;transition:outline-color .15s}
+.thumb-in{transform-origin:0 0;transform:scale(.1209);pointer-events:none;width:794px}
+.rail button[aria-pressed=true] .thumb{outline-color:var(--gold-soft)}
+.rail button:hover .thumb{outline-color:rgba(226,184,103,.5)}
+.rail .tname{display:block;font-size:12.5px;font-weight:600;color:#EDE6D6;margin-top:8px}
+.rail button[aria-pressed=true] .tname{color:var(--gold-soft)}
+.rail .tdesc{display:block;font-size:11px;line-height:1.3;color:#9AA3B6;margin-top:1px;max-width:104px}
+.rail .orig{font-size:11.5px;text-decoration:underline;text-underline-offset:2px;color:#9AA3B6}
+.rail .orig[aria-pressed=true]{color:var(--gold-soft)}
+.design-blk{padding:14px 18px 16px;border-bottom:1px solid var(--rule)}
+.design-blk ul.links{margin-left:0}
+.page .badge{display:none}
+.bl{display:inline-block;border-bottom:1px solid currentColor;height:.85em;vertical-align:baseline}
+.dot .r1,.dot .r2{stroke:#C9A877;stroke-width:1}
+.dot .r3{fill:#3B2A1E}
+.dot .x{display:none;stroke-width:.6}
+.page .pencil,.page .spark,.page .arc{display:none}
+
+/* ================= LEDGER: crisp hairline grid ================= */
+.page.d-ledger{--cream:#F3F1EA;--brown:#5A2016;--brown-2:#8B5D52;--pline:#E4D5CD;--hair:#C9A196;--pen:#1F3F8C;--gold:#5A2016;--m-bg:#ECE4DA;
+  --pf:'Instrument Serif',Georgia,serif;--lf:'Jost',sans-serif;padding:0;grid-template-rows:154px minmax(0,1fr) 34px;row-gap:0}
+.d-ledger .lg-h{position:relative;border-bottom:1px solid var(--hair);padding:24px 40px 0}
+.d-ledger .lg-title{font:400 82px/.86 'Instrument Serif',Georgia,serif;letter-spacing:-.015em;text-align:center}
+.d-ledger .lg-meta{display:flex;gap:44px;align-items:center;margin-top:20px;font:400 9px 'Jost',sans-serif;letter-spacing:.22em;text-transform:uppercase}
+.d-ledger .lg-meta .hw{font-size:14px;letter-spacing:0;text-transform:none}
+.d-ledger .lg-wd{display:flex;gap:11px}
+.d-ledger .lg-wd span.on{color:var(--pen);border-bottom:1.5px solid var(--pen)}
+.d-ledger .lg-day{position:absolute;right:52px;bottom:-47px;width:94px;height:94px;border:1px solid var(--brown);border-radius:50%;background:var(--cream);display:flex;flex-direction:column;align-items:center;justify-content:center;font:400 7.5px 'Jost',sans-serif;letter-spacing:.24em;text-transform:uppercase;z-index:4}
+.d-ledger .lg-day b{font:400 30px/1 'Instrument Serif',serif;letter-spacing:0;margin:3px 0 3px;min-width:46px;min-height:28px;text-align:center;border-bottom:1px solid var(--hair);font-weight:400}
+.d-ledger .lg-day b .hw{font-size:22px}
+.d-ledger .pg-body{gap:0}
+.d-ledger .pg-row{gap:0;border-bottom:1px solid var(--hair)}
+.d-ledger .pg-body>:last-child{border-bottom:0}
+.d-ledger .sg{border:0;border-radius:0;background:transparent;overflow:visible;padding:13px 40px 10px;position:relative}
+.d-ledger .sg+.sg{border-left:1px solid var(--hair)}
+.d-ledger .sg.hl,.d-ledger .sg:focus-visible{box-shadow:inset 0 0 0 2px var(--gold-soft)}
+.d-ledger .sg-h{background:none;border:0;padding:0;justify-content:flex-start;align-items:baseline;gap:10px}
+.d-ledger .sg-t{font:400 10px var(--lf);letter-spacing:.17em}
+.d-ledger .sg-ic{font:italic 400 12px 'Instrument Serif',serif;letter-spacing:0;text-transform:none;color:var(--hair)}
+.d-ledger .sg-ic svg{display:none}
+.d-ledger .sg+.sg .sg-h{flex-direction:row-reverse}
+.d-ledger .sg+.sg .sg-p{text-align:right}
+.d-ledger .pg-body>.pg-row:first-child .sg:last-child .sg-h,.d-ledger .pg-body>.pg-row:first-child .sg:last-child .sg-p{padding-right:118px}
+.d-ledger .sg-p{padding:3px 0 0;font:italic 400 12.5px/1.3 'Instrument Serif',serif;color:var(--brown-2)}
+.d-ledger .sg-b{padding:4px 0 0}
+.d-ledger .ln{border-bottom:1px solid var(--pline)}
+.d-ledger .lab{color:var(--brown-2);letter-spacing:.16em}
+.d-ledger .n{font-size:0;padding-bottom:3px}
+.d-ledger .n::before{content:'(' attr(data-n) ')';font:400 9px 'Jost',sans-serif;letter-spacing:.04em;color:var(--brown)}
+.d-ledger .tr{grid-template-columns:26px 1fr 160px 30px}
+.d-ledger .gt{grid-template-columns:24px 1fr auto 1fr}
+.d-ledger .w3c .n{min-width:22px}
+.d-ledger .cb{border-radius:50%;border-color:var(--brown)}
+.d-ledger .ring{border-color:var(--brown)}
+.d-ledger .bc{font:italic 400 11px 'Instrument Serif',serif}
+.d-ledger .hab{gap:0;border-top:1px solid var(--pline);border-bottom:1px solid var(--pline);padding:0;margin-top:6px}
+.d-ledger .hb{border:0;border-radius:0;border-right:1px solid var(--pline);padding:5px 0}
+.d-ledger .hb:last-child{border-right:0}
+.d-ledger .dot .r1,.d-ledger .dot .r2{stroke:var(--brown)}
+.d-ledger .dot .r3{fill:var(--brown)}
+.d-ledger .dot .x{display:block;stroke:var(--hair)}
+.d-ledger .scale10{display:flex;align-items:center;justify-content:space-between;position:relative;flex:none;padding:6px 0 2px}
+.d-ledger .scale10::before{content:'';position:absolute;left:6px;right:6px;top:calc(50% + 2px);border-top:1px solid var(--brown)}
+.d-ledger .scale10 span{position:relative;width:14px;height:14px;border:1px solid var(--brown);border-radius:50%;background:var(--cream);font:400 6.5px/12px 'Jost',sans-serif;text-align:center}
+.d-ledger .scale10 span.on{background:var(--pen);border-color:var(--pen);color:#fff}
+.d-ledger .w3h{background:none;border-bottom:1px solid var(--hair);border-radius:0}
+.d-ledger .pg-f{border-top:1px solid var(--hair);padding:0 40px;color:var(--brown-2)}
+.d-ledger .fill-notes{border:0;border-radius:0;padding:13px 40px;background-clip:content-box}
+.d-ledger .fill-notes span{font:400 10px var(--lf);letter-spacing:.17em;background:var(--cream)}
+.d-ledger .empty{margin:30px 40px}
+.d-ledger .fb{padding:24px 40px 10px}
+.d-ledger .ft-name{font-weight:400;font-size:42px}
+.d-ledger .ft-method{border-left-color:var(--brown);font-size:19px}
+.d-ledger .ft-k{color:var(--brown-2)}
+.d-ledger .ft-why{background:none;border-top:1px solid var(--hair);border-bottom:1px solid var(--hair);border-radius:0;padding:8px 0;font-size:13px}
+.d-ledger .ft-how{font-size:14px}
+.d-ledger .ff{border:0;border-top:1px solid var(--hair);border-radius:0;background:transparent;padding:8px 0 4px}
+.d-ledger .ff-pair{gap:0}
+.d-ledger .ff-pair>.ff+.ff{border-left:1px solid var(--hair);padding-left:16px}
+.d-ledger .ff-pair>.ff:first-child{padding-right:16px}
+.d-ledger .ff-l{font:400 9.5px var(--lf);letter-spacing:.17em}
+.d-ledger .tri .ff{border:1px solid var(--pline);padding:5px 8px}
+.d-ledger .coupon{border-top-color:var(--brown)}
+.d-ledger .coupon .lead,.d-ledger .bank-n,.d-ledger .gal{font-weight:400}
+.d-ledger .vgrid .vh{background:transparent;font-weight:500}
+.d-ledger .cheque{background:none}
+
+/* ================= DOT GRID: quiet, minimal ================= */
+.page.d-dots{--cream:#FCFBF8;--brown:#2B2A28;--brown-2:#8E897F;--pline:#DAD6CE;--dot:#B4AEA3;--pen:#2A4A8E;--gold:#8E897F;--m-bg:#F3F1EC;
+  --pf:'Cormorant Garamond',Georgia,serif;--lf:'Jost',sans-serif;padding:40px 56px 30px;grid-template-rows:62px minmax(0,1fr) 22px;row-gap:12px;font-family:var(--pf)}
+.d-dots .dt-h{display:grid;grid-template-columns:1fr auto 1fr;align-items:end;border-bottom:1px solid var(--pline);padding-bottom:14px;font:400 17px var(--pf)}
+.d-dots .dt-h .r{text-align:right}
+.d-dots .dt-b{display:inline-block;min-width:110px;border-bottom:1px solid var(--brown);margin-left:6px;text-align:center;line-height:1}
+.d-dots .dt-b .hw{font-size:14px}
+.d-dots .dt-mark{font:500 8.5px 'Jost',sans-serif;letter-spacing:.38em;text-transform:uppercase;color:var(--brown-2);padding:0 20px 4px}
+.d-dots .pg-body{gap:10px}
+.d-dots .tg{flex:none;height:40px;display:flex;align-items:flex-end;font:500 31px/1 var(--pf);position:relative;letter-spacing:-.005em}
+.d-dots .tg.sep::before{content:'';position:absolute;left:30%;right:30%;top:4px;border-top:1px solid var(--pline)}
+.d-dots .tg.sep::after{content:'\2726';position:absolute;left:50%;top:-4px;transform:translateX(-50%);background:var(--cream);padding:0 10px;font-size:11px;line-height:1;color:var(--brown-2)}
+.d-dots .pg-row{gap:44px}
+.d-dots .sg{border:0;border-radius:0;background:transparent;overflow:visible}
+.d-dots .sg.hl,.d-dots .sg:focus-visible{box-shadow:0 0 0 6px var(--cream),0 0 0 7px var(--gold-soft)}
+.d-dots .sg-h{display:none}
+.d-dots .sg-p{padding:0 0 3px 18px;font:400 15.5px/1.25 var(--pf);color:var(--brown);font-style:normal}
+.d-dots .sg-p::after{content:' \2014'}
+.d-dots .sg-b{padding:0 0 0 18px}
+.d-dots .ln{border:0;background:radial-gradient(circle,var(--dot) .95px,transparent 1.35px) 0 100%/13px 6px repeat-x;min-height:21px}
+.d-dots .lab{font:italic 400 12.5px/1 var(--pf);letter-spacing:0;text-transform:none;color:var(--brown-2)}
+.d-dots .tr.th span{font:italic 400 12.5px var(--pf);letter-spacing:0;text-transform:none}
+.d-dots .n{font:italic 400 13px var(--pf)}
+.d-dots .bc,.d-dots .opt,.d-dots .ct{font:italic 400 12.5px var(--pf)}
+.d-dots .cb{border-color:var(--brown-2);border-radius:50%}
+.d-dots .ring{border-color:var(--brown-2)}
+.d-dots .hab{gap:16px}
+.d-dots .hb{border:0;border-bottom:1px solid var(--pline);border-radius:0;font:italic 400 12px var(--pf)}
+.d-dots .words{display:flex;justify-content:space-between;flex:none;padding:6px 0 4px;font:italic 400 13px var(--pf);color:var(--brown-2)}
+.d-dots .words span.on{color:var(--pen);text-decoration:underline;text-underline-offset:3px}
+.d-dots .tiny{font:italic 400 11.5px var(--pf)}
+.d-dots .dot .r1,.d-dots .dot .r2{stroke:var(--dot)}
+.d-dots .dot .r3{fill:var(--brown)}
+.d-dots .pg-f{border:0;justify-content:center;font:400 12px var(--pf);letter-spacing:.2em;color:var(--brown-2)}
+.d-dots .pg-f span:first-child{display:none}
+.d-dots .pg-f::before{content:'\2726';margin-right:12px}
+.d-dots .fill-notes{border:0;border-radius:0;background:radial-gradient(circle,var(--dot) .95px,transparent 1.35px) 0 0/13px 21px;padding:0 0 0 18px;background-clip:padding-box;background-origin:padding-box}
+.d-dots .fill-notes span{font:400 15.5px var(--pf);letter-spacing:0;text-transform:none;background:var(--cream);padding-right:6px}
+.d-dots .w3h{background:none;font:italic 400 13px var(--pf);letter-spacing:0;text-transform:none}
+.d-dots .gal{font:500 13px var(--pf)}
+.d-dots .frame{border-style:dotted}
+.d-dots .bank{font:italic 400 12px var(--pf)}
+.d-dots .ft-name{font-weight:500;font-size:36px}
+.d-dots .ft-role{font-family:'Jost',sans-serif}
+.d-dots .ft-k{color:var(--brown-2);font-size:15px}
+.d-dots .ft-method{border:0;padding:0;font-size:20px}
+.d-dots .ft-how{font:400 15px/1.35 var(--pf)}
+.d-dots .ft-why{background:none;padding:0;font:italic 400 15px/1.35 var(--pf);color:var(--brown-2)}
+.d-dots .ft-why b{font-weight:600;font-style:normal;color:var(--brown)}
+.d-dots .ff{border:0;background:transparent;padding:4px 0 0}
+.d-dots .ff-l{font:400 16px var(--pf);letter-spacing:0;text-transform:none}
+.d-dots .ff-l::after{content:' \2014'}
+.d-dots .ff-box{background:radial-gradient(circle,var(--dot) .95px,transparent 1.35px) 0 0/13px 13px}
+.d-dots .cols .ch{font:italic 400 13px var(--pf);letter-spacing:0;text-transform:none;border-bottom:0}
+.d-dots .vgrid .vh{background:none}
+.d-dots .coupon{border-top:1px solid var(--pline);font:400 15px/1.35 var(--pf)}
+.d-dots .coupon .sc{display:none}
+.d-dots .ff-inline{font:italic 400 14px var(--pf)}
+.d-dots .cheque{background:none;border-color:var(--brown-2)}
+.d-dots .tally span{border-style:dotted}
+
+/* ================= OFF-GRID: loose shapes, broken layout ================= */
+.page.d-off{--cream:#E6E4DF;--brown:#151515;--brown-2:#5E5E5E;--pline:#151515;--pen:#1D3FA0;--gold:#151515;--m-bg:#F1E17A;--mark:#F1E17A;
+  --pf:'Bricolage Grotesque','Hanken Grotesk',sans-serif;--lf:'Bricolage Grotesque','Hanken Grotesk',sans-serif;
+  padding:18px 36px 20px;grid-template-rows:100px minmax(0,1fr) 20px;row-gap:10px;font-family:var(--pf)}
+.d-off .of-h{position:relative}
+.d-off .of-blob{position:absolute;left:-22px;top:-10px;width:290px;height:128px;overflow:visible}
+.d-off .of-blob path{fill:none;stroke:var(--brown);vector-effect:non-scaling-stroke}
+.d-off .of-title{position:absolute;left:44px;top:18px;font:800 31px/.96 var(--pf);letter-spacing:-.035em}
+.d-off .of-date{position:absolute;right:0;top:2px;font:500 30px/1 var(--pf);letter-spacing:.04em;white-space:nowrap}
+.d-off .of-date .hw{font-size:26px}
+.d-off .of-wd{position:absolute;right:0;top:46px;display:flex;gap:12px;font:500 21px/1 var(--pf)}
+.d-off .of-wd span.on{outline:1.6px solid var(--pen);border-radius:50%;outline-offset:3px}
+.d-off .of-day{position:absolute;right:6px;top:74px;font:400 15px 'Kalam',cursive;transform:rotate(-3deg);color:var(--brown-2);white-space:nowrap}
+.d-off .of-day .bl{width:40px}
+.d-off .spark{display:block;position:absolute;width:18px;height:18px;z-index:3}
+.d-off .spark path{fill:var(--brown)}
+.d-off .pg-body{gap:9px}
+.d-off .pg-row{gap:18px}
+.d-off .sg{border:0;border-radius:0;background:transparent;overflow:visible;position:relative}
+.d-off .sg.hl,.d-off .sg:focus-visible{box-shadow:none;outline:2px dashed var(--pen);outline-offset:5px}
+.d-off .sg-h{background:none;border:0;padding:0 0 1px;justify-content:flex-start;gap:8px;align-items:baseline;position:relative;z-index:1}
+.d-off .sg-t{font:700 14.5px var(--pf);letter-spacing:-.01em;text-transform:none;overflow:visible}
+.d-off .sg-ic{font:400 12px 'Kalam',cursive;letter-spacing:0;text-transform:none;color:var(--brown-2)}
+.d-off .sg-ic svg{display:none}
+.d-off .sg-p{font:400 10.8px/1.3 var(--pf);font-style:normal;color:var(--brown-2);padding:0;position:relative;z-index:1}
+.d-off .sg-b{padding:3px 0 0;position:relative;z-index:1}
+.d-off .ln{border-bottom:1.2px solid var(--brown)}
+.d-off .lab{font:600 8px var(--pf);letter-spacing:.05em;color:var(--brown-2)}
+.d-off .cb{border:1.4px solid var(--brown);border-radius:3px}
+.d-off .ring{border:1.3px solid var(--brown)}
+.d-off .opt{font:400 10px var(--pf)}
+.d-off .tiny{font:400 12px 'Kalam',cursive}
+.d-off .t1{transform:rotate(-1.1deg)}
+.d-off .t2{transform:rotate(.9deg)}
+.d-off .t3{transform:rotate(-.4deg)}
+.d-off .mark .sg-t{background:linear-gradient(transparent 50%,var(--mark) 50%,var(--mark) 92%,transparent 92%);padding:0 4px}
+.d-off .v-blob{padding:13px 22px 11px}
+.d-off .v-blob::before,.d-off .v-blob::after{content:'';position:absolute;inset:0;border:1.4px solid var(--brown);pointer-events:none;border-radius:38px 64px 34px 56px/34px 28px 48px 38px}
+.d-off .v-blob::after{inset:3px -4px -4px 4px;border-width:1px;border-radius:58px 36px 62px 30px/28px 46px 32px 42px;transform:rotate(-.7deg)}
+.d-off .v-blob2::before{border-radius:70px 26px 60px 32px/40px 30px 46px 26px}
+.d-off .v-blob2::after{border-radius:26px 66px 30px 58px/32px 44px 26px 50px;transform:rotate(.8deg)}
+.d-off .v-box{padding:14px 20px 12px;border:1.4px solid var(--brown);border-radius:4px}
+.d-off .pencil{display:block;position:absolute;right:10px;bottom:8px;width:17px;height:17px;color:var(--brown);z-index:2}
+.d-off .v-ellipse{padding:28px 42px 16px}
+.d-off .v-ellipse::before{content:'';position:absolute;inset:8px 0 0 0;border:1.4px solid var(--brown);border-radius:50%;transform:rotate(-2deg);pointer-events:none}
+.d-off .v-ellipse .sg-h{display:none}
+.d-off .v-ellipse .sg-p{text-align:center}
+.d-off .arc{display:block;position:absolute;left:50%;top:-14px;width:250px;margin-left:-125px;height:46px;overflow:visible;z-index:2}
+.d-off .arc text{font:700 16px var(--pf);fill:var(--brown);letter-spacing:-.01em}
+.d-off .v-plain{padding:2px}
+.d-off .nohead .sg-h,.d-off .nohead .sg-p{display:none}
+.d-off .pills{display:flex;flex-direction:column;gap:6px;flex:1;padding-top:4px;min-height:0}
+.d-off .pill{flex:1 1 0;min-height:22px;border:1.3px solid var(--brown);border-radius:999px;display:flex;align-items:center;gap:8px;padding:0 14px 0 4px;min-width:0}
+.d-off .pill.g{display:grid;grid-template-columns:20px 1fr auto 1fr;gap:8px}
+.d-off .pill b{flex:none;width:20px;height:20px;border-radius:50%;background:var(--brown);color:var(--cream);display:grid;place-items:center;font:700 10px var(--pf)}
+.d-off .pill .lab{min-width:56px;padding:0}
+.d-off .pill .bc{font:400 11px 'Kalam',cursive}
+.d-off .stag1{margin-right:34px}
+.d-off .stag2{margin-left:26px}
+.d-off .stag3{margin-left:8px;margin-right:16px}
+.d-off .of-pri{display:flex;gap:14px;flex:1;min-height:0}
+.d-off .of-side{writing-mode:vertical-rl;transform:rotate(180deg);font:800 22px/1 var(--pf);letter-spacing:-.02em;text-align:center;background:linear-gradient(90deg,transparent 14%,var(--mark) 14%,var(--mark) 86%,transparent 86%);padding:4px 0}
+.d-off .of-rows{flex:1;display:flex;flex-direction:column;min-width:0}
+.d-off .pr{flex:1 1 0;display:flex;align-items:flex-end;gap:10px;min-height:0}
+.d-off .pr .big{font:800 26px/1 var(--pf);width:20px;flex:none}
+.d-off .pr .ln{flex:1;min-height:0;height:100%}
+.d-off .where{flex:none;width:130px;border:1.2px solid var(--brown);border-radius:999px;padding:3px 10px;font:400 9px var(--pf);color:var(--brown-2);margin-bottom:2px;white-space:nowrap;overflow:hidden}
+.d-off .pr .cb{margin-bottom:5px}
+.d-off .tgt-wrap{display:flex;gap:14px;flex:1;min-height:0;align-items:center}
+.d-off .tgt{width:96px;height:96px;flex:none;overflow:visible}
+.d-off .tgt text{font:500 8.6px var(--pf);fill:var(--brown);letter-spacing:.05em}
+.d-off .tgt circle{fill:none;stroke:var(--brown);stroke-width:1.2}
+.d-off .tgt .c3{fill:var(--brown)}
+.d-off .wave5{position:relative;display:flex;justify-content:space-between;padding:6px 4px;flex:none}
+.d-off .wave5 svg{position:absolute;left:0;top:50%;width:100%;height:16px;transform:translateY(-50%);overflow:visible}
+.d-off .wave5 svg path{fill:none;stroke:var(--brown);stroke-width:1.2;vector-effect:non-scaling-stroke}
+.d-off .wave5 span{position:relative;width:26px;height:26px;border:1.4px solid var(--brown);border-radius:50%;background:var(--cream);display:grid;place-items:center;font:700 10px var(--pf)}
+.d-off .wave5 span.on{background:var(--mark)}
+.d-off .ast{width:11px;height:11px;flex:none;margin-bottom:4px}
+.d-off .hb{border:1.3px solid var(--brown);border-radius:12px}
+.d-off .pg-f{border:0;font:400 13px 'Kalam',cursive;letter-spacing:0;color:var(--brown-2);text-transform:lowercase}
+.d-off .fill-notes{border:1.4px solid var(--brown);border-radius:30px 60px 26px 50px/26px 30px 44px 30px;background:repeating-linear-gradient(to bottom,transparent 0 21px,rgba(21,21,21,.35) 21px 22px);background-origin:content-box;background-clip:content-box;padding:14px 26px}
+.d-off .fill-notes span{font:700 14px var(--pf);text-transform:none;letter-spacing:0;background:var(--cream)}
+.d-off .w3h{background:var(--mark);border-radius:999px}
+.d-off .ft-name{font-weight:800;font-size:30px;letter-spacing:-.03em}
+.d-off .ft-k{font:400 15px 'Kalam',cursive;color:var(--brown-2)}
+.d-off .ft-role{font-family:var(--pf)}
+.d-off .ft-method{border:0;padding:0 4px;font:600 17px var(--pf);display:inline-block;background:linear-gradient(transparent 50%,var(--mark) 50%,var(--mark) 92%,transparent 92%)}
+.d-off .ft-how{font:400 12.5px/1.45 var(--pf)}
+.d-off .ft-why{background:var(--mark);border-radius:26px;padding:9px 20px;transform:rotate(-.5deg)}
+.d-off .ff{border:1.4px solid var(--brown);background:transparent;border-radius:28px 52px 24px 44px/24px 30px 40px 28px;padding:9px 20px 10px}
+.d-off .ft-fields>.ff:nth-child(odd){transform:rotate(-.45deg)}
+.d-off .ft-fields>.ff:nth-child(even){transform:rotate(.4deg);border-radius:46px 26px 50px 30px/30px 44px 26px 38px}
+.d-off .ff-l{font:700 13px var(--pf);letter-spacing:-.01em;text-transform:none}
+.d-off .cols .ch{font:600 9px var(--pf);letter-spacing:.03em;text-transform:none}
+.d-off .vgrid,.d-off .vgrid span{border-color:rgba(21,21,21,.35)}
+.d-off .vgrid .vh{background:var(--mark)}
+.d-off .coupon{border-top:1.5px dashed var(--brown)}
+.d-off .coupon .sc{color:var(--brown);background:var(--cream)}
+.d-off .coupon .qr{border-color:var(--brown);border-radius:14px;transform:rotate(3deg)}
+.d-off .cheque{background:#F4F2EC;border-radius:4px;transform:rotate(-1deg)}
+.d-off .tri .ff{transform:none;border-radius:999px;padding:6px 14px}
+
+/* ================= shared: notes + last page ================= */
+.page.alt{display:flex;flex-direction:column;padding:42px 48px 32px;gap:14px;row-gap:14px}
+.sh-mark{font:500 9px var(--lf);letter-spacing:.3em;text-transform:uppercase;color:var(--brown-2);flex:none}
+.nt-title{margin:0;font:700 32px/1.05 var(--pf);letter-spacing:-.01em;flex:none}
+.nt-intro{margin:0;font-size:14px;line-height:1.5;color:var(--brown-2);max-width:62ch;flex:none}
+.nt-top{display:grid;grid-template-columns:349px 1fr;gap:26px;flex:none}
+.nt-mini{width:349px;height:494px;overflow:hidden;position:relative;box-shadow:0 0 0 1px var(--pline),0 12px 26px -14px rgba(0,0,0,.35)}
+.nt-mini .thumb-in{position:absolute;top:0;left:0}
+.nt-mini .sg{position:relative}
+.nt-mini .badge{display:grid;position:absolute;top:6px;left:6px;width:42px;height:42px;border-radius:50%;background:var(--brown);color:var(--cream);place-items:center;font:700 22px/1 'Hanken Grotesk',sans-serif;font-style:normal;z-index:9}
+.d-dots .nt-mini .badge{left:-22px;top:-6px}
+.nt-sub{margin:0 0 9px;font:600 10px var(--lf);letter-spacing:.18em;text-transform:uppercase;color:var(--brown-2);flex:none}
+.nt-zones{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.nt-zones li{display:grid;grid-template-columns:22px 1fr;gap:9px;font-size:12.6px;line-height:1.35}
+.nt-zones b{display:grid;place-items:center;width:21px;height:21px;border-radius:50%;background:var(--brown);color:var(--cream);font:600 10px 'Hanken Grotesk',sans-serif}
+.nt-zones em{font-style:normal;font-weight:700}
+.nt-dec{display:grid;grid-template-columns:1fr 1fr;gap:14px 28px;flex:none}
+.nt-dec h4{margin:0 0 3px;font:700 15px var(--pf)}
+.nt-dec p{margin:0;font-size:12.6px;line-height:1.45}
+.nt-dec small{display:block;margin-top:4px;font:400 9.5px var(--lf);letter-spacing:.03em;color:var(--brown-2)}
+.nt-print{flex:none;margin-top:auto;border-top:1px solid var(--pline);padding-top:10px;font-size:12.6px;line-height:1.45;display:flex;gap:16px;align-items:flex-start}
+.nt-print b{font:600 9px var(--lf);letter-spacing:.16em;text-transform:uppercase;white-space:nowrap;padding-top:3px}
+.d-ledger.notes .nt-title{font:400 50px/1 'Instrument Serif',serif}
+.d-ledger.notes .nt-dec{gap:0 28px}
+.d-ledger.notes .nt-dec>div{border-top:1px solid var(--hair);padding:9px 0 10px}
+.d-ledger.notes .nt-dec h4{font:400 21px 'Instrument Serif',serif}
+.d-ledger.notes .nt-zones b{background:none;color:var(--brown);border:1px solid var(--brown)}
+.d-dots.notes .nt-title{font:500 40px/1.05 var(--pf)}
+.d-dots.notes .nt-sub{font:italic 400 16px var(--pf);letter-spacing:0;text-transform:none}
+.d-dots.notes .nt-zones li,.d-dots.notes .nt-dec p,.d-dots.notes .nt-print{font-size:14px;line-height:1.28}
+.d-dots.notes .nt-zones{gap:6px}
+.d-dots.notes .nt-intro{font-size:16px}
+.d-dots.notes .nt-dec h4{font:600 17px var(--pf)}
+.d-dots.notes .nt-zones b{background:none;color:var(--brown);font:italic 400 15px var(--pf)}
+.d-off.notes .nt-title{font:800 36px/1 var(--pf);letter-spacing:-.035em;transform:rotate(-1deg);transform-origin:left}
+.d-off.notes .nt-dec h4{display:inline;background:linear-gradient(transparent 50%,var(--mark) 50%,var(--mark) 92%,transparent 92%);padding:0 3px}
+.d-off.notes .nt-dec>div:nth-child(odd){transform:rotate(-.6deg)}
+.d-off.notes .nt-mini{transform:rotate(-1.5deg);border-radius:4px}
+.d-off.notes .nt-zones b{background:var(--mark);color:var(--brown);border:1.3px solid var(--brown)}
+
+.sh-title{margin:0;font:700 56px/1 var(--pf);letter-spacing:-.01em;flex:none}
+.sh-sub{margin:0;font-size:15px;line-height:1.45;max-width:48ch;flex:none}
+.sh-feed{display:grid;grid-template-columns:repeat(3,126px);grid-auto-rows:126px;gap:8px;align-self:center;flex:none}
+.sh-feed>div{position:relative;overflow:hidden;background:var(--m-bg);border-radius:4px;display:grid;place-items:center}
+.sh-feed .pgt{background:var(--cream);box-shadow:inset 0 0 0 1px var(--pline)}
+.sh-feed .pgt.main{box-shadow:0 0 0 2px var(--brown)}
+.sh-feed .thumb-in,.pola .thumb-in{position:absolute;top:0}
+.sh-feed .plus{font:300 28px var(--lf);color:var(--brown-2)}
+.sh-steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:18px;flex:none;counter-reset:s}
+.sh-steps li{counter-increment:s;font-size:12.6px;line-height:1.4}
+.sh-steps li::before{content:'0' counter(s);display:block;font:600 10.5px var(--lf);letter-spacing:.1em;color:var(--brown-2);margin-bottom:4px}
+.sh-steps b{display:block;font:700 15px var(--pf);margin-bottom:2px}
+.sh-cap{flex:1 1 0;min-height:64px;border:1px solid var(--pline);border-radius:10px;padding:10px 14px;background:repeating-linear-gradient(to bottom,transparent 0 23px,var(--pline) 23px 24px);background-origin:content-box;background-clip:content-box}
+.sh-cap span{font:600 10px var(--lf);letter-spacing:.16em;text-transform:uppercase;background:var(--cream);padding-right:8px}
+.sh-send{display:flex;align-items:center;justify-content:space-between;gap:20px;flex:none;border-top:1px solid var(--pline);padding-top:12px}
+.sh-handle{font:700 30px var(--pf)}
+.sh-tag{font:500 13px var(--lf);letter-spacing:.05em;color:var(--brown-2);margin-top:2px}
+.sh-qr{width:84px;height:84px;flex:none;border:1.5px dashed var(--brown-2);border-radius:8px;display:grid;place-items:center;font:600 10px var(--lf);letter-spacing:.2em;color:var(--brown-2)}
+.sh-priv{margin:0;font-size:11.5px;line-height:1.45;color:var(--brown-2);flex:none}
+.d-ledger.share .sh-mark,.d-ledger.share .sh-title,.d-ledger.share .sh-sub{text-align:center;align-self:center}
+.d-ledger.share .sh-title{font:400 90px/.88 'Instrument Serif',serif;letter-spacing:-.015em}
+.d-ledger.share .sh-sub{font:italic 400 18px/1.35 'Instrument Serif',serif}
+.d-ledger.share .sh-feed>div{border-radius:0;background:transparent;box-shadow:inset 0 0 0 1px var(--hair)}
+.d-ledger.share .sh-feed .pgt.main{box-shadow:inset 0 0 0 1.5px var(--brown)}
+.d-ledger.share .sh-steps{border-top:1px solid var(--hair);border-bottom:1px solid var(--hair);gap:0}
+.d-ledger.share .sh-steps li{padding:12px 16px}
+.d-ledger.share .sh-steps li+li{border-left:1px solid var(--hair)}
+.d-ledger.share .sh-steps li::before{content:'(0' counter(s) ')'}
+.d-ledger.share .sh-steps b{font:400 21px 'Instrument Serif',serif}
+.d-ledger.share .sh-handle{font:400 42px 'Instrument Serif',serif}
+.d-ledger.share .sh-qr{border-radius:50%;border:1px solid var(--brown);width:98px;height:98px}
+.d-ledger.share .sh-cap{border:0;border-radius:0}
+.d-ledger.share .sh-send{border-top:1px solid var(--hair)}
+.d-dots.share .sh-title{font:500 54px/1 var(--pf)}
+.d-dots.share .sh-sub{font:400 18px/1.35 var(--pf)}
+.d-dots.share .sh-feed>div{background:transparent;border:1px dotted var(--dot);border-radius:0;box-shadow:none}
+.d-dots.share .sh-feed .pgt.main{border:1px solid var(--brown)}
+.d-dots.share .sh-steps li{font:400 15px/1.3 var(--pf)}
+.d-dots.share .sh-steps li::before{font:italic 400 15px var(--pf);letter-spacing:0;content:counter(s) ' \2014'}
+.d-dots.share .sh-steps b{font:600 17px var(--pf)}
+.d-dots.share .sh-cap{border:0;border-radius:0;background:radial-gradient(circle,var(--dot) .95px,transparent 1.35px) 0 0/13px 21px;padding:0}
+.d-dots.share .sh-cap span{font:400 17px var(--pf);letter-spacing:0;text-transform:none}
+.d-dots.share .sh-cap span::after{content:' \2014'}
+.d-dots.share .sh-handle{font:500 34px var(--pf)}
+.d-dots.share .sh-qr{border-style:dotted;border-radius:50%}
+.d-dots.share .sh-priv{font:italic 400 14px/1.35 var(--pf)}
+.d-off.share .sh-oh{position:relative;width:360px;height:168px;flex:none;margin:6px 0 0 4px}
+.d-off.share .sh-oh .of-blob{left:-14px;top:-8px;width:380px;height:178px;position:absolute}
+.d-off.share .sh-title{position:absolute;left:52px;top:34px;font:800 46px/.93 var(--pf);letter-spacing:-.04em;transform:rotate(-2deg)}
+.d-off.share .sh-sub{font-size:15px}
+.d-off .sh-polas{position:relative;height:320px;flex:none}
+.d-off .pola{position:absolute;background:#FBFAF6;padding:10px 10px 36px;box-shadow:0 2px 0 rgba(0,0,0,.08),0 10px 22px rgba(0,0,0,.14)}
+.d-off .pola .win{width:170px;height:240px;overflow:hidden;position:relative;background:var(--cream)}
+.d-off .pola .win.empty{border:1.5px dashed var(--brown);display:grid;place-items:center;font:400 24px 'Kalam',cursive;background:transparent}
+.d-off .pola .cap{position:absolute;left:12px;bottom:9px;font:400 14px 'Kalam',cursive}
+.d-off .p1{left:14px;top:22px;transform:rotate(-6deg)}
+.d-off .p2{left:232px;top:42px;transform:rotate(4deg)}
+.d-off .p3{left:460px;top:8px;transform:rotate(-2.5deg)}
+.d-off .sh-anno{position:absolute;left:470px;top:300px;font:400 16px 'Kalam',cursive;transform:rotate(-3deg);display:flex;align-items:center;gap:6px;white-space:nowrap}
+.d-off .sh-anno svg{width:22px;height:30px}
+.d-off .sh-pills{flex:none;gap:8px}
+.d-off .sh-pills .pill{min-height:36px;font:400 12.5px/1.3 var(--pf);padding:5px 20px 5px 6px}
+.d-off .sh-pills .pill strong{font-weight:700}
+.d-off.share .sh-handle .mk{background:linear-gradient(transparent 50%,var(--mark) 50%,var(--mark) 92%,transparent 92%);padding:0 4px}
+.d-off.share .sh-qr{border:1.5px solid var(--brown);border-radius:16px;transform:rotate(4deg)}
+.d-off.share .sh-cap{border:1.4px solid var(--brown);border-radius:40px 70px 34px 60px/30px 36px 48px 34px;padding:14px 26px}
+.d-off.share .sh-cap span{font:700 13px var(--pf);letter-spacing:0;text-transform:none}
+.d-off.share .sh-send{border-top:1.4px dashed var(--brown)}
+.d-off.share .sh-priv{font:400 13.5px/1.35 'Kalam',cursive}
+
 @media (max-width:1000px){
+  .stage-body{display:block}
+  .rail{flex-direction:row;width:auto;padding:14px 16px 0;overflow-x:auto}
+  .rail button{flex:none}
   .app{display:block;height:auto}
   .stage{min-height:0}
   .canvas{flex:none;overflow:visible}
   .panel{border-left:0;border-top:1px solid #0E1320}
   .pscroll{overflow:visible}
-  .views{margin-left:0}
+  .views{margin-left:0;max-width:100%;overflow-x:auto}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 
 @media print{
   @page{size:A4;margin:0}
   html,body{background:#fff;height:auto}
-  .panel,.bar,.subbar,.toast{display:none!important}
+  .panel,.bar,.subbar,.toast,.rail{display:none!important}
+  .stage-body{display:block}
+  .page .page{break-after:auto!important}
   .app{display:block;height:auto}
   .stage{background:none}
   .canvas{padding:0;overflow:visible;display:block}
@@ -323,7 +696,9 @@ details.more textarea{width:100%;margin-top:6px;border:1px solid var(--rule);bor
       </div>
       <nav class="views" role="tablist" aria-label="Preview">
         <button role="tab" data-view="daily" aria-selected="true">Daily page</button>
+        <button role="tab" data-view="notes" aria-selected="false">Why this layout</button>
         <button role="tab" data-view="sunday" aria-selected="false">Feature Sunday</button>
+        <button role="tab" data-view="share" aria-selected="false">Last page</button>
         <button role="tab" data-view="year" aria-selected="false">Year map</button>
       </nav>
       <div class="tools">
@@ -332,7 +707,7 @@ details.more textarea{width:100%;margin-top:6px;border:1px solid var(--rule);bor
       </div>
     </header>
     <div class="subbar" id="subbar"></div>
-    <div class="canvas" id="canvas"><div class="sheets-wrap" id="sheetsWrap"><div class="sheets" id="sheets"></div></div></div>
+    <div class="stage-body"><nav class="rail" id="rail" aria-label="Page designs"></nav><div class="canvas" id="canvas"><div class="sheets-wrap" id="sheetsWrap"><div class="sheets" id="sheets"></div></div></div></div>
   </main>
 
   <aside class="panel" aria-label="Research and decisions">
@@ -344,6 +719,7 @@ details.more textarea{width:100%;margin-top:6px;border:1px solid var(--rule);bor
       <section id="tab-daily">
         <p class="intro">The page on the left is built from the methods listed under “On the page”, in that order. Remove, add or drag a method and the page re-flows to fit A4.</p>
         <div class="meter" id="meter"></div>
+        <div class="design-blk" id="designBlk"></div>
         <details class="why-book" open>
           <summary>Why the book is built this way</summary>
           <div class="wb" id="whyBook"></div>
@@ -478,14 +854,16 @@ const L = {
 };
 
 /* ---------------- page drawing helpers ---------------- */
-const S = () => state.sample;
+let SAMPLE_OVERRIDE = null;
+const S = () => SAMPLE_OVERRIDE ?? state.sample;
+function withSample(v, fn){ const p = SAMPLE_OVERRIDE; SAMPLE_OVERRIDE = v; try { return fn(); } finally { SAMPLE_OVERRIDE = p; } }
 const hw = t => (S() && t) ? `<span class="hw">${esc(t)}</span>` : '';
 const ln = (lab, t, extra = '') => `<div class="ln">${lab ? `<span class="lab">${lab}</span>` : ''}${hw(t)}${extra}</div>`;
 const lns = (n, arr = []) => Array.from({length:n}, (_, i) => ln('', arr[i])).join('');
 const cb = on => `<span class="cb${S() && on ? ' on' : ''}"></span>`;
 const ring = (on, txt = '') => `<span class="ring${S() && on ? ' on' : ''}">${txt}</span>`;
 const opt = (label, on) => `<span class="opt">${ring(on)}${label}</span>`;
-const DOT = '<svg class="dot" viewBox="0 0 60 60" aria-hidden="true"><circle cx="30" cy="30" r="28" fill="none" stroke="#C9A877" stroke-width="1"/><circle cx="30" cy="30" r="18" fill="none" stroke="#C9A877" stroke-width=".8"/><circle cx="30" cy="30" r="5.5" fill="#3B2A1E"/></svg>';
+const DOT = '<svg class="dot" viewBox="0 0 60 60" aria-hidden="true"><path class="x" d="M30 0v60M0 30h60" fill="none"/><circle class="r1" cx="30" cy="30" r="28" fill="none"/><circle class="r2" cx="30" cy="30" r="18" fill="none"/><circle class="r3" cx="30" cy="30" r="5.5"/></svg>';
 
 /* ---------------- daily methods ---------------- */
 const METHODS = [
@@ -525,7 +903,7 @@ const METHODS = [
   prompt:'Three actions. Decide when and where now, so you don’t have to decide later.',
   body:() => `<div class="tr th"><span></span><span>Action</span><span>When / where</span><span>Done</span></div>` +
     [['Send revised deck to Kumar','9:30, at my desk',true],['Gym: legs','6 pm, Velachery',false],['Draft the Pongal creative','after lunch',true]]
-    .map((r,i) => `<div class="tr"><span class="n">${i+1}</span>${ln('',r[0])}${ln('',r[1])}<span class="c">${cb(r[2])}</span></div>`).join('')},
+    .map((r,i) => `<div class="tr"><span class="n" data-n="0${i+1}">${i+1}</span>${ln('',r[0])}${ln('',r[1])}<span class="c">${cb(r[2])}</span></div>`).join('')},
 
  {id:'focus', name:'Midday reset', title:'Midday reset', time:'midday', size:'half', min:142, lw:70,
   origin:'Andrew Huberman (visual target tool) · Harkin et al.',
@@ -564,7 +942,7 @@ const METHODS = [
   links:[L.seligman, L.emmons, L.lyubo],
   prompt:'Three things that went well, and why they happened.',
   body:() => [['Amma’s call','I picked up, didn’t text'],['Pitch went well','rehearsed it at 7 am'],['Slept early','phone stayed outside']]
-    .map((r,i) => `<div class="gt"><span class="n">${i+1}</span>${ln('',r[0])}<span class="bc">because</span>${ln('',r[1])}</div>`).join('')},
+    .map((r,i) => `<div class="gt"><span class="n" data-n="0${i+1}">${i+1}</span>${ln('',r[0])}<span class="bc">because</span>${ln('',r[1])}</div>`).join('')},
 
  {id:'offload', name:'Tomorrow, before bed', title:'Tomorrow, before bed', time:'evening', size:'half', min:146,
   origin:'Michael Scullin (Baylor sleep lab)',
@@ -601,7 +979,7 @@ const METHODS = [
   benched:'It uses most of the page for one technique with no controlled support. Add it back to see what it costs everything else.',
   links:[L.oettMayer, L.kappes],
   prompt:'Write your ten wishes this morning, afternoon and evening.',
-  body:() => `<div class="w3">${['Morning','Afternoon','Evening'].map((c,ci) => `<div class="w3c ${['cm','ca','ce'][ci]}"><div class="w3h">${c}</div>${Array.from({length:10}, (_,i) => `<div class="ln"><span class="n">${String(i+1).padStart(2,'0')}</span>${hw(i < 2 ? ['A home with a garden','Studio with five clients'][i] : '')}</div>`).join('')}</div>`).join('')}</div>`},
+  body:() => `<div class="w3">${['Morning','Afternoon','Evening'].map((c,ci) => `<div class="w3c ${['cm','ca','ce'][ci]}"><div class="w3h">${c}</div>${Array.from({length:10}, (_,i) => `<div class="ln"><span class="n" data-n="${String(i+1).padStart(2,'0')}">${String(i+1).padStart(2,'0')}</span>${hw(i < 2 ? ['A home with a garden','Studio with five clients'][i] : '')}</div>`).join('')}</div>`).join('')}</div>`},
 
  {id:'goalAreas', name:'Five life areas, three times a day (current v2)', title:'My life areas', time:'anytime', size:'full', min:300,
   origin:'Current My Vision Book (v2)',
@@ -685,6 +1063,99 @@ const METHODS = [
   body:() => `<div class="ln"><span class="lab">Shared with</span>${hw('Karthik')}<span class="ct" style="margin-left:auto">${cb(true)} sent</span></div>` + ln('I reported','')}
 ];
 const M = Object.fromEntries(METHODS.map(m => [m.id, m]));
+
+/* ---------------- page designs ---------------- */
+const PLAIN = {vision:'One line keeps the year’s goal in front of you every morning.', rehearsal:'A minute of picturing the steps makes them easier to do.', woop:'Naming the obstacle and a plan beats just wishing.', priorities:'A time and a place for each task makes it far more likely to happen.', focus:'A short visual reset brings attention back at midday.', tracker:'Ticking habits on paper keeps them going; one miss is fine.', win:'Noticing progress is what makes a day feel good.', goodthings:'Writing why good things happen lifts mood for months.', offload:'Putting tomorrow on paper helps you fall asleep sooner.', values:'Acting on a value matters more than repeating a slogan.', review:'Fix yesterday’s mistake before you plan today.', wishes:'The original book’s ritual: ten wishes, three times a day.', goalAreas:'Your life areas, checked three times a day.', bps:'Picturing your best future self lifts optimism.', expressive:'Writing through a hard day helps you process it.', affect:'Naming a feeling precisely takes the edge off it.', futureSelf:'A note from future you nudges today’s choices.', foundations:'Daylight, movement and sleep hold the rest up.', compassion:'Kindness after a slip gets you trying again sooner.', board:'A picture of where you’re heading.', accountability:'Telling one person each week keeps you honest.'};
+
+const DESIGNS = {
+  ledger:  {name:'Ledger',   blurb:'Crisp hairline grid, one ink',     gap:0,  k:1,   mins:{tracker:158, focus:158}, groups:false},
+  dots:    {name:'Dot grid', blurb:'Quiet serif, dot-grid space',      gap:10, k:.88, mins:{tracker:150, focus:150}, groups:true, headingH:40},
+  off:     {name:'Off-grid', blurb:'Loose shapes that break the grid', gap:9, k:1,   mins:{priorities:140, rehearsal:172, woop:172, focus:166, tracker:150, win:142, goodthings:142, values:150}, groups:false},
+  original:{name:'Original draft', blurb:'First draft, tinted boxes',  gap:12, k:1,   mins:{}, groups:false}
+};
+const DESIGN_ORDER = ['ledger','dots','off'];
+L.hunt = ['Hunt 1995, Psychonomic Bulletin & Review: the isolation effect','https://doi.org/10.3758/BF03214414'];
+L.reber = ['Reber, Schwarz & Winkielman 2004, PSPR: fluency and beauty','https://doi.org/10.1207/s15327957pspr0804_3'];
+
+let UID = 0;
+const uid = () => 'u' + (++UID);
+const bl = (w = 28) => `<span class="bl" style="width:${w}px"></span>`;
+const SPARK = st => `<svg class="spark" viewBox="0 0 20 20" style="${st}" aria-hidden="true"><path d="M10 0C11 7 13 9 20 10C13 11 11 13 10 20C9 13 7 11 0 10C7 9 9 7 10 0Z"/></svg>`;
+const BLOB = '<svg class="of-blob" viewBox="0 0 300 140" preserveAspectRatio="none" aria-hidden="true"><path d="M38 26C80-6 212 0 262 30C304 58 288 112 214 128C150 142 58 138 24 106C-6 78 6 44 38 26Z" stroke-width="2.2"/><path d="M48 18C104 0 222 6 272 38C298 64 270 120 196 134C128 144 42 130 18 94C0 66 16 34 48 18Z" stroke-width="1.1"/></svg>';
+const PENCIL = '<svg class="pencil" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 14l1-4 8-8 3 3-8 8-4 1zM10 3l3 3" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/></svg>';
+const AST = '<svg class="ast" viewBox="0 0 12 12" aria-hidden="true"><path d="M6 .8v10.4M1.4 3.4l9.2 5.2M1.4 8.6l9.2-5.2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
+const UPARROW = '<svg viewBox="0 0 22 30" aria-hidden="true"><path d="M8 28C4 18 6 10 13 3M7 7l6-4 3 7" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+function arc(text){
+  const id = uid();
+  return `<svg class="arc" viewBox="0 0 250 46" aria-hidden="true"><defs><path id="${id}" d="M8 44Q125-4 242 44"/></defs><text><textPath href="#${id}" startOffset="50%" text-anchor="middle">${text}</textPath></text></svg>`;
+}
+
+/* design-specific bodies: same method, different drawing */
+const OVR = {
+  ledger:{
+    tracker:() => `<div class="hab">${[1,2,3,4,5].map(i => `<div class="hb">${i}${cb(i !== 4)}</div>`).join('')}</div>` +
+      `<div class="ln"><span class="lab">Sleep</span>${hw('7½')}<span class="unit">hours</span></div>` +
+      `<div class="lab" style="padding-top:7px">Energy today</div><div class="scale10">${Array.from({length:10}, (_, i) => `<span class="${S() && i === 6 ? 'on' : ''}">${i+1}</span>`).join('')}</div>` +
+      `<div class="tiny">Missed a day? Carry on. One miss doesn’t undo a habit.</div>`
+  },
+  dots:{
+    tracker:() => `<div class="hab">${[1,2,3,4,5].map(i => `<div class="hb">${i}${cb(i !== 4)}</div>`).join('')}</div>` +
+      `<div class="words">${['depleted','low','balanced','present','expansive'].map((w, i) => `<span class="${S() && i === 3 ? 'on' : ''}">${w}</span>`).join('')}</div>` +
+      ln('Slept','7½ hours')
+  },
+  off:{
+    woop:() => `<div class="pills">${[['W','Wish','Sign the first retainer client'],['O','Outcome','steady income, no rent panic'],['O','Obstacle','I avoid follow-up calls'],['P','If… then','4 pm: call first, email after']]
+      .map(([l, lab, t], i) => `<div class="pill" style="margin-left:${[0,16,6,22][i]}px;margin-right:${[18,0,12,0][i]}px"><b>${l}</b><span class="lab">${lab}</span>${hw(t)}</div>`).join('')}</div>`,
+    priorities:() => `<div class="of-pri"><div class="of-side">Top three</div><div class="of-rows">${[['Send revised deck to Kumar','9:30, my desk',true],['Gym: legs','6 pm, Velachery',false],['Draft the Pongal creative','after lunch',true]]
+      .map((r, i) => `<div class="pr"><span class="big">${i+1}</span>${ln('', r[0])}<span class="where">${S() ? `<span class="hw" style="font-size:11px">${esc(r[1])}</span>` : 'when / where'}</span>${cb(r[2])}</div>`).join('')}</div></div>`,
+    focus:() => { const id = uid(); return `<div class="tgt-wrap"><svg class="tgt" viewBox="0 0 120 120" aria-hidden="true"><defs><path id="${id}" d="M60,60m-52,0a52,52 0 1,1 104,0a52,52 0 1,1 -104,0"/></defs><text><textPath href="#${id}">look here for 30 to 90 seconds · then at the horizon ·</textPath></text><circle cx="60" cy="60" r="38"/><circle cx="60" cy="60" r="22"/><circle class="c3" cx="60" cy="60" r="6"/></svg><div class="fx-r"><div class="ln"><span class="lab">On track?</span>${opt('yes')}${opt('partly',1)}${opt('no')}</div>${ln('One change','emails after 5 pm')}${ln('&nbsp;','')}</div></div>`; },
+    tracker:() => `<div class="wave5"><svg viewBox="0 0 300 16" preserveAspectRatio="none" aria-hidden="true"><path d="M0 8C25-4 50 20 75 8S125-4 150 8S200 20 225 8S275-4 300 8"/></svg>${[1,2,3,4,5].map(i => `<span class="${S() && i !== 4 ? 'on' : ''}">${i}</span>`).join('')}</div>` +
+      `<div class="ln"><span class="lab">Sleep</span>${hw('7½')}<span class="unit">hrs</span><span class="lab" style="margin-left:auto;min-width:0">Energy</span>${[1,2,3,4,5].map(i => ring(i === 4, i)).join('')}</div>` +
+      `<div class="tiny">missed a day? carry on.</div>`,
+    win:() => lns(2, ['Signed the retainer, after two follow-up calls!']),
+    goodthings:() => `<div class="pills">${[['Amma’s call','picked up, didn’t text'],['Pitch went well','rehearsed at 7 am'],['Slept early','phone stayed outside']]
+      .map((r, i) => `<div class="pill g stag${i+1}"><b>${i+1}</b>${hw(r[0]) || '<span></span>'}<span class="bc">because</span>${hw(r[1]) || '<span></span>'}</div>`).join('')}</div>`,
+    offload:() => ['Invoice Kumar for deck v2','Book the 6 pm court','Call printer about A4 proofs','',''].map(t => `<div class="ln">${AST}${hw(t)}<span style="margin-left:auto">${cb(false)}</span></div>`).join('')
+  }
+};
+const OFFV = {vision:'v-plain', rehearsal:'v-blob', woop:'v-plain', priorities:'v-plain nohead', focus:'v-blob v-blob2', tracker:'v-box', win:'v-ellipse', goodthings:'v-plain', offload:'v-plain', values:'v-blob v-blob2', wishes:'v-plain', goalAreas:'v-plain', board:'v-box', affect:'v-box'};
+const OFF_MARK = new Set(['vision','goodthings','offload']);
+const OFF_PRE = {
+  vision:() => SPARK('right:6px;top:-6px') + SPARK('right:30px;top:12px;width:10px;height:10px'),
+  win:() => arc('Today’s win') + SPARK('right:-4px;top:22px') + SPARK('left:10px;bottom:8px;width:12px;height:12px')
+};
+
+/* design notes: printed as "how this page works" + listed in the panel */
+const DNOTES = {
+  ledger:{intro:'The page is kept like a good account book: hairlines instead of boxes, one ink colour and one strong title.', dec:[
+    ['Lines, not boxes','Hairlines that run edge to edge group each task with space instead of borders, so the page reads as one calm sheet rather than ten forms.', null],
+    ['One strong title','A tall, condensed serif gives 365 identical pages a single face, and its narrow width leaves the grid room to breathe.', null],
+    ['One round shape','The day circle is the only curve on a page of straight lines. A single distinct element is the one people find and remember: the isolation effect.', L.hunt],
+    ['Right cells read from the right','Titles in right-hand cells sit at the outer edge, so the eye moves outward from the centre line and nothing collides with the circle.', null],
+    ['Easy to read, easy to like','Simple, high-contrast layouts are processed more fluently, and fluent designs are judged more pleasing and more trustworthy.', L.reber]],
+    print:'One spot colour (oxblood) on bone stock. The cheapest option after plain black, and it photographs warm.'},
+  dots:{intro:'Almost nothing on the page but words and dots: the day is split into three plain headings and every prompt reads like a sentence you finish.', dec:[
+    ['Dots, not lines','A dot grid guides handwriting without dictating its size, so the same space works for a list, a sentence or a sketch.', null],
+    ['Only the part of the day you’re in','Morning, Midday and Evening are headed in plain words, so each sitting asks for one section, not the whole page.', L.hubTool],
+    ['Prompts you finish','Each prompt ends in a dash, so it reads as a sentence to complete in your own voice rather than a form to fill.', null],
+    ['Words instead of scores','Energy is chosen from words, depleted to expansive. Naming a state precisely helps to regulate it.', L.lieber],
+    ['Air is the feature','Wide margins and a single typeface keep the page quiet enough for first thing in the morning, and simple pages read more fluently.', L.reber]],
+    print:'One colour: charcoal, with dots at 30% grey. The cheapest of the three to print, and the pages photocopy cleanly.'},
+  off:{intro:'Nothing on this page lines up on purpose. Every task gets its own shape, and the titles lean, curve and stand sideways.', dec:[
+    ['No two boxes alike','Every task has its own shape, so the page never settles into a pattern you stop seeing. Variety is what keeps a daily practice from going stale.', L.lyubo],
+    ['The shape is the instruction','Pills take one line, the ellipse holds one highlight, the target holds your gaze, the asterisks make a list.', null],
+    ['Imperfect on purpose','Tilted titles and hand-drawn edges make messy handwriting look at home, which lowers the bar to start writing.', null],
+    ['One highlighter','A single yellow marks what matters most each day: the vision line, the top three and the good things.', null],
+    ['Made to be photographed','A distinctive page is recognisable in a social feed, which is what the “show us your page” invitation at the back depends on.', null]],
+    print:'Two colours, black plus one yellow, on stone-tinted stock. Drop the yellow for a cheaper one-colour run.'},
+  original:{intro:'The first draft keeps the client’s current look: rounded, tinted boxes, colour-coded by time of day.', dec:[
+    ['Colour by time of day','Peach for morning, sage for midday and blue for evening, so you find your section at a glance.', null],
+    ['A box for every task','Each task sits in its own rounded card, matching the current My Vision Book.', null],
+    ['Brand continuity','The cover typography carries over, so returning buyers recognise the book.', null],
+    ['The trade-off','Ten near-identical boxes make every page look the same by February. The three new designs try to fix that.', L.lyubo]],
+    print:'Four flat tints plus brown text, which means full-colour printing: the most expensive of the four options.'}
+};
+
 
 const BOOK_WHY = [
   {h:'Three touchpoints a day', p:'Keeps the current book’s morning, afternoon and evening rhythm. Huberman points to attention peaks roughly 30 minutes, 3 hours and 11 hours after waking, and more frequent progress checks predicted more goal success.', links:[L.hubTool, L.harkin]},
@@ -806,24 +1277,26 @@ const F = Object.fromEntries([...FEATURES, ...ALTS].map(f => [f.id, f]));
 const DEFAULT_ORDER = ['vision','rehearsal','woop','priorities','focus','tracker','win','goodthings','offload','values'];
 const DEFAULT_ASSIGN = FEATURES.map(f => f.id);
 const KEY = 'mvb-proposal-2027';
-let state = {order:[...DEFAULT_ORDER], assign:[...DEFAULT_ASSIGN], view:'daily', feat:0, sample:false, notes:{}, flags:{}, tab:'daily'};
+let state = {order:[...DEFAULT_ORDER], assign:[...DEFAULT_ASSIGN], view:'daily', feat:0, sample:false, notes:{}, flags:{}, tab:'daily', design:'ledger'};
 let SCALE = 1, LAST_FILL = 0, LAST_PAGES = 1;
 
 function load(){
-  try { const s = JSON.parse(localStorage.getItem(KEY) || 'null'); if (s) ['order','assign','sample','notes','flags'].forEach(k => { if (s[k] !== undefined) state[k] = s[k]; }); } catch(e) {}
+  try { const s = JSON.parse(localStorage.getItem(KEY) || 'null'); if (s) ['order','assign','sample','notes','flags','design'].forEach(k => { if (s[k] !== undefined) state[k] = s[k]; }); } catch(e) {}
   const h = new URLSearchParams(location.hash.slice(1));
   if (h.get('o') !== null) state.order = h.get('o') ? h.get('o').split('.') : [];
   if (h.get('a')) { const a = h.get('a').split('.'); if (a.length === 12 && a.every(id => F[id])) state.assign = a; }
-  if (['daily','sunday','year'].includes(h.get('v'))) state.view = h.get('v');
+  if (['daily','notes','sunday','share','year'].includes(h.get('v'))) state.view = h.get('v');
+  if (DESIGNS[h.get('d')]) state.design = h.get('d');
+  if (!DESIGNS[state.design]) state.design = 'ledger';
   if (h.get('f') !== null && +h.get('f') >= 0 && +h.get('f') < 12) state.feat = +h.get('f');
   state.order = [...new Set(state.order.filter(id => M[id]))];
   if (!Array.isArray(state.assign) || state.assign.length !== 12 || !state.assign.every(id => F[id]) || new Set(state.assign).size !== 12) state.assign = [...DEFAULT_ASSIGN];
   state.notes = state.notes || {}; state.flags = state.flags || {};
 }
 function save(){
-  try { localStorage.setItem(KEY, JSON.stringify({order:state.order, assign:state.assign, sample:state.sample, notes:state.notes, flags:state.flags})); } catch(e) {}
+  try { localStorage.setItem(KEY, JSON.stringify({order:state.order, assign:state.assign, sample:state.sample, notes:state.notes, flags:state.flags, design:state.design})); } catch(e) {}
 }
-const linkURL = () => location.href.split('#')[0] + '#' + new URLSearchParams({o:state.order.join('.'), a:state.assign.join('.'), v:state.view, f:String(state.feat)}).toString();
+const linkURL = () => location.href.split('#')[0] + '#' + new URLSearchParams({o:state.order.join('.'), a:state.assign.join('.'), v:state.view, f:String(state.feat), d:state.design}).toString();
 
 /* ---------------- dates ---------------- */
 const firstSunday = (y, m) => 1 + ((7 - new Date(Date.UTC(y, m, 1)).getUTCDay()) % 7);
@@ -831,26 +1304,49 @@ const dayOfYear = (y, m, d) => Math.round((Date.UTC(y, m, d) - Date.UTC(y, 0, 1)
 const pad3 = n => String(n).padStart(3, '0');
 
 /* ---------------- page layout engine ---------------- */
-function packRows(ms){
+const CAP = 1.6;
+const BODY_CACHE = {};
+function bodyH(d){
+  if (BODY_CACHE[d]) return BODY_CACHE[d];
+  const el = document.createElement('article');
+  el.className = `page d-${d}`;
+  el.style.cssText = 'position:absolute;left:-99999px;top:0;visibility:hidden';
+  el.innerHTML = '<header></header><div class="pg-body"></div><footer></footer>';
+  document.body.appendChild(el);
+  const h = el.querySelector('.pg-body').clientHeight;
+  el.remove();
+  return (BODY_CACHE[d] = h || 900);
+}
+const minOf = (m, d) => Math.round((DESIGNS[d].mins[m.id] ?? m.min) * DESIGNS[d].k);
+function packRows(ms, d){
   const rows = []; let pending = null;
   for (const m of ms){
     if (m.size === 'half'){ if (pending){ rows.push([pending, m]); pending = null; } else pending = m; }
     else { if (pending){ rows.push([pending]); pending = null; } rows.push([m]); }
   }
   if (pending) rows.push([pending]);
-  return rows.map(r => ({r, h:Math.max(...r.map(m => m.min))}));
+  return rows.map(r => ({r, h:Math.max(...r.map(m => minOf(m, d)))}));
 }
-function layout(){
-  const rows = packRows(state.order.map(id => M[id]));
-  const total = rows.reduce((s, x, i) => s + x.h + (i ? GAP : 0), 0);
-  const pages = [[]]; let used = 0;
+const groupOf = x => { const t = x.r[0].time; return t === 'morning' ? 'Morning' : t === 'evening' ? 'Evening' : 'Midday'; };
+function layout(d = state.design){
+  const D = DESIGNS[d], BODY = bodyH(d), G = D.gap;
+  const rows = packRows(state.order.map(id => M[id]), d);
+  const pages = [[]]; let used = 0, prev = null, total = 0, prevAll = null, first = true;
   rows.forEach(x => {
-    const cur = pages[pages.length - 1];
-    const add = (cur.length ? GAP : 0) + x.h;
-    if (cur.length && used + add > BODY_H){ pages.push([x]); used = x.h; }
-    else { cur.push(x); used += add; }
+    const g = D.groups ? groupOf(x) : null;
+    if (D.groups && g !== prevAll){ total += (first ? 0 : G) + D.headingH; first = false; }
+    total += (first ? 0 : G) + x.h; first = false; prevAll = g;
+    let cur = pages[pages.length - 1];
+    let head = D.groups && g !== prev;
+    let cost = (cur.length ? G : 0) + (head ? D.headingH + G : 0) + x.h;
+    if (cur.length && used + cost > BODY){
+      pages.push([]); cur = pages[pages.length - 1]; used = 0; head = D.groups;
+      cost = (head ? D.headingH + G : 0) + x.h;
+    }
+    if (head) cur.push({head:g, sep:cur.length > 0, h:D.headingH});
+    cur.push(x); used += cost; prev = g;
   });
-  return {pages, total, fill: total / BODY_H};
+  return {pages, total, fill: total / BODY};
 }
 
 function pageHead({chip, chipFeat, date, dayOn}){
@@ -858,34 +1354,59 @@ function pageHead({chip, chipFeat, date, dayOn}){
     <div class="pg-meta"><div class="pg-chip${chipFeat ? ' feat' : ''}">${chip}</div><div class="pg-date">${date}</div>
     <div class="pg-wd" aria-hidden="true">${['M','T','W','T','F','S','S'].map((c,i) => `<span class="${dayOn === i ? 'on' : ''}">${c}</span>`).join('')}</div></div></header>`;
 }
+const WDS = ['M','T','W','T','F','S','S'];
+function head(d, o){
+  const wd = WDS.map((c, i) => `<span class="${o.wd === i ? 'on' : ''}">${c}</span>`).join('');
+  if (d === 'ledger') return `<header class="lg-h"><div class="lg-title">My Vision Book</div><div class="lg-meta"><span>${o.feat ? esc(o.feat) + '&nbsp;&nbsp;&nbsp;&nbsp;' : 'Date&nbsp;&nbsp;'}${o.date}</span><span class="lg-wd" aria-hidden="true">${wd}</span>${o.cont ? '<span>continued</span>' : ''}</div><div class="lg-day">Day<b>${o.day || ''}</b>of 365</div></header>`;
+  if (d === 'dots') return `<header class="dt-h"><span>${o.feat ? esc(o.feat) : 'Date'} <span class="dt-b">${o.date}</span></span><span class="dt-mark">My Vision Book${o.cont ? ', cont.' : ''}</span><span class="r">Day <span class="dt-b" style="min-width:56px">${o.day}</span> of 365</span></header>`;
+  if (d === 'off') return `<header class="of-h">${BLOB}<div class="of-title">My Vision<br>Book</div>${SPARK('left:262px;top:2px')}${SPARK('left:238px;top:86px;width:11px;height:11px')}<div class="of-date">${o.date}</div><div class="of-wd" aria-hidden="true">${wd}</div><div class="of-day">${o.feat ? esc(o.feat).toLowerCase() + ', ' : ''}day ${o.day} of 365${o.cont ? ', continued' : ''}</div></header>`;
+  return '';
+}
 const pageFoot = (l, r) => `<footer class="pg-f"><span>${l}</span><span>${r}</span></footer>`;
 
-function segHTML(m){
-  return `<section class="sg t-${m.time}" data-id="${m.id}" tabindex="0" aria-label="${esc(m.title)}: show research">
+function segHTML(m, d, n){
+  const ov = OVR[d] && OVR[d][m.id];
+  let cls = `sg t-${m.time}`, pre = '';
+  if (d === 'off'){
+    const v = OFFV[m.id] || 'v-blob';
+    cls += ` ${v} t${1 + (n % 3)}${OFF_MARK.has(m.id) ? ' mark' : ''}`;
+    pre = (OFF_PRE[m.id] ? OFF_PRE[m.id]() : '') + (v.includes('v-box') ? PENCIL : '');
+  }
+  return `<section class="${cls}" data-id="${m.id}" tabindex="0" aria-label="${esc(m.title)}: show research"><i class="badge">${n}</i>${pre}
     <div class="sg-h"><span class="sg-t">${esc(m.title)}</span><span class="sg-ic">${ICON[m.time]}${TIME[m.time].label}</span></div>
     <div class="sg-p">${esc(m.prompt)}</div>
-    <div class="sg-b"${m.lw ? ` style="--lw:${m.lw}px"` : ''}>${m.body()}</div></section>`;
+    <div class="sg-b"${m.lw ? ` style="--lw:${m.lw}px"` : ''}>${ov ? ov() : m.body()}</div></section>`;
 }
 
-function renderDaily(){
-  const {pages, fill} = layout();
-  LAST_FILL = fill; LAST_PAGES = pages.length;
-  const n = pages.length;
-  return pages.map((pg, pi) => {
+function dailyHead(d, pi){
+  if (d === 'original'){
     const chip = S() ? `DAY <span class="hw" style="font-size:19px">014</span>` : 'DAY ______';
     const date = S() ? `DATE <span class="hw">14 / 01 / 2027</span>` : 'DATE ____ / ____ / ________';
-    const CAP = 1.6;
-    const stretched = pg.reduce((s, x, i) => s + Math.round(x.h * CAP) + (i ? GAP : 0), 0);
-    const filler = pg.length && stretched < BODY_H - 50;
+    return pageHead({chip: pi ? chip + '<span style="font-size:11px;font-weight:400"> cont.</span>' : chip, date, dayOn: S() ? 3 : -1});
+  }
+  const date = S() ? hw('14 / 01 / 2027') : `${bl(26)} / ${bl(26)} / ${bl(44)}`;
+  const day = S() ? hw('014') : (d === 'ledger' ? '' : bl(38));
+  return head(d, {date, day, wd: S() ? 3 : -1, cont: pi > 0});
+}
+
+function renderDaily(d = state.design, opts = {}){
+  const D = DESIGNS[d], {pages, fill} = layout(d), BODY = bodyH(d);
+  const n = pages.length, list = opts.first ? pages.slice(0, 1) : pages;
+  const html = list.map((pg, pi) => {
+    const stretched = pg.reduce((s, x, i) => s + (x.r ? Math.round(x.h * CAP) : x.h) + (i ? D.gap : 0), 0);
+    const filler = pg.some(x => x.r) && stretched < BODY - 50;
     const body = pg.length
-      ? pg.map(({r, h}) => `<div class="pg-row" style="flex:${h} 1 ${h}px;max-height:${Math.round(h * CAP)}px">${r.map(segHTML).join('')}</div>`).join('')
+      ? pg.map(x => x.head
+          ? `<div class="tg${x.sep ? ' sep' : ''}">${x.head}</div>`
+          : `<div class="pg-row" style="flex:${x.h} 1 ${x.h}px;max-height:${Math.round(x.h * CAP)}px">${x.r.map(m => segHTML(m, d, state.order.indexOf(m.id) + 1)).join('')}</div>`).join('')
         + (filler ? `<div class="fill-notes"><span>Notes</span></div>` : '')
       : `<div class="empty">This page is empty.<br>Add a method from the panel and it will appear here.</div>`;
-    return `<article class="page" aria-label="Daily page${n > 1 ? `, sheet ${pi+1} of ${n}` : ''}">
-      ${pageHead({chip: pi ? chip + '<span style="font-size:11px;font-weight:400"> cont.</span>' : chip, date, dayOn: S() ? 3 : -1})}
+    return `<article class="page d-${d}" aria-label="Daily page${n > 1 ? `, sheet ${pi+1} of ${n}` : ''}">
+      ${dailyHead(d, pi)}
       <div class="pg-body">${body}</div>
       ${pageFoot('365 DAYS &nbsp;•&nbsp; MORNING, MIDDAY, EVENING &nbsp;•&nbsp; A NEW METHOD EACH MONTH', n > 1 ? `SHEET ${pi+1} OF ${n}` : '')}</article>`;
   }).join('');
+  return {html, pages:n, fill};
 }
 
 /* feature page fields */
@@ -921,11 +1442,14 @@ function fField(f){
   return '';
 }
 
-function renderFeature(i){
+function renderFeature(i, d = state.design){
   const f = F[state.assign[i]];
-  const d = firstSunday(YEAR, i), doy = dayOfYear(YEAR, i, d);
-  return `<article class="page" aria-label="${MONTHS[i]} feature Sunday: ${esc(f.name)}">
-    ${pageHead({chip:'FEATURE SUNDAY', chipFeat:true, date:`SUNDAY ${d} ${MONTHS[i].toUpperCase()} ${YEAR} &nbsp; DAY ${pad3(doy)}`, dayOn:6})}
+  const dd = firstSunday(YEAR, i), doy = dayOfYear(YEAR, i, dd);
+  const hd = d === 'original'
+    ? pageHead({chip:'FEATURE SUNDAY', chipFeat:true, date:`SUNDAY ${dd} ${MONTHS[i].toUpperCase()} ${YEAR} &nbsp; DAY ${pad3(doy)}`, dayOn:6})
+    : head(d, {feat:'Feature Sunday', date:`Sun ${dd} ${MON3[i]} ${YEAR}`, day:pad3(doy), wd:6});
+  return `<article class="page d-${d}" aria-label="${MONTHS[i]} feature Sunday: ${esc(f.name)}">
+    ${hd}
     <div class="pg-body fb">
       <div class="ft-intro"><div><div class="ft-k">${MONTHS[i]}’s detour</div><div class="ft-name">${esc(f.name)}</div><div class="ft-role">${esc(f.role)}</div><div class="ft-method">${esc(f.method)}</div></div>
         <ol class="ft-how">${f.how.map(s => `<li>${esc(s)}</li>`).join('')}</ol></div>
@@ -961,7 +1485,8 @@ function renderYear(){
       <li>Your one-year vision and your five habits; these feed every daily page.</li>
       <li>365 days of daily pages, with the twelve feature Sundays in place.</li>
       <li>Hard-day pages at the back, for expressive writing when it’s needed (Pennebaker).</li>
-      <li>A pre-order card for next year’s book, opposite December’s future cheque.</li></ol></div>
+      <li>A pre-order card for next year’s book, opposite December’s future cheque.</li>
+      <li>The last page: an invitation to send in your best diary page for a chance to be featured on the brand’s socials.</li></ol></div>
   </article>`;
 }
 
@@ -990,29 +1515,101 @@ function fit(){
   w.style.width = nw * sc + 'px'; w.style.height = nh * sc + 'px';
   SCALE = sc;
 }
+function renderNotes(d){
+  const D = DESIGNS[d], N = DNOTES[d];
+  const L1 = layout(d).pages[0].filter(x => x.r).flatMap(x => x.r);
+  const mini = withSample(false, () => renderDaily(d, {first:true}).html);
+  return `<article class="page alt notes d-${d}" aria-label="Why this layout: ${esc(D.name)}">
+    <div class="sh-mark">My Vision Book ${YEAR}, how this page works</div>
+    <h2 class="nt-title">Why the page looks like this</h2>
+    <p class="nt-intro">${esc(N.intro)}</p>
+    <div class="nt-top"><div class="nt-mini"><div class="thumb-in" style="transform:scale(.44)">${mini}</div></div>
+      <div><h3 class="nt-sub">Zone by zone</h3><ol class="nt-zones">${L1.map(m => `<li><b>${state.order.indexOf(m.id) + 1}</b><span><em>${esc(m.title)}.</em> ${esc(PLAIN[m.id])}</span></li>`).join('') || '<li><span>Add methods to see them mapped here.</span></li>'}</ol></div></div>
+    <h3 class="nt-sub">Design decisions: ${esc(D.name)}</h3>
+    <div class="nt-dec">${N.dec.map(([h, p, l]) => `<div><h4>${esc(h)}</h4><p>${esc(p)}</p>${l ? `<small>${esc(l[0])}</small>` : ''}</div>`).join('')}</div>
+    <div class="nt-print"><b>Printing</b><span>${esc(N.print)}</span></div>
+  </article>`;
+}
+
+function renderShare(d){
+  const mini = (html, s, left = 0) => `<div class="thumb-in" style="transform:scale(${s});left:${left}px">${html}</div>`;
+  const daily = withSample(true, () => renderDaily(d, {first:true}).html);
+  const steps = [['Pick your best page','Any day or any feature Sunday: the one you’re proudest of.'],['Photograph it flat','In daylight, the whole page in frame, no flash.'],['Send it in',`Tag @myvisionbook with #MyVisionBook${YEAR}, or scan the code to send it privately.`]];
+  const priv = 'Your journal is yours. Cover or blur anything private before you share. We only repost pages you send us, and always with credit.';
+  const send = `<div class="sh-send"><div><div class="sh-handle"><span class="mk">@myvisionbook</span></div><div class="sh-tag">#MyVisionBook${YEAR}</div></div><div class="sh-qr">QR</div></div>`;
+  if (d === 'off'){
+    const s = 170 / 794;
+    return `<article class="page alt share d-off" aria-label="Last page: show us your page">
+      <div class="sh-oh">${BLOB}<h2 class="sh-title">Show us<br>your page!</h2>${SPARK('right:-6px;top:6px')}${SPARK('right:24px;top:34px;width:11px;height:11px')}${SPARK('left:-16px;bottom:14px;width:13px;height:13px')}</div>
+      <p class="sh-sub">Send us your best diary page for a chance to be featured on our socials. We share reader pages every month.</p>
+      <div class="sh-polas">
+        <div class="pola p1"><div class="win">${mini(daily, s)}</div><span class="cap">day 014</span></div>
+        <div class="pola p2"><div class="win">${mini(renderFeature(6, d), s)}</div><span class="cap">july, the reckoning</span></div>
+        <div class="pola p3"><div class="win empty">yours?</div><span class="cap">day ___</span></div>
+        <div class="sh-anno">${UPARROW} your page could be here</div>
+      </div>
+      <div class="pills sh-pills">${steps.map(([h, p], i) => `<div class="pill stag${i+1}"><b>${i+1}</b><span><strong>${h}.</strong> ${p}</span></div>`).join('')}</div>
+      ${send}
+      <div class="sh-cap"><span>Draft your caption</span></div>
+      <p class="sh-priv">${priv}</p></article>`;
+  }
+  const feats = [0, 6, 11, 3].map(i => renderFeature(i, d));
+  const tiles = ['+', feats[0], '+', feats[1], daily, feats[2], '+', feats[3], '+']
+    .map((t, i) => t === '+' ? '<div class="plus" aria-hidden="true">+</div>' : `<div class="pgt${i === 4 ? ' main' : ''}">${mini(t, .1122, 18)}</div>`).join('');
+  return `<article class="page alt share d-${d}" aria-label="Last page: show us your page">
+    <div class="sh-mark">My Vision Book ${YEAR}, the last page</div>
+    <h2 class="sh-title">Show us your page.</h2>
+    <p class="sh-sub">Send us your best diary page for a chance to be featured on our socials. We share reader pages every month.</p>
+    <div class="sh-feed">${tiles}</div>
+    <ol class="sh-steps">${steps.map(([h, p]) => `<li><b>${h}</b>${p}</li>`).join('')}</ol>
+    <div class="sh-cap"><span>Draft your caption</span></div>
+    ${send}
+    <p class="sh-priv">${priv}</p></article>`;
+}
+
+function renderRail(){
+  const items = DESIGN_ORDER.map(d => {
+    const D = DESIGNS[d];
+    const html = withSample(false, () => renderDaily(d, {first:true}).html);
+    return `<button type="button" data-design="${d}" aria-pressed="${state.design === d}" aria-label="Show the ${D.name} design"><div class="thumb"><div class="thumb-in">${html}</div></div><span class="tname">${D.name}</span><span class="tdesc">${D.blurb}</span></button>`;
+  }).join('');
+  $('#rail').innerHTML = items + `<button type="button" class="orig" data-design="original" aria-pressed="${state.design === 'original'}">Compare: original draft</button>`;
+}
+
 function renderSubbar(){
-  const sb = $('#subbar');
+  const sb = $('#subbar'), D = DESIGNS[state.design];
   if (state.view === 'daily'){
     const pct = Math.round(LAST_FILL * 100);
-    sb.innerHTML = `<span>A4 portrait, 210 × 297 mm.</span>` + (LAST_PAGES > 1
+    sb.innerHTML = `<span>${D.name} design, A4 portrait.</span>` + (LAST_PAGES > 1
       ? `<span class="warn">Over one page by ${pct - 100}%: this layout now needs two sheets a day (${365 * 2 - 12} pages a year).</span>`
       : `<span>Page ${pct}% full. Click any box to see its research.</span>`);
   } else if (state.view === 'sunday'){
     sb.innerHTML = `<button class="btn nav" data-nav="-1" aria-label="Previous month">‹</button>
       <select id="featSel" aria-label="Choose month">${state.assign.map((id, i) => `<option value="${i}"${i === state.feat ? ' selected' : ''}>${MONTHS[i]}: ${esc(F[id].name)}, ${esc(F[id].method)}</option>`).join('')}</select>
       <button class="btn nav" data-nav="1" aria-label="Next month">›</button>`;
+  } else if (state.view === 'notes'){
+    sb.innerHTML = `<span>Why the ${D.name} layout works. It can also print as the “how this page works” page at the front of the book.</span>`;
+  } else if (state.view === 'share'){
+    sb.innerHTML = `<span>The last page of the book. The handle, hashtag and QR code are placeholders for the client’s own.</span>`;
   } else sb.innerHTML = `<span>Hover a day to see what's on it. Feature Sundays follow the swaps you make in the panel.</span>`;
 }
 function renderStage(animate){
+  layoutStats();
   const prev = animate && state.view === 'daily' ? snapshot() : null;
-  if (state.view !== 'daily') layoutStats();
-  $('#sheets').innerHTML = state.view === 'daily' ? renderDaily() : state.view === 'sunday' ? renderFeature(state.feat) : renderYear();
+  const d = state.design;
+  $('#sheets').innerHTML = state.view === 'daily' ? renderDaily(d).html
+    : state.view === 'sunday' ? renderFeature(state.feat, d)
+    : state.view === 'notes' ? renderNotes(d)
+    : state.view === 'share' ? renderShare(d)
+    : renderYear();
   renderSubbar();
+  renderRail();
   fit();
   if (prev) flip(prev);
   $$('.views button').forEach(b => b.setAttribute('aria-selected', String(b.dataset.view === state.view)));
 }
-function layoutStats(){ const l = layout(); LAST_FILL = l.fill; LAST_PAGES = l.pages.length; }
+function layoutStats(){ const l = layout(state.design); LAST_FILL = l.fill; LAST_PAGES = l.pages.length; }
+
 
 /* ---------------- panel rendering ---------------- */
 function linksHTML(ls){ return `<ul class="links">${ls.map(([t,u]) => `<li><a href="${u}" target="_blank" rel="noopener">${esc(t)}</a></li>`).join('')}</ul>`; }
@@ -1076,6 +1673,8 @@ function renderSundaysPanel(){
 }
 function renderPanel(){
   layoutStats();
+  const D = DESIGNS[state.design], N = DNOTES[state.design];
+  $('#designBlk').innerHTML = `<div class="m-top"><span>Page design</span><b>${esc(D.name)}</b></div><p class="m-msg">${esc(D.blurb)}. Switch with the thumbnails beside the page; the methods and their order stay the same.</p>${linksHTML(N.dec.filter(x => x[2]).map(x => x[2]))}<div class="sacts"><button class="tb" data-act="notes">Why this layout works</button><button class="tb" data-act="share">See the last page</button></div>`;
   renderDailyPanel(); renderSundaysPanel();
   $$('.ptabs button').forEach(b => b.setAttribute('aria-selected', String(b.dataset.tab === state.tab)));
   $('#tab-daily').hidden = state.tab !== 'daily'; $('#tab-sundays').hidden = state.tab !== 'sundays';
@@ -1144,6 +1743,8 @@ panel.addEventListener('click', e => {
     case 'remove': removeMethod(id); break;
     case 'add': addMethod(id); break;
     case 'preview': state.feat = +btn.dataset.m; setView('sunday'); break;
+    case 'notes': setView('notes'); break;
+    case 'share': setView('share'); break;
   }
 });
 panel.addEventListener('input', e => {
@@ -1207,6 +1808,7 @@ panel.addEventListener('drop', e => {
 
 /* stage events */
 $('.views').addEventListener('click', e => { const b = e.target.closest('[data-view]'); if (b) setView(b.dataset.view); });
+$('#rail').addEventListener('click', e => { const b = e.target.closest('[data-design]'); if (!b) return; state.design = b.dataset.design; renderAll(false); toast(`Showing the ${DESIGNS[state.design].name} design. The methods and their order stay the same.`); });
 $('#subbar').addEventListener('click', e => {
   const n = e.target.closest('[data-nav]'); if (!n) return;
   state.feat = (state.feat + +n.dataset.nav + 12) % 12; setView('sunday', {scrollFeat:true});
@@ -1237,7 +1839,7 @@ function summaryText(){
   const line = (m, i) => `${i !== undefined ? (i + 1) + '. ' : '- '}${m.name} (${TIME[m.time].label}, ${EV[m.ev].label.toLowerCase()} evidence)${state.flags[m.id] ? ' [FLAGGED]' : ''}${state.notes[m.id] ? `\n   Note: ${state.notes[m.id].trim()}` : ''}`;
   const bench = METHODS.filter(m => !state.order.includes(m.id));
   return [
-    `My Vision Book ${YEAR}: layout decisions, ${today}`, '',
+    `My Vision Book ${YEAR}: layout decisions, ${today}`, `Page design: ${DESIGNS[state.design].name}`, '',
     `Daily page (${Math.round(LAST_FILL * 100)}% of one A4 page${LAST_PAGES > 1 ? ', currently two sheets a day' : ''}):`,
     ...state.order.map((id, i) => line(M[id], i)), '',
     'Considered, not on the page:', ...bench.map(m => line(m)), '',
