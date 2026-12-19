@@ -7,7 +7,7 @@
 <title>My Vision Book 2027: proposal</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&family=Jost:wght@300;400;500&family=Bricolage+Grotesque:wght@500;600;800&family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
 <style>
 :root{--paper:#fbfaf6;--ink:#1c1c1a;--mute:#6b6a64;--rule:#cfccc2;--accent:#2f5d50;
   --m:#f6efe2;--d:#eaf1ef;--e:#ecebf3}
@@ -152,6 +152,55 @@ label.lbl{display:block;font-size:13px;margin-bottom:8px}
   .wrap{width:794px!important;height:1123px!important}
   .sheet{transform:none!important;box-shadow:none;position:relative}
 }
+.left{flex-direction:row}
+.lc{flex:1;display:flex;flex-direction:column;min-width:0;min-height:0}
+.rail{width:124px;flex:none;padding:14px 10px;display:flex;flex-direction:column;gap:12px;overflow:auto;border-right:1px solid var(--rule);background:#f1efe9}
+.rail[hidden]{display:none}
+.rail button{border:2px solid transparent;background:none;padding:4px;border-radius:6px;font-size:12px;display:flex;flex-direction:column;align-items:center;gap:4px}
+.rail button[aria-pressed="true"]{border-color:#c8341f}
+.thb{display:block;width:96px;height:136px;position:relative;overflow:hidden;background:#fff;box-shadow:0 1px 5px rgba(0,0,0,.2)}
+.thb .sheet{box-shadow:none}
+.dly{font-size:13px}
+.dtop{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:14px}
+.brand{font-size:11px;letter-spacing:.06em}
+.hbar{flex:none;padding:9px 14px;margin-bottom:20px;font-size:12.5px;line-height:1.4;display:flex;gap:14px;align-items:baseline}
+.hbar b{white-space:nowrap}
+.hbar ul{margin:0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:2px 24px}
+.goals{flex:none}
+.gtitle{font-size:24px;margin:0 0 4px}
+.grow{display:grid;grid-template-columns:88px 1fr;gap:10px;align-items:end;margin-top:12px}
+.gl{display:flex;flex-direction:column}
+.gl i{display:block;height:32px;border-bottom:1px solid var(--ink)}
+.notes{flex:1;display:flex;flex-direction:column;min-height:0;margin-top:22px}
+.nl{font-size:12px;color:var(--mute);margin-bottom:4px}
+.nf{flex:1;min-height:0}
+/* ledger */
+.d-ledger .gtitle,.d-ledger .gp{font-family:'Libre Caslon Text',serif}
+.d-ledger .gtitle{font-weight:700}
+.d-ledger .gp{font-style:italic;font-size:15px;padding-bottom:4px}
+.d-ledger .hbar{border-top:2px solid var(--ink);border-bottom:1px solid var(--ink)}
+.d-ledger .gl i{border-bottom:1px solid var(--rule)}
+.d-ledger .nf{background:repeating-linear-gradient(to bottom,transparent 0 31px,var(--rule) 31px 32px)}
+/* dots */
+.d-dots{font-family:'Jost','Hanken Grotesk',sans-serif;font-weight:300;background:#fcfbf7}
+.d-dots .gtitle{font-weight:300;font-size:30px;letter-spacing:.01em}
+.d-dots .gp{font-size:14px;color:var(--mute);padding-bottom:5px}
+.d-dots .hbar{border:0;padding-left:0;color:var(--mute)}
+.d-dots .hbar b{font-weight:500;color:var(--ink)}
+.d-dots .gl i{border-bottom:2px dotted #aaa79b}
+.d-dots .nf{background:radial-gradient(circle,#b3b0a4 1.1px,transparent 1.4px) 0 0/22px 22px}
+/* off-grid */
+.d-off{font-family:'Bricolage Grotesque','Hanken Grotesk',sans-serif;background:#fbf9f3}
+.d-off .gtitle{font-weight:800;font-size:34px;transform:rotate(-2deg);transform-origin:0 100%;margin:4px 0 10px}
+.d-off .hbar{background:var(--ink);color:#fbf9f3;border-radius:22px 6px 22px 6px;transform:rotate(.8deg);margin:0 -6px 24px 10px}
+.d-off .hbar b{color:#ffcf99}
+.d-off .gp{justify-self:start;align-self:center;background:#ffcf99;border:1.5px solid var(--ink);border-radius:999px;padding:3px 12px;font-size:13px;font-weight:600}
+.d-off .grow:nth-of-type(2){margin-left:22px}
+.d-off .gl i{border-bottom:2px solid var(--ink)}
+.d-off .nl{background:var(--ink);color:#fbf9f3;align-self:flex-start;padding:2px 12px;border-radius:999px;margin:0 0 -10px 24px;position:relative;z-index:1}
+.d-off .nf{border:2px solid var(--ink);border-radius:30px 8px 34px 10px;box-shadow:7px 7px 0 var(--ink);margin:0 8px 8px 0}
+@media (max-width:900px){.left{flex-direction:column}.rail{width:auto;flex-direction:row;border-right:0;border-bottom:1px solid var(--rule)}}
+@media print{.rail{display:none!important}.lc{display:block}}
 </style>
 </head>
 <body>
@@ -168,8 +217,11 @@ label.lbl{display:block;font-size:13px;margin-bottom:8px}
 </header>
 <main class="main">
   <section class="left">
+    <nav class="rail" id="rail" aria-label="Page styles"></nav>
+    <div class="lc">
     <div class="months" id="months" hidden></div>
     <div class="canvas" id="canvas"><div class="wrap" id="wrap"><article class="sheet" id="sheet"></article></div></div>
+    </div>
   </section>
   <aside class="panel" id="panel" aria-label="Sources and layout"></aside>
 </main>
@@ -334,15 +386,48 @@ const METH = {
     job:() => `<div class="jrow"><span class="jlab">If I slipped, I would tell a friend</span><span class="rule"></span></div>`}
 };
 
-/* The three passes. Each has one job, the methods offered for it, and the defaults. */
-const BANDS = [
-  {k:'morning', name:'Morning', job:'Write it', cls:'m', when:'After waking',
-    options:['woop','rehearsal','review','foundations'], def:['woop','rehearsal']},
-  {k:'midday', name:'Midday', job:'Check it', cls:'d', when:'Around lunch',
-    options:['checkin','focus','affect'], def:['checkin','focus']},
-  {k:'evening', name:'Evening', job:'Prove it', cls:'e', when:'Before bed',
-    options:['win','offload','goodthings','values','futureSelf','compassion'], def:['win','offload']}
-];
+/* Header prompts: [who it comes from, the directive printed in the header bar] */
+const HEADS = {
+  priorities:['Peter Gollwitzer · Locke & Latham','3 important tasks, each with a deadline time and place.'],
+  fallback:['Gabriele Oettingen · Seneca','If a step fails, what next? And what tomorrow?'],
+  woop:['Gabriele Oettingen (WOOP)','Name the obstacle inside you. If ___, then I will ___.'],
+  rehearsal:['Dr Joe Dispenza · Pham & Taylor','60 seconds: picture the steps of one moment going right.'],
+  review:['US Army reviews · Seneca','What went wrong yesterday, and what changes today?'],
+  checkin:['Harkin et al.','On track? Write one adjustment.'],
+  focus:['Andrew Huberman','Gaze at one point for 30 to 90 seconds, then write what matters next.'],
+  foundations:['Andrew Huberman','Daylight, movement, water: tick them off as you go.'],
+  win:['Amabile & Kramer','Today I moved forward by…'],
+  offload:['Michael Scullin','Write tomorrow’s specific first steps before bed.'],
+  goodthings:['Martin Seligman','Three things that went well, and why.'],
+  values:['Cohen & Sherman','One value I lived today, and how.'],
+  futureSelf:['Hal Hershfield','A short note to you, from you, one year from now.'],
+  affect:['Matthew Lieberman','Name the feeling in one precise word.'],
+  compassion:['Breines & Chen','If I slipped: what would I tell a friend?'],
+  expressive:['James Pennebaker','Hard day? Write honestly for fifteen minutes.'],
+  bps:['Laura King','Everything went well. Describe an ordinary day one year from now.']
+};
+Object.assign(METH, {
+  priorities:{name:'Top tasks with a deadline', ev:'strong', plain:'A time and a place for each task makes it far more likely to happen.',
+    why:'Deciding when and where you will act had a medium-to-large effect on follow-through across 94 studies, and three tasks is few enough to finish.',
+    caveat:'Three is a practical cap for a printed page, not a number from the research.', links:[L.gollSheeran, L.locke]},
+  fallback:{name:'If a step fails, what next?', ev:'strong', plain:'Planning for the slip, then reviewing it, keeps one bad step from ending the day.',
+    why:'If-then plans for obstacles improved goal attainment across 21 studies, and structured debriefs improved performance by about 25% across 46 samples.',
+    caveat:'The two findings come from different studies. Combining them into one prompt is our design choice.', links:[L.wang, L.tannen, L.seneca]},
+  expressive:{name:'Hard-day writing', ev:'strong', plain:'Writing through a hard day helps you process it.',
+    why:'Writing 15 to 20 minutes about a difficult experience on three or four days led to fewer doctor visits in Pennebaker’s studies.',
+    caveat:'Meant for hard days only, not a daily prompt.', links:[L.penne]},
+  bps:{name:'Best possible self', ev:'strong', plain:'Picturing your best future self lifts optimism.',
+    why:'Writing about your best possible future self improved well-being in King’s study, and two weeks of it raised optimism in a later trial.',
+    caveat:'Studies used longer sessions than a notes page allows.', links:[L.king, L.meev]}
+});
+const LIB = Object.keys(HEADS).filter(id => METH[id]);
+const DESIGNS = {
+  ledger:{name:'Ledger', note:'Hairline rules and one serif typeface. A ruled page is the plainest container for handwriting, and the notes area stays almost empty so the book works as a general diary.', ink:'One colour, black on cream paper.'},
+  dots:{name:'Dot grid', note:'Dots let writing, lists and sketches share a page without a line dictating how to write. Light type and dotted rows keep the page quiet.', ink:'Black text plus a light grey tint for the dots.'},
+  off:{name:'Off-grid', note:'Deliberately breaks the grid: a tilted title, pill labels and a rounded notes field with a hard shadow. Less monotonous across 365 pages, and the one most unlike other diaries.', ink:'Black plus one accent colour for the pills.'}
+};
+const DORDER = ['ledger','dots','off'];
+
 
 /* Featured Sundays: one per month, plus alternates that can be swapped in. */
 const FEATURES = [
@@ -457,26 +542,22 @@ const ALT_IDS = new Set(ALTS.map(f => f.id));
 
 /* ---------- state ---------- */
 function DEFAULT(){
-  return {view:'daily', month:0, count:3,
-    thoughts:['I am calm, focused and kind to myself.','I finish what I start.','I keep my promises to my health and my family.'],
-    bands:Object.fromEntries(BANDS.map(b => [b.k, [...b.def]])),
-    assign:FEATURES.map(f => f.id), src:{}};
+  return {view:'daily', month:0, design:'ledger', lines:2, goalLabel:'My main goal',
+    heads:['priorities','fallback'], htext:{}, assign:FEATURES.map(f => f.id), src:{}};
 }
 function merge(base, s){
   if (!s || typeof s !== 'object') return base;
-  const out = {...base, ...s};
-  out.bands = {};
-  BANDS.forEach(b => {
-    const arr = Array.isArray(s.bands?.[b.k]) ? s.bands[b.k] : base.bands[b.k];
-    out.bands[b.k] = arr.filter(id => METH[id]);
-  });
-  out.assign = (Array.isArray(s.assign) && s.assign.length === FEATURES.length && s.assign.every(id => F[id])) ? s.assign : base.assign;
-  out.thoughts = Array.isArray(s.thoughts) ? s.thoughts : base.thoughts;
-  out.count = Math.min(5, Math.max(1, +s.count || 3));
-  out.month = Math.min(11, Math.max(0, +s.month || 0));
-  out.src = (s.src && typeof s.src === 'object') ? s.src : {};
-  if (!['daily','sundays'].includes(out.view)) out.view = 'daily';
-  return out;
+  const o = {...base, ...s};
+  o.heads = (Array.isArray(s.heads) ? s.heads : base.heads).filter(id => HEADS[id] && METH[id]).slice(0, 4);
+  o.assign = (Array.isArray(s.assign) && s.assign.length === FEATURES.length && s.assign.every(id => F[id])) ? s.assign : base.assign;
+  o.lines = Math.min(3, Math.max(1, +s.lines || 2));
+  o.month = Math.min(11, Math.max(0, +s.month || 0));
+  o.htext = (s.htext && typeof s.htext === 'object') ? s.htext : {};
+  o.src = (s.src && typeof s.src === 'object') ? s.src : {};
+  o.goalLabel = typeof s.goalLabel === 'string' ? s.goalLabel : base.goalLabel;
+  if (!DESIGNS[o.design]) o.design = 'ledger';
+  if (!['daily','sundays'].includes(o.view)) o.view = 'daily';
+  return o;
 }
 function loadState(){
   let s = null;
@@ -485,12 +566,11 @@ function loadState(){
 }
 let state = loadState();
 function save(){ try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {} }
-
-/* Sources: each method or feature has a list of [label, url]. Edits replace the list in state.src. */
 const SRC_DEF = {};
 Object.keys(METH).forEach(id => SRC_DEF[id] = METH[id].links);
 FEATURES.concat(ALTS).forEach(f => SRC_DEF['f:' + f.id] = f.links);
 const srcOf = key => state.src[key] || SRC_DEF[key] || [];
+const headText = id => state.htext[id] ?? HEADS[id][1];
 
 /* ---------- field renderers for featured Sundays ---------- */
 const lab = t => t ? `<p class="fl">${esc(t)}</p>` : '';
@@ -515,24 +595,18 @@ function fieldHTML(f){
 const firstSunday = (y, m) => 1 + ((7 - new Date(Date.UTC(y, m, 1)).getUTCDay()) % 7);
 
 /* ---------- sheets ---------- */
-function dailySheet(){
-  const rows = Array.from({length: state.count}, (_, i) =>
-    `<div class="th"><span class="n">${i + 1}</span><span class="tp">${esc(state.thoughts[i] ?? '')}</span><span class="tw"></span></div>`).join('');
-  const bands = BANDS.map(b => {
-    const jobs = state.bands[b.k].map(id => METH[id].job()).join('');
-    return `<section class="band ${b.cls}" aria-label="${b.name}: ${b.job}">
-      <header class="bh"><h3>${b.name}</h3><span class="job">${b.job}</span><span class="when">${b.when}</span></header>
-      ${rows}
-      <div class="jobs">${jobs}</div>
-      <div class="other"><p class="ol">Other activities, anything else from today</p></div>
-    </section>`;
-  }).join('');
-  return `<div>
-    <header class="dhead"><h2>Today</h2><div class="meta"><span>Day <span class="blank s"></span></span><span>Date <span class="blank s"></span> / <span class="blank s"></span> / ${YEAR}</span></div></header>
-    <div class="bands">${bands}</div>
-    <footer class="dfoot"><span>Three passes: write it, check it, prove it.</span><span>Page 1</span></footer>
+function dailyInner(){
+  const heads = state.heads.map(id => `<li>${esc(headText(id))}</li>`).join('');
+  const rows = ['Morning','Midday','Evening'].map(p =>
+    `<div class="grow"><span class="gp">${p}</span><div class="gl">${'<i></i>'.repeat(state.lines)}</div></div>`).join('');
+  return `<div class="dly">
+    <div class="dtop"><span>Date <span class="blank s"></span> / <span class="blank s"></span> / ${YEAR}</span><span class="brand">My Vision Book</span><span>Day <span class="blank s"></span> of 365</span></div>
+    ${heads ? `<div class="hbar"><b>Write today</b><ul>${heads}</ul></div>` : ''}
+    <section class="goals"><p class="gtitle">${esc(state.goalLabel)}</p>${rows}</section>
+    <section class="notes"><span class="nl">Notes</span><div class="nf"></div></section>
   </div>`;
 }
+
 function featureSheet(i){
   const f = F[state.assign[i]];
   return `<div class="fsheet">
@@ -549,63 +623,58 @@ function featureSheet(i){
   </div>`;
 }
 function renderSheet(){
-  $('#sheet').innerHTML = state.view === 'daily' ? dailySheet() : featureSheet(state.month);
+  const s = $('#sheet');
+  if (state.view === 'daily') { s.className = 'sheet d-' + state.design; s.innerHTML = dailyInner(); }
+  else { s.className = 'sheet'; s.innerHTML = featureSheet(state.month); }
 }
-
-/* ---------- side panel ---------- */
+function renderRail(){
+  const r = $('#rail');
+  r.hidden = state.view !== 'daily';
+  if (r.hidden) return;
+  const inner = dailyInner();
+  r.innerHTML = DORDER.map(d => `<button data-act="design" data-d="${d}" aria-pressed="${d === state.design}" aria-label="${DESIGNS[d].name} style"><span class="thb"><span class="sheet d-${d}" style="transform:scale(.1209)">${inner}</span></span><span>${DESIGNS[d].name}</span></button>`).join('');
+}
 function srcBlock(key){
-  const list = srcOf(key);
-  const items = list.map(([l, u], i) =>
+  const items = srcOf(key).map(([l, u], i) =>
     `<li><a href="${esc(u)}" target="_blank" rel="noopener">${esc(l)}</a><button class="x" data-act="rm-s" data-key="${esc(key)}" data-i="${i}" aria-label="Remove source: ${esc(l)}">×</button></li>`).join('');
   return `<ul class="srcs">${items || '<li class="none">No sources yet. Add one below.</li>'}</ul>
-    <div class="addsrc" data-key="${esc(key)}">
-      <input class="sl" placeholder="Source name" aria-label="Source name">
-      <input class="su" placeholder="https://" aria-label="Source link">
-      <button class="btn sm" data-act="add-s">Add</button>
-    </div>`;
+    <div class="addsrc" data-key="${esc(key)}"><input class="sl" placeholder="Source name" aria-label="Source name"><input class="su" placeholder="https://" aria-label="Source link"><button class="btn sm" data-act="add-s">Add</button></div>`;
 }
-function methodCard(b, id){
+function headCard(id){
   const m = METH[id];
-  return `<div class="mc">
-    <div class="mc-h"><b>${esc(m.name)}</b><span class="ev">${EVL[m.ev]}</span><button class="btn sm" data-act="rm-m" data-band="${b.k}" data-m="${id}">Remove from page</button></div>
+  return `<div class="mc"><div class="mc-h"><b>${esc(m.name)}</b><span class="ev">${EVL[m.ev]}</span><button class="btn sm" data-act="rm-h" data-m="${id}">Remove</button></div>
+    <p class="tiny-p">${esc(HEADS[id][0])}</p>
+    <label class="lbl">Printed in the header<input data-field="htext" data-id="${id}" value="${esc(headText(id))}"></label>
     <p class="mc-p">${esc(m.plain)}</p>
     <details><summary>Research and caveat</summary><p>${esc(m.why)}</p><p class="cav">${esc(m.caveat)}</p></details>
-    ${srcBlock(id)}
-  </div>`;
+    ${srcBlock(id)}</div>`;
 }
 function dailyPanel(){
-  const bandBlocks = BANDS.map(b => {
-    const cards = state.bands[b.k].map(id => methodCard(b, id)).join('');
-    const left = b.options.filter(id => !state.bands[b.k].includes(id));
-    const add = left.length ? `<div class="addm"><select id="add-${b.k}" aria-label="Add a method to ${b.name}">${left.map(id => `<option value="${id}">${esc(METH[id].name)}</option>`).join('')}</select><button class="btn sm" data-act="add-m" data-band="${b.k}">Add</button></div>` : '';
-    return `<section class="blk"><h4>${b.name}: ${b.job.toLowerCase()}</h4>${cards || '<p class="tiny-p">No methods here. The pass is just the thoughts and free space.</p>'}${add}</section>`;
-  }).join('');
-  return `<details class="why" open><summary>Why three passes</summary>
-      <p>One motto, three passes. The thoughts repeat because repetition keeps them in front of you. Each pass also carries one job with its own research: a rehearsal and an if-then plan in the morning, a check on progress at midday, and a win plus tomorrow’s first step at night. Repetition on its own has the weakest support, so the jobs carry the claim. The space under each pass is for anything else from the day.</p>
-    </details>
-    <section class="blk"><h4>Thoughts</h4>
-      <div class="stepper">Thoughts per pass <button class="btn sm" data-act="count" data-d="-1" aria-label="Fewer thoughts">−</button><b>${state.count}</b><button class="btn sm" data-act="count" data-d="1" aria-label="More thoughts">+</button></div>
-      <textarea data-field="thoughts" rows="5" aria-label="Thoughts, one per line">${esc(state.thoughts.join('\n'))}</textarea>
-      <p class="tiny-p">One per line. The page prints the first ones, up to five, in all three passes. The examples are placeholders. Five leaves less room for other activities.</p>
-    </section>
-    ${bandBlocks}
+  const D = DESIGNS[state.design];
+  const left = LIB.filter(id => !state.heads.includes(id));
+  const add = (state.heads.length < 4 && left.length) ? `<div class="addm"><select id="add-h" aria-label="Add a prompt to the header">${left.map(id => `<option value="${id}">${esc(METH[id].name)}</option>`).join('')}</select><button class="btn sm" data-act="add-h">Add</button></div>` : '<p class="tiny-p">The header holds four prompts at most. Remove one to add another.</p>';
+  return `<section class="blk"><h4>Style: ${D.name}</h4><p class="mc-p">${esc(D.note)}</p><p class="tiny-p">Printing: ${esc(D.ink)} Pick another style from the thumbnails on the left.</p></section>
+    <section class="blk"><h4>The page</h4>
+      <p class="mc-p">Three parts only: your main goal written in the morning, at midday and in the evening; a small header saying what to write; and an open notes area for everything else. Repeating the goal keeps it in front of you. The header carries the research.</p>
+      <label class="lbl">Goal heading<input data-field="goalLabel" value="${esc(state.goalLabel)}"></label>
+      <div class="stepper">Lines per goal <button class="btn sm" data-act="lines" data-d="-1" aria-label="Fewer lines">−</button><b>${state.lines}</b><button class="btn sm" data-act="lines" data-d="1" aria-label="More lines">+</button></div>
+      <p class="tiny-p">Fewer lines leave more room for notes.</p></section>
+    <section class="blk"><h4>Header: what to write</h4>
+      <p class="tiny-p">Mix and match up to four prompts. Each has its own research and sources.</p>
+      <button class="btn" data-act="shuffle">Shuffle two prompts</button>
+      ${state.heads.map(headCard).join('') || '<p class="tiny-p">No prompts. The header disappears and notes take the room.</p>'}
+      ${add}</section>
     <section class="blk"><p class="tiny-p">Edits stay in this browser. “Save a copy with my edits” makes a file that keeps them. <button class="linkbtn" data-act="reset">Reset everything</button></p></section>`;
 }
 function sundayPanel(){
   const i = state.month, f = F[state.assign[i]];
-  const opts = FEATURES.concat(ALTS).map(x =>
-    `<option value="${x.id}"${x.id === f.id ? ' selected' : ''}>${esc(x.short)}: ${esc(x.method)}${ALT_IDS.has(x.id) ? ' (alternate)' : ''}</option>`).join('');
+  const opts = FEATURES.concat(ALTS).map(x => `<option value="${x.id}"${x.id === f.id ? ' selected' : ''}>${esc(x.short)}: ${esc(x.method)}${ALT_IDS.has(x.id) ? ' (alternate)' : ''}</option>`).join('');
   return `<section class="blk"><h4>${MONTHS[i]}: ${esc(f.name)}</h4>
-      <label class="lbl">Method for this Sunday<select data-field="swap">${opts}</select></label>
-      <p class="mc-p">${esc(f.why)}</p>
-      <p><span class="ev">${EVL[f.ev]}</span></p>
-      ${srcBlock('f:' + f.id)}
-    </section>
+    <label class="lbl">Method for this Sunday<select data-field="swap">${opts}</select></label>
+    <p class="mc-p">${esc(f.why)}</p><p><span class="ev">${EVL[f.ev]}</span></p>${srcBlock('f:' + f.id)}</section>
     <section class="blk"><p class="tiny-p">Choosing a method moves it into this month, and the month it came from takes the method that was here. Each Sunday prints as one A4 page.</p></section>`;
 }
 function renderPanel(){ $('#panel').innerHTML = state.view === 'daily' ? dailyPanel() : sundayPanel(); }
-
-/* ---------- layout ---------- */
 function renderMonths(){
   $('#months').hidden = state.view !== 'sundays';
   $('#months').innerHTML = MON3.map((m, i) => `<button data-act="month" data-i="${i}" aria-pressed="${i === state.month}">${m}</button>`).join('');
@@ -616,91 +685,63 @@ function fit(){
   let k = Math.min(1, (c.clientWidth - 44) / 794);
   if (!mobile) k = Math.min(k, (c.clientHeight - 44) / 1123);
   k = Math.max(k, 0.3);
-  w.style.width = (794 * k) + 'px';
-  w.style.height = (1123 * k) + 'px';
+  w.style.width = (794 * k) + 'px'; w.style.height = (1123 * k) + 'px';
   s.style.transform = `scale(${k})`;
-}
-function renderTabs(){
-  $$('[data-act="view"]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.v === state.view)));
 }
 function renderAll(){
   save();
-  renderTabs();
-  renderMonths();
-  renderSheet();
-  renderPanel();
-  fit();
+  $$('[data-act="view"]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.v === state.view)));
+  renderMonths(); renderRail(); renderSheet(); renderPanel(); fit();
 }
-
-/* ---------- save a copy with edits baked in ---------- */
 function saveCopy(){
   const OPEN = '/*' + 'SAVED_STATE' + '*/', CLOSE = '/*' + 'END' + '*/';
   const html = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
   const a = html.indexOf(OPEN), b = html.indexOf(CLOSE, a);
   if (a < 0 || b < 0) return;
-  const json = JSON.stringify(state).replace(/</g, '\\u003c');
-  const out = html.slice(0, a) + OPEN + json + html.slice(b);
-  const url = URL.createObjectURL(new Blob([out], {type: 'text/html'}));
-  const el = document.createElement('a');
-  el.href = url;
-  el.download = 'index.html';
-  document.body.appendChild(el);
-  el.click();
-  el.remove();
+  const out = html.slice(0, a) + OPEN + JSON.stringify(state).replace(/</g, '\\u003c') + html.slice(b);
+  const url = URL.createObjectURL(new Blob([out], {type:'text/html'}));
+  const el = document.createElement('a'); el.href = url; el.download = 'index.html';
+  document.body.appendChild(el); el.click(); el.remove();
   setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
-
-/* ---------- events ---------- */
 document.addEventListener('click', e => {
-  const b = e.target.closest('[data-act]');
-  if (!b) return;
+  const b = e.target.closest('[data-act]'); if (!b) return;
   const a = b.dataset.act;
   if (a === 'view') { state.view = b.dataset.v; renderAll(); }
   else if (a === 'month') { state.month = +b.dataset.i; renderAll(); }
-  else if (a === 'count') { state.count = Math.min(5, Math.max(1, state.count + +b.dataset.d)); renderAll(); }
-  else if (a === 'rm-m') { state.bands[b.dataset.band] = state.bands[b.dataset.band].filter(x => x !== b.dataset.m); renderAll(); }
-  else if (a === 'add-m') {
-    const id = $('#add-' + b.dataset.band)?.value;
-    if (id && !state.bands[b.dataset.band].includes(id)) state.bands[b.dataset.band].push(id);
+  else if (a === 'design') { state.design = b.dataset.d; renderAll(); }
+  else if (a === 'lines') { state.lines = Math.min(3, Math.max(1, state.lines + +b.dataset.d)); renderAll(); }
+  else if (a === 'rm-h') { state.heads = state.heads.filter(x => x !== b.dataset.m); renderAll(); }
+  else if (a === 'add-h') { const id = $('#add-h')?.value; if (id && state.heads.length < 4 && !state.heads.includes(id)) state.heads.push(id); renderAll(); }
+  else if (a === 'shuffle') {
+    const pool = [...LIB]; state.heads = [];
+    while (state.heads.length < 2) state.heads.push(pool.splice(Math.floor(Math.random() * pool.length), 1)[0]);
     renderAll();
   }
-  else if (a === 'rm-s') {
-    const k = b.dataset.key, arr = [...srcOf(k)];
-    arr.splice(+b.dataset.i, 1);
-    state.src[k] = arr;
-    renderAll();
-  }
+  else if (a === 'rm-s') { const k = b.dataset.key, arr = [...srcOf(k)]; arr.splice(+b.dataset.i, 1); state.src[k] = arr; renderAll(); }
   else if (a === 'add-s') {
     const box = b.closest('.addsrc'), k = box.dataset.key;
-    const l = box.querySelector('.sl').value.trim();
-    let u = box.querySelector('.su').value.trim();
+    const l = box.querySelector('.sl').value.trim(); let u = box.querySelector('.su').value.trim();
     if (!l || !u) return;
     if (!/^https?:\/\//i.test(u)) u = 'https://' + u;
-    state.src[k] = [...srcOf(k), [l, u]];
-    renderAll();
+    state.src[k] = [...srcOf(k), [l, u]]; renderAll();
   }
-  else if (a === 'reset') {
-    if (confirm('Reset the page to the original choices? Your edits will be lost.')) {
-      localStorage.setItem(KEY, JSON.stringify(DEFAULT()));
-      location.reload();
-    }
-  }
+  else if (a === 'reset') { if (confirm('Reset the page to the original choices? Your edits will be lost.')) { localStorage.setItem(KEY, JSON.stringify(DEFAULT())); location.reload(); } }
   else if (a === 'save') saveCopy();
   else if (a === 'print') window.print();
 });
 document.addEventListener('input', e => {
-  if (e.target.dataset.field === 'thoughts') {
-    state.thoughts = e.target.value.split('\n');
-    save();
-    renderSheet();
-  }
+  const f = e.target.dataset.field;
+  if (f === 'goalLabel') state.goalLabel = e.target.value;
+  else if (f === 'htext') state.htext[e.target.dataset.id] = e.target.value;
+  else return;
+  save(); renderSheet(); renderRail();
 });
 document.addEventListener('change', e => {
   if (e.target.dataset.field === 'swap') {
     const id = e.target.value, j = state.assign.indexOf(id);
     if (j >= 0) state.assign[j] = state.assign[state.month];
-    state.assign[state.month] = id;
-    renderAll();
+    state.assign[state.month] = id; renderAll();
   }
 });
 window.addEventListener('resize', fit);
