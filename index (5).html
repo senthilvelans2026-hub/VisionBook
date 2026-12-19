@@ -1,0 +1,710 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>My Vision Book 2027: proposal</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#fbfaf6;--ink:#1c1c1a;--mute:#6b6a64;--rule:#cfccc2;--accent:#2f5d50;
+  --m:#f6efe2;--d:#eaf1ef;--e:#ecebf3}
+*{box-sizing:border-box}
+body{margin:0;background:#e6e4de;color:var(--ink);font:400 14px/1.45 'Hanken Grotesk',system-ui,sans-serif}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.top{height:56px;display:flex;align-items:center;gap:20px;padding:0 20px;background:#fff;border-bottom:1px solid var(--rule)}
+.top h1{font:700 15px 'Hanken Grotesk';margin:0;white-space:nowrap}
+.tabs{display:flex;gap:4px}
+.tabs button{border:0;background:none;padding:8px 12px;border-radius:6px;color:var(--mute)}
+.tabs button[aria-pressed="true"]{background:var(--ink);color:#fff}
+.top-r{margin-left:auto;display:flex;gap:8px}
+.btn{border:1px solid var(--ink);background:#fff;padding:7px 12px;border-radius:6px;font-size:13px}
+.btn.primary{background:var(--ink);color:#fff}
+.btn.sm{padding:3px 8px;font-size:12px}
+.linkbtn{border:0;background:none;color:var(--accent);text-decoration:underline;padding:0}
+.main{display:grid;grid-template-columns:minmax(0,1fr) 390px;height:calc(100vh - 56px)}
+.left{display:flex;flex-direction:column;min-height:0}
+.months[hidden]{display:none}
+.months{display:flex;flex-wrap:wrap;gap:4px;padding:12px 22px 0}
+.months button{border:1px solid var(--rule);background:#fff;padding:4px 9px;border-radius:999px;font-size:12px}
+.months button[aria-pressed="true"]{background:var(--accent);color:#fff;border-color:var(--accent)}
+.canvas{flex:1;min-height:0;overflow:auto;display:flex;justify-content:center;align-items:flex-start;padding:22px}
+.wrap{position:relative;flex:none}
+.sheet{position:absolute;top:0;left:0;width:794px;height:1123px;background:var(--paper);padding:34px 42px 26px;display:flex;flex-direction:column;box-shadow:0 2px 14px rgba(0,0,0,.14);transform-origin:0 0;overflow:hidden}
+.sheet>div{flex:1;display:flex;flex-direction:column;min-height:0}
+.panel{overflow:auto;background:#fff;border-left:1px solid var(--rule);padding:16px 18px 40px}
+
+/* blanks and marks */
+.blank{display:inline-block;width:120px;border-bottom:1px solid var(--ink);vertical-align:bottom;height:14px}
+.blank.s{width:52px}
+.cb{display:inline-block;width:12px;height:12px;border:1.2px solid var(--ink);flex:none;vertical-align:-2px}
+.ring{display:inline-block;width:13px;height:13px;border-radius:50%;border:1.2px solid var(--ink);margin:0 5px 0 12px;flex:none}
+.dot{width:26px;height:26px;flex:none}
+.dot path,.dot circle{stroke:var(--ink);fill:none;stroke-width:1.2}
+.dot circle:last-child{fill:var(--ink)}
+
+/* daily sheet */
+.dhead{display:flex;justify-content:space-between;align-items:flex-end;padding-bottom:10px;border-bottom:2px solid var(--ink);flex:none;margin-bottom:14px}
+.dhead h2{font:700 26px/1 'Libre Caslon Text',serif;margin:0}
+.dhead .meta{display:flex;gap:18px;font-size:13px;align-items:flex-end}
+.bands{flex:1;display:flex;flex-direction:column;gap:12px;min-height:0}
+.band{flex:1 1 0;min-height:0;display:flex;flex-direction:column;padding:10px 16px;border:1px solid var(--ink);overflow:hidden}
+.band.m{background:var(--m)}.band.d{background:var(--d)}.band.e{background:var(--e)}
+.bh{display:flex;align-items:baseline;gap:12px;border-bottom:1px solid var(--ink);padding-bottom:6px;margin-bottom:4px;flex:none}
+.bh h3{font:700 23px/1.1 'Libre Caslon Text',serif;margin:0}
+.bh .job{font-weight:600;font-size:14px;color:var(--accent)}
+.bh .when{margin-left:auto;font-size:12px;color:var(--mute)}
+.th{display:grid;grid-template-columns:20px minmax(0,1fr) minmax(0,1.3fr);align-items:end;gap:8px;min-height:26px;border-bottom:1px solid var(--rule)}
+.th .n{font-weight:600;font-size:12px;color:var(--mute);padding-bottom:4px}
+.th .tp{font:italic 400 14px 'Libre Caslon Text',serif;color:var(--mute);padding-bottom:4px}
+.th .tw{height:24px}
+.jobs{margin-top:8px;display:flex;flex-direction:column;gap:6px;flex:none}
+.jrow{display:flex;align-items:flex-end;gap:8px;font-size:13px;min-height:22px}
+.jrow.focus{align-items:center}
+.jlab{white-space:nowrap;font-weight:500}
+.rule{flex:1;height:20px;border-bottom:1px solid var(--rule)}
+.opts{display:inline-flex;align-items:center;font-size:13px}
+.jchecks{display:flex;gap:16px;font-size:13px;align-items:center;min-height:22px}
+.jchecks span{display:flex;align-items:center;gap:6px}
+.tiny{font-size:12px;color:var(--mute);margin:4px 0 0}
+.other{flex:1 1 0;min-height:44px;margin-top:10px;background:repeating-linear-gradient(to bottom,transparent 0 25px,rgba(28,28,26,.13) 25px 26px)}
+.other .ol{font-size:11px;color:var(--mute);margin:0;padding-top:2px;background:var(--paper)}
+.band.m .other .ol{background:var(--m)}.band.d .other .ol{background:var(--d)}.band.e .other .ol{background:var(--e)}
+.dfoot{display:flex;justify-content:space-between;font-size:11px;color:var(--mute);margin-top:10px;flex:none}
+
+/* feature sheet */
+.fsheet{height:100%;display:flex;flex-direction:column;min-height:0}
+.fhead{flex:none;border-bottom:2px solid var(--ink);padding-bottom:10px;margin-bottom:12px}
+.kick{font-size:13px;color:var(--mute);margin:0}
+.fhead h2{font:700 40px/1.05 'Libre Caslon Text',serif;margin:6px 0 4px}
+.role{margin:0;font-size:14px}
+.method{font:italic 400 22px 'Libre Caslon Text',serif;color:var(--accent);margin:6px 0 0}
+.steps{margin:0 0 10px;padding-left:20px;font-size:13.5px;line-height:1.5;flex:none}
+.fwhy{font-size:12.5px;line-height:1.5;color:var(--mute);margin:0 0 14px;max-width:640px;flex:none}
+.ffields{flex:1;display:flex;flex-direction:column;gap:12px;min-height:0}
+.fld{display:flex;flex-direction:column;min-height:0;min-width:0}
+.fl{font-weight:600;font-size:12.5px;margin:0 0 4px}
+.fbox{flex:1;min-height:40px;border:1px solid var(--rule);background:#fff}
+.flines{flex:1;min-height:30px;background:repeating-linear-gradient(to bottom,transparent 0 27px,var(--rule) 27px 28px)}
+.fpair{display:flex;gap:10px;flex:1;min-height:0}
+.fpair>.fld{flex:1}
+.fch{display:grid;grid-template-columns:repeat(var(--c,2),minmax(0,1fr));gap:10px;font-weight:600;font-size:12px;border-bottom:1px solid var(--ink);padding-bottom:4px;flex:none}
+.fcols{flex:1;display:flex;flex-direction:column;min-height:0}
+.finl{margin:0;font-size:14px}
+.fchk{flex:1;display:flex;flex-direction:column;min-height:0}
+.fck{flex:1;display:flex;align-items:center;border-bottom:1px solid var(--rule);min-height:22px}
+.fgrid{flex:1;display:grid;grid-template-columns:repeat(7,1fr);grid-template-rows:auto;grid-auto-rows:1fr;gap:4px;min-height:0}
+.fgh{font-size:11px;color:var(--mute);text-align:center}
+.fgc{border:1px solid var(--rule);background:#fff;min-height:18px}
+.tally{display:grid;grid-template-columns:repeat(10,1fr);gap:5px}
+.tally span{border:1px solid var(--rule);aspect-ratio:1.4;font-size:10px;color:var(--mute);padding:2px 3px;background:#fff}
+.cheque{flex:1;border:1px solid var(--ink);padding:16px;display:flex;flex-direction:column;justify-content:space-between;background:#fff;font-size:13px}
+.cheque .r{display:flex;gap:14px;align-items:flex-end}
+
+/* panel */
+.blk{border-bottom:1px solid var(--rule);padding:14px 0}
+.blk h4{font:700 17px/1.2 'Libre Caslon Text',serif;margin:0 0 8px}
+.why{font-size:13px;margin-bottom:6px}
+.why summary{font-weight:600;cursor:pointer}
+.why p{margin:8px 0 0;color:#3d3c38}
+.stepper{display:flex;align-items:center;gap:8px;margin-bottom:8px}
+.stepper b{min-width:20px;text-align:center}
+textarea,input,select{width:100%;padding:6px 8px;border:1px solid var(--rule);border-radius:6px;font-size:13px;background:#fff;color:var(--ink)}
+textarea{resize:vertical}
+.mc{border:1px solid var(--rule);border-radius:8px;padding:10px;margin:10px 0}
+.mc-h{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.mc-h b{flex:1;font-size:13.5px}
+.mc-p{margin:6px 0;font-size:13px;color:#3d3c38}
+.mc details{font-size:12.5px;margin-bottom:6px}
+.mc details p{margin:6px 0;color:#3d3c38}
+.cav{font-style:italic;color:var(--mute)}
+.ev{font-size:11px;padding:2px 7px;border:1px solid var(--rule);border-radius:999px;color:var(--mute);white-space:nowrap}
+.srcs{list-style:none;margin:6px 0;padding:0}
+.srcs li{display:flex;gap:8px;align-items:flex-start;font-size:12.5px;padding:3px 0;border-bottom:1px dotted var(--rule)}
+.srcs a{flex:1;color:var(--accent);word-break:break-word}
+.srcs .none{color:var(--mute);font-style:italic;border:0}
+.srcs .x{border:0;background:none;color:var(--mute);font-size:16px;line-height:1;padding:0 4px}
+.addsrc{display:grid;grid-template-columns:1fr 1.4fr auto;gap:6px;margin-top:6px}
+.addsrc input{font-size:12px;padding:5px 6px}
+.addm{display:grid;grid-template-columns:1fr auto;gap:6px;margin-top:10px}
+.addm select{font-size:12.5px}
+label.lbl{display:block;font-size:13px;margin-bottom:8px}
+.tiny-p{font-size:12px;color:var(--mute)}
+
+@media (max-width:900px){
+  .main{grid-template-columns:1fr;height:auto}
+  .left{height:auto}
+  .canvas{overflow:visible}
+  .panel{border-left:0;border-top:1px solid var(--rule)}
+  .top-r{display:none}
+}
+@media print{
+  @page{size:A4;margin:0}
+  body{background:#fff}
+  .top,.months,.panel{display:none!important}
+  .main{display:block;height:auto}
+  .left{display:block}
+  .canvas{padding:0;overflow:visible;display:block}
+  .wrap{width:794px!important;height:1123px!important}
+  .sheet{transform:none!important;box-shadow:none;position:relative}
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <h1>My Vision Book 2027</h1>
+  <nav class="tabs" aria-label="Views">
+    <button data-act="view" data-v="daily" aria-pressed="true">Daily page</button>
+    <button data-act="view" data-v="sundays" aria-pressed="false">Featured Sundays</button>
+  </nav>
+  <div class="top-r">
+    <button class="btn" data-act="print">Print this page</button>
+    <button class="btn primary" data-act="save">Save a copy with my edits</button>
+  </div>
+</header>
+<main class="main">
+  <section class="left">
+    <div class="months" id="months" hidden></div>
+    <div class="canvas" id="canvas"><div class="wrap" id="wrap"><article class="sheet" id="sheet"></article></div></div>
+  </section>
+  <aside class="panel" id="panel" aria-label="Sources and layout"></aside>
+</main>
+<script>
+const SAVED = /*SAVED_STATE*/null/*END*/;
+const KEY = 'mvb-vision-book-2027-v3';
+const YEAR = 2027;
+const MONTHS = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+const MON3 = MONTHS.map(m => m.slice(0,3));
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const cb = () => '<span class="cb"></span>';
+const ring = () => '<span class="ring"></span>';
+const DOTSVG = '<svg class="dot" viewBox="0 0 60 60" aria-hidden="true"><path d="M30 0v60M0 30h60"/><circle cx="30" cy="30" r="28"/><circle cx="30" cy="30" r="18"/><circle cx="30" cy="30" r="5.5"/></svg>';
+const EVL = {strong:'Strong evidence', moderate:'Moderate evidence', emerging:'Emerging evidence', anecdotal:'Anecdotal'};
+
+/* Every source link. Each entry is [label, url]. */
+const L = {
+  hubTool:['Huberman Lab: Goals toolkit newsletter','https://www.hubermanlab.com/newsletter/toolkit-for-setting-achieving-goals'],
+  hubGoalsEp:['Huberman Lab: The science of setting and achieving goals','https://www.hubermanlab.com/episode/the-science-of-setting-and-achieving-goals'],
+  hubLight:['Huberman Lab: Using light for health','https://www.hubermanlab.com/newsletter/using-light-for-health'],
+  hubSleep:['Huberman Lab: Sleep toolkit episode','https://www.hubermanlab.com/episode/sleep-toolkit-tools-for-optimizing-sleep-and-sleep-wake-timing'],
+  locke:['Locke & Latham 2002, American Psychologist','https://doi.org/10.1037/0003-066X.57.9.705'],
+  pham:['Pham & Taylor 1999, PSPB: process vs outcome simulation','https://doi.org/10.1177/0146167299025002010'],
+  pascual:['Pascual-Leone et al. 1995, J. Neurophysiology: mental piano practice','https://doi.org/10.1152/jn.1995.74.3.1037'],
+  dispenza:['Dr Joe Dispenza, official site','https://drjoedispenza.com'],
+  wang:['Wang, Wang & Gai 2021, Frontiers: MCII meta-analysis','https://doi.org/10.3389/fpsyg.2021.565202'],
+  woop:['WOOP, Oettingen’s official site','https://woopmylife.org'],
+  oettMayer:['Oettingen & Mayer 2002, JPSP: positive fantasies','https://doi.org/10.1037/0022-3514.83.5.1198'],
+  kappes:['Kappes & Oettingen 2011, JESP: fantasies drain energy','https://doi.org/10.1016/j.jesp.2011.02.003'],
+  gollSheeran:['Gollwitzer & Sheeran 2006: implementation intentions meta-analysis','https://doi.org/10.1016/S0065-2601(06)38002-1'],
+  harkin:['Harkin et al. 2016, Psychological Bulletin: 138 studies','https://doi.org/10.1037/bul0000025'],
+  apaHarkin:['APA press release on Harkin et al.','https://www.apa.org/news/press/releases/2015/10/progress-goals'],
+  lally:['Lally et al. 2010, EJSP: how long habits take','https://doi.org/10.1002/ejsp.674'],
+  amabile:['Amabile & Kramer 2011, HBR: The power of small wins','https://hbr.org/2011/05/the-power-of-small-wins'],
+  seligman:['Seligman et al. 2005, American Psychologist','https://doi.org/10.1037/0003-066X.60.5.410'],
+  emmons:['Emmons & McCullough 2003, JPSP','https://doi.org/10.1037/0022-3514.84.2.377'],
+  lyubo:['APA Monitor: Lyubomirsky on gratitude frequency','https://www.apa.org/monitor/oct06/key'],
+  scullin:['Scullin et al. 2018, J. Exp. Psychology: General (PubMed)','https://pubmed.ncbi.nlm.nih.gov/29058942/'],
+  baylor:['Baylor University news on the sleep study','https://news.web.baylor.edu/news/story/2018/can-writing-your-dos-help-you-doze-baylor-study-suggests-jotting-down-tasks-can'],
+  cohen:['Cohen & Sherman 2014, Annual Review of Psychology','https://doi.org/10.1146/annurev-psych-010213-115137'],
+  wood:['Wood, Perunovic & Lee 2009, Psychological Science','https://doi.org/10.1111/j.1467-9280.2009.02370.x'],
+  tannen:['Tannenbaum & Cerasoli 2013, Human Factors: debrief meta-analysis','https://pubmed.ncbi.nlm.nih.gov/23516804/'],
+  ellis:['Ellis & Davidi 2005, J. Applied Psychology','https://doi.org/10.1037/0021-9010.90.5.857'],
+  seneca:['Modern Stoicism: Seneca’s evening review','https://modernstoicism.com/and-your-favourite-stoic-exercise-is-the-retrospective-evening-meditation/'],
+  king:['King 2001, PSPB: best possible self','https://doi.org/10.1177/0146167201277003'],
+  meev:['Meevissen et al. 2011, J. Behav. Ther. & Exp. Psychiatry','https://doi.org/10.1016/j.jbtep.2011.02.012'],
+  penne:['Pennebaker 1997, Psychological Science','https://doi.org/10.1111/j.1467-9280.1997.tb00403.x'],
+  lieber:['Lieberman et al. 2007, Psychological Science: affect labeling','https://doi.org/10.1111/j.1467-9280.2007.01916.x'],
+  hersh:['Hershfield et al. 2011, J. Marketing Research','https://doi.org/10.1509/jmkr.48.SPL.S23'],
+  breines:['Breines & Chen 2012, PSPB: self-compassion','https://doi.org/10.1177/0146167212445599'],
+  matthews:['Matthews: goals research summary (PDF, not peer reviewed)','https://www.dominican.edu/sites/default/files/2020-02/gailmatthews-harvard-goals-researchsummary.pdf'],
+  gollPublic:['Gollwitzer et al. 2009, Psych. Science: when intentions go public','https://doi.org/10.1111/j.1467-9280.2009.02336.x'],
+  franklin:['Franklin’s Autobiography: the virtue chart (Fordham)','https://sourcebooks.web.fordham.edu/mod/franklin-virtue.asp'],
+  lynchWiki:['Catching the Big Fish (Wikipedia)','https://en.wikipedia.org/wiki/Catching_the_Big_Fish'],
+  lynchMarg:['The Marginalian: Lynch on where ideas come from','https://www.themarginalian.org/2014/05/09/david-lynch-interview-ideas-creativity/'],
+  sio:['Sio & Ormerod 2009, Psych. Bulletin: incubation meta-analysis','https://doi.org/10.1037/a0014212'],
+  cameron:['TIME: Julia Cameron’s morning pages','https://time.com/4358877/morning-writing-routine/'],
+  phelps:['Globe and Mail: “watch the videotape” (from Duhigg)','https://www.theglobeandmail.com/life/health-and-fitness/health/conditions/how-good-habits-can-win-gold-medals/article549051/?page=2'],
+  driskell:['Driskell, Copper & Moran 1994, J. Applied Psych: mental practice','https://doi.org/10.1037/0021-9010.79.4.481'],
+  davinci:['NPR: Leonardo’s to-do list','https://www.npr.org/blogs/krulwich/2011/11/18/142467882/leonardos-to-do-list'],
+  gruber:['Gruber, Gelman & Ranganath 2014, Neuron: curiosity and memory','https://doi.org/10.1016/j.neuron.2014.08.060'],
+  qtOpen:['Open Culture 2026: Tarantino’s one-night “detest fest”','https://www.openculture.com/2026/03/how-quentin-tarantinos-one-night-detest-fest-changed-his-life.html'],
+  qtUp:['Upworthy: the “Quentin test”, from Joe Rogan','https://scoop.upworthy.com/tarantino-used-this-night-test-to-curb-excuses-and-change-his-life'],
+  feyn:['Cal Newport: the Feynman notebook method','https://calnewport.com/the-feynman-notebook-method/'],
+  roediger:['Roediger & Karpicke 2006, Psych. Science: retrieval practice','https://doi.org/10.1111/j.1467-9280.2006.01693.x'],
+  ferrissTed:['TED 2017: Tim Ferriss, define your fears','https://www.ted.com/talks/tim_ferriss_why_you_should_define_your_fears_instead_of_your_goals'],
+  ferrissBlog:['tim.blog: the fear-setting worksheet','https://tim.blog/2017/05/15/fear-setting/'],
+  gandhi:['mkgandhi.org: Gandhi’s day of silence','https://mkgandhi.org/gandhiji/12dayofsilence.php'],
+  gandhiDiary:['Hinduism Today: a secretary’s diary of Gandhi’s day','https://www.hinduismtoday.com/magazine/february-1997/1997-02-duty-s-tasks-diurnal-diary'],
+  tharp:['Forte Labs: Twyla Tharp’s box','https://fortelabs.com/blog/the-box-twyla-tharp-on-project-based-organizing/'],
+  masi:['Masicampo & Baumeister 2011, JPSP: plans quiet unfinished goals','https://doi.org/10.1037/a0024192'],
+  carrey:['Far Out: Carrey’s $10 million cheque (Oprah, 1997)','https://faroutmagazine.co.uk/jim-carrey-wrote-himself-10-million-cheque/'],
+  dalio:['Principles by Ray Dalio','https://www.principles.com'],
+  haynes:['Haynes et al. 2009, NEJM: the surgical checklist','https://doi.org/10.1056/NEJMsa0810119'],
+  darwin:['Darwin Online: complete works and autobiography','https://darwin-online.org.uk/'],
+  nickerson:['Nickerson 1998, Review of General Psych: confirmation bias','https://doi.org/10.1037/1089-2680.2.2.175'],
+  jobs:['Stanford: Steve Jobs’ 2005 commencement address','https://news.stanford.edu/stories/2005/06/youve-got-find-love-jobs-says'],
+  bujo:['Bullet Journal, official site','https://bulletjournal.com']
+};
+
+/* Methods used in the three passes. job() returns the handwriting lines printed on the page. */
+const METH = {
+  woop: {name:'WOOP, if-then plan', ev:'strong',
+    plain:'Naming the obstacle and a plan beats just wishing.',
+    why:'Pairing a wish with its inner obstacle and an if-then plan improved goal attainment across 21 studies (15,907 people), while dreaming only of the outcome lowers effort.',
+    caveat:'The pooled effect is small to moderate (g ≈ 0.34) and may be smaller once publication bias is allowed for. It works best when the obstacle is inside you: a habit, a fear, a mood.',
+    links:[L.wang, L.woop, L.oettMayer],
+    job:() => `<div class="jrow"><span class="jlab">If (the obstacle)</span><span class="rule"></span></div><div class="jrow"><span class="jlab">then I will</span><span class="rule"></span></div>`},
+  rehearsal: {name:'Mental rehearsal', ev:'strong',
+    plain:'A minute of picturing the steps makes them easier to do.',
+    why:'Rehearsing the steps of the day, not just the result, raised study time and grades in a randomized trial, and mental piano practice alone reshaped the motor cortex.',
+    caveat:'We keep the rehearsal and drop Dispenza’s healing and “quantum” claims, which lack controlled evidence. Picturing only the outcome did not help in the same trial.',
+    links:[L.pham, L.pascual, L.dispenza],
+    job:() => `<div class="jrow"><span class="cb"></span><span class="jlab">60 seconds, eyes closed: picture one moment going right</span></div>`},
+  review: {name:'Yesterday, reviewed', ev:'strong',
+    plain:'Fix yesterday’s mistake before you plan today.',
+    why:'Structured debriefs improved performance by about 25% (d = 0.67) across 46 samples, for individuals as much as teams.',
+    caveat:'The debrief studies were mostly in training and teams. The daily journal version is our extrapolation.',
+    links:[L.tannen, L.ellis, L.seneca],
+    job:() => `<div class="jrow"><span class="jlab">Went wrong, and today I’ll</span><span class="rule"></span></div>`},
+  foundations: {name:'Daily foundations', ev:'moderate',
+    plain:'Daylight, movement and sleep hold the rest up.',
+    why:'Morning daylight sets the body clock for that night’s sleep; Huberman ranks it among his top daily levers.',
+    caveat:'The ranking is Huberman’s own framing. The daylight-and-sleep link is the better-supported part.',
+    links:[L.hubLight, L.hubSleep],
+    job:() => `<div class="jchecks"><span>${cb()}Daylight, first hour</span><span>${cb()}Moved 30 min</span><span>${cb()}Water before coffee</span></div>`},
+  checkin: {name:'On-track check-in', ev:'strong',
+    plain:'Checking progress on purpose makes goals more likely to happen.',
+    why:'Across 138 goal studies, more frequent progress checks predicted more goal success (Harkin et al. 2016).',
+    caveat:'The meta-analysis tested progress monitoring in general, not a midday check-in specifically. The midday timing is our choice.',
+    links:[L.harkin, L.hubTool],
+    job:() => `<div class="jrow"><span class="jlab">On track?</span><span class="opts">${ring()}Yes${ring()}Partly${ring()}No</span></div><div class="jrow"><span class="jlab">One adjustment</span><span class="rule"></span></div>`},
+  focus: {name:'Midday focus dot', ev:'moderate',
+    plain:'A short visual reset brings attention back at midday.',
+    why:'A 30 to 90 second gaze at a printed dot is Huberman’s cue for narrowing attention.',
+    caveat:'The focus-dot step rests on Huberman’s reading of visual-attention research and hasn’t been trialled as a journaling step.',
+    links:[L.hubTool],
+    job:() => `<div class="jrow focus">${DOTSVG}<span class="jlab">Gaze at the dot for 30 to 90 seconds, then look at the horizon.</span></div>`},
+  win: {name:'Today’s small win', ev:'moderate',
+    plain:'Noticing progress is what makes a day feel good.',
+    why:'In about 12,000 daily work-diary entries, progress on meaningful work was the top driver of good days.',
+    caveat:'This is a correlational diary study of workplaces; the benefit of writing the win down is inferred rather than tested.',
+    links:[L.amabile],
+    job:() => `<div class="jrow"><span class="jlab">Today I moved forward by</span><span class="rule"></span></div><div class="jrow"><span class="rule"></span></div>`},
+  offload: {name:'Tomorrow, before bed', ev:'moderate',
+    plain:'Putting tomorrow on paper helps you fall asleep sooner.',
+    why:'Five minutes writing tomorrow’s specific to-dos got people to sleep about nine minutes faster than listing finished tasks.',
+    caveat:'One lab study of 57 healthy young adults. The more specific the list, the faster people fell asleep.',
+    links:[L.scullin, L.baylor],
+    job:() => `<div class="jrow">${cb()}<span class="jlab">Tomorrow’s first step, specific</span><span class="rule"></span></div>`},
+  goodthings: {name:'Three good things, and why', ev:'strong',
+    plain:'Writing why good things happen lifts mood for months.',
+    why:'Writing three things that went well and why, for one week, lifted happiness for six months in a randomized trial.',
+    caveat:'Gratitude goes stale when repeated mechanically: Lyubomirsky found once a week beat three times a week. Rotate the wording.',
+    links:[L.seligman, L.emmons, L.lyubo],
+    job:() => [1,2,3].map(() => `<div class="jrow"><span class="jlab">Good thing</span><span class="rule"></span><span class="jlab">because</span><span class="rule"></span></div>`).join('')},
+  values: {name:'Values, not slogans', ev:'strong',
+    plain:'Acting on a value matters more than repeating a slogan.',
+    why:'Writing about a value you acted on reduces stress and defensiveness, while “I am lovable”-style slogans made people with low self-esteem feel worse.',
+    caveat:'Self-affirmation effects vary by setting and some replications are weaker. The backfire finding applies to people with low self-esteem.',
+    links:[L.cohen, L.wood],
+    job:() => `<div class="jrow"><span class="jlab">A value I lived today</span><span class="rule"></span></div><div class="jrow"><span class="jlab">I lived it when</span><span class="rule"></span></div>`},
+  futureSelf: {name:'A note from future me', ev:'moderate',
+    plain:'A note from future you nudges today’s choices.',
+    why:'People who saw aged images of themselves put more money toward retirement; feeling close to your future self shifts today’s choices.',
+    caveat:'The effect was shown with age-progressed images in short lab studies. A daily note is our extension, so treat it as optional.',
+    links:[L.hersh],
+    job:() => `<div class="jrow"><span class="jlab">Dear me,</span><span class="rule"></span></div>`},
+  affect: {name:'Name the feeling', ev:'moderate',
+    plain:'Naming a feeling precisely takes the edge off it.',
+    why:'Putting a feeling into words dampened the amygdala’s response in an fMRI study.',
+    caveat:'One fMRI study. The one-word check-in is a cheap habit, not a proven mood treatment.',
+    links:[L.lieber],
+    job:() => `<div class="jrow"><span class="jlab">Right now I feel</span><span class="rule"></span></div><p class="tiny">Words to choose from: calm, tense, hopeful, flat, proud, anxious, grateful, restless, tired.</p>`},
+  compassion: {name:'If I slipped', ev:'moderate',
+    plain:'Kindness after a slip gets you trying again sooner.',
+    why:'After recalling a failure, people prompted to be kind to themselves studied longer for a retest than those given a self-esteem boost.',
+    caveat:'The result comes from a single lab design. A daily kindness prompt is untested.',
+    links:[L.breines],
+    job:() => `<div class="jrow"><span class="jlab">If I slipped, I would tell a friend</span><span class="rule"></span></div>`}
+};
+
+/* The three passes. Each has one job, the methods offered for it, and the defaults. */
+const BANDS = [
+  {k:'morning', name:'Morning', job:'Write it', cls:'m', when:'After waking',
+    options:['woop','rehearsal','review','foundations'], def:['woop','rehearsal']},
+  {k:'midday', name:'Midday', job:'Check it', cls:'d', when:'Around lunch',
+    options:['checkin','focus','affect'], def:['checkin','focus']},
+  {k:'evening', name:'Evening', job:'Prove it', cls:'e', when:'Before bed',
+    options:['win','offload','goodthings','values','futureSelf','compassion'], def:['win','offload']}
+];
+
+/* Featured Sundays: one per month, plus alternates that can be swapped in. */
+const FEATURES = [
+ {id:'franklin', short:'Franklin', name:'Benjamin Franklin', role:'Statesman, printer and scientist', method:'The virtue scorecard', ev:'moderate',
+  why:'Franklin’s weekly chart is an early habit tracker, and modern meta-analysis finds that physically recording progress strengthens goal attainment.',
+  how:['Pick one virtue for the week; Franklin worked through thirteen, one at a time.','Morning: answer “What good shall I do this day?”','Night: mark a box for each slip, then answer “What good have I done today?”'],
+  links:[L.franklin, L.harkin],
+  fields:[{t:'pair', items:['Morning: what good shall I do this day?','Evening: what good have I done today?'], flex:1},
+          {t:'grid', label:'This week’s scorecard (a box for each slip)', flex:3}]},
+ {id:'lynch', short:'Lynch', name:'David Lynch', role:'Filmmaker and painter', method:'Catching the big fish', ev:'moderate',
+  why:'Stepping away before you write mirrors the incubation effect: breaks from a problem reliably improved creative problem-solving in a meta-analysis of over a hundred studies.',
+  how:['Sit still for twenty minutes; Lynch meditated twice a day for decades.','Then write every idea fragment that surfaces, without judging any of it.','Circle the one you love. Lynch said desire is the bait that pulls more in.'],
+  links:[L.lynchWiki, L.lynchMarg, L.sio],
+  fields:[{t:'inline', html:'Stillness from <span class="blank s"></span> to <span class="blank s"></span>'},
+          {t:'lines', label:'Fragments I caught', flex:3},
+          {t:'box', label:'The one I love, and what it pulled in', flex:1.4}]},
+ {id:'cameron', short:'Cameron', name:'Julia Cameron', role:'Writer and creativity teacher', method:'Morning pages', ev:'emerging',
+  why:'Free writing by hand overlaps with expressive-writing research on processing thoughts; the three-page ritual itself hasn’t been trialled.',
+  how:['First thing on waking, before you touch your phone.','Write three pages by hand, about anything. “I don’t know what to write” counts.','Don’t reread them for the first few weeks.'],
+  links:[L.cameron, L.penne],
+  fields:[{t:'lines', label:'Page one of three (pages two and three follow)', flex:1}]},
+ {id:'phelps', short:'Phelps', name:'Michael Phelps and Bob Bowman', role:'Olympic swimmer and his coach', method:'Play the videotape', ev:'strong',
+  why:'Mental practice improved real performance in a meta-analysis of 35 studies, most of all on tasks that need planning, which is what Bowman’s nightly “videotape” trains.',
+  how:['At night and again on waking, play tomorrow’s big moment in slow motion.','Watch it from your own eyes and from the stands, as Phelps did.','Then play the what-ifs, so a surprise feels rehearsed.'],
+  links:[L.phelps, L.driskell],
+  fields:[{t:'lines', label:'My perfect version, in slow motion', flex:2},
+          {t:'cols', label:'The what-ifs', cols:['What could go wrong','What I do then'], flex:2},
+          {t:'inline', html:'Played tonight <span class="cb"></span> &nbsp; Played on waking <span class="cb"></span>'}]},
+ {id:'davinci', short:'Leonardo', name:'Leonardo da Vinci', role:'Painter, engineer and anatomist', method:'The curiosity list', ev:'moderate',
+  why:'When curiosity is piqued, people remember the answer and even unrelated details better, with reward circuits more active (Neuron, 2014).',
+  how:['Carry the list all week, like the notebook Leonardo kept on his belt.','Write things to find out, not things to finish: “describe the tongue of the woodpecker”.','Next to each, write who or what could teach you.'],
+  links:[L.davinci, L.gruber],
+  fields:[{t:'cols', label:'This week I want to find out', cols:['I want to find out…','Who or what could teach me'], flex:3},
+          {t:'box', label:'Sketch one thing you looked at closely', flex:1.6}]},
+ {id:'seneca', short:'Seneca', name:'Seneca', role:'Stoic philosopher and statesman', method:'The evening court', ev:'strong',
+  why:'This is the “evaluate yesterday” idea from the review method: structured self-debriefs improved performance by about 25% across 46 samples.',
+  how:['When the light is out, go over the whole day. Seneca did it nightly, hiding nothing from himself.','Answer the three questions his teacher Sextius asked.','Close by pardoning yourself once: “See that you never do that again.”'],
+  links:[L.seneca, L.tannen],
+  fields:[{t:'box', label:'What bad habit did I cure today?', flex:1},{t:'box', label:'What fault did I resist?', flex:1},{t:'box', label:'In what way am I better?', flex:1},
+          {t:'inline', html:'Verdict: I pardon you this time. <span class="blank"></span>'}]},
+ {id:'tarantino', short:'Tarantino', name:'Quentin Tarantino', role:'Filmmaker', method:'The one-night reckoning', ev:'emerging',
+  why:'Facing the gap between where you are and where you want to be is mental contrasting, the step that turns wishes into binding plans. Tarantino’s nights started at 25, while he worked in a video store.',
+  how:['Pick one night and don’t go to bed until it’s done.','List everything you’re doing wrong: the active mistakes and the passive drifting. No excuses.','Spend the last stretch of the night on how you’ll change each one.'],
+  links:[L.qtOpen, L.qtUp, L.wang],
+  fields:[{t:'inline', html:'Started at <span class="blank s"></span> pm &nbsp; Finished at <span class="blank s"></span> am'},
+          {t:'cols', label:'The reckoning', cols:['What I’m doing wrong, no excuses','How I’ll change it'], flex:3},
+          {t:'box', label:'The one move I make this month', flex:1}]},
+ {id:'feynman', short:'Feynman', name:'Richard Feynman', role:'Physicist', method:'Notebook of things I don’t know', ev:'strong',
+  why:'Explaining something from memory is retrieval practice, which beat re-studying for long-term retention in Roediger and Karpicke’s experiments.',
+  how:['Title the page the way Feynman titled his notebook as a graduate student.','List what you don’t truly understand in your work or your goal.','Pick one and explain it in plain words, as if to a twelve-year-old. Note where you got stuck.'],
+  links:[L.feyn, L.roediger],
+  fields:[{t:'lines', label:'Things I don’t know about', flex:2},{t:'box', label:'One of them, explained simply', flex:1.6},{t:'lines', label:'Where my explanation broke', flex:0.8}]},
+ {id:'ferriss', short:'Ferriss', name:'Tim Ferriss', role:'Entrepreneur and author', method:'Fear-setting', ev:'emerging',
+  why:'A written Stoic premortem that Ferriss does monthly or quarterly; spelling out obstacles and plans is the same move that drives the mental-contrasting effect.',
+  how:['At the top, write the decision you keep avoiding.','In three columns: define the worst cases, how you’d prevent them, how you’d repair them.','Then the upside of even partial success, and the cost of doing nothing.'],
+  links:[L.ferrissTed, L.ferrissBlog],
+  fields:[{t:'inline', html:'What if I… <span class="blank" style="width:360px"></span>'},
+          {t:'cols', label:'Fear-setting', cols:['Define: worst cases','Prevent','Repair'], flex:2.4},
+          {t:'box', label:'The upside of an attempt, even a partial one', flex:0.9},
+          {t:'tri', label:'The cost of doing nothing', items:['In 6 months','In 1 year','In 3 years'], flex:1}]},
+ {id:'gandhi', short:'Gandhi', name:'Mahatma Gandhi', role:'Leader of India’s independence movement', method:'The silent day', ev:'anecdotal',
+  why:'Writing instead of speaking forces a pause between impulse and reply; Gandhi kept Mondays silent and used them to clear the week’s pending work. The evidence here is historical, not experimental.',
+  how:['Choose a stretch of silence; Gandhi kept every Monday silent for years.','If you must communicate, write it on a slip of paper, as he did.','Use the quiet to clear pending work, then note what you noticed.'],
+  links:[L.gandhi, L.gandhiDiary],
+  fields:[{t:'inline', html:'Silent from <span class="blank s"></span> to <span class="blank s"></span>'},
+          {t:'lines', label:'Notes I wrote instead of speaking', flex:1.6},
+          {t:'check', label:'Pending work I cleared', n:6, flex:1.4},
+          {t:'lines', label:'What I noticed in the silence', flex:1.1}]},
+ {id:'tharp', short:'Tharp', name:'Twyla Tharp', role:'Choreographer', method:'Start with a box', ev:'moderate',
+  why:'Writing a concrete plan for an unfinished goal stopped it intruding on other tasks in Masicampo and Baumeister’s experiments; the box makes that plan physical.',
+  how:['Label a real box with one project’s name.','Write the project’s spine, one sentence of intention, on the first card that goes in.','Drop in everything that feeds it. When stuck, go through the box.'],
+  links:[L.tharp, L.masi],
+  fields:[{t:'inline', html:'Project on the box: <span class="blank" style="width:320px"></span>'},
+          {t:'box', label:'The spine: one sentence of intention', flex:1},
+          {t:'check', label:'The first ten things going in', n:10, flex:2.2}]},
+ {id:'carrey', short:'Carrey', name:'Jim Carrey', role:'Actor and comedian', method:'The future cheque', ev:'anecdotal',
+  why:'Carrey’s cheque is pure manifestation; writing the obstacles and if-then plans underneath turns the fantasy into a plan, the combination Oettingen’s research supports.',
+  how:['Write yourself a cheque for what you’re working toward, dated a year from now.','Cut it out and keep it in your wallet.','Our twist: fill in the obstacles below it, because fantasy alone can drain effort.'],
+  links:[L.carrey, L.kappes, L.woop],
+  fields:[{t:'cheque', flex:1.6},{t:'cols', label:'What stands between me and cashing it', cols:['The obstacle','If that happens, then I will…'], flex:1}]}
+];
+const ALTS = [
+ {id:'dalio', short:'Dalio', name:'Ray Dalio', role:'Investor, founder of Bridgewater', method:'Pain plus reflection equals progress', ev:'emerging',
+  why:'Turning a setback into a written rule is a self-debrief, the same mechanism behind the roughly 25% gains from after-action reviews.',
+  how:['Log one painful moment from the week.','Dig for the root cause, not the symptom.','Write the principle you’ll follow next time.'],
+  links:[L.dalio, L.tannen],
+  fields:[{t:'cols', label:'Pain into principles', cols:['The pain','Root cause','My principle for next time'], flex:1}]},
+ {id:'gawande', short:'Gawande', name:'Atul Gawande', role:'Surgeon and writer', method:'Your personal checklist', ev:'strong',
+  why:'A simple surgical checklist cut deaths from 1.5% to 0.8% and complications from 11% to 7% across eight hospitals (NEJM, 2009).',
+  how:['Pick one recurring task where a slip is costly.','Write the five to seven items you must never skip.','Choose the pause point when you’ll run the list.'],
+  links:[L.haynes],
+  fields:[{t:'inline', html:'Task: <span class="blank" style="width:240px"></span> &nbsp; Pause point: <span class="blank"></span>'},
+          {t:'check', label:'My never-skip items', n:7, flex:2},{t:'lines', label:'If an item fails, I…', flex:1}]},
+ {id:'darwin', short:'Darwin', name:'Charles Darwin', role:'Naturalist', method:'The golden rule', ev:'moderate',
+  why:'Darwin wrote down any fact against his theory at once, because those slipped from memory fastest: a deliberate counter to confirmation bias.',
+  how:['Write down a belief you’re building on.','Whenever you meet a fact against it, note it immediately.','Read the list before you decide anything big.'],
+  links:[L.darwin, L.nickerson],
+  fields:[{t:'box', label:'A belief I’m building on', flex:0.8},{t:'lines', label:'Facts against it, written the moment I saw them', flex:3}]},
+ {id:'jobs', short:'Jobs', name:'Steve Jobs', role:'Co-founder of Apple', method:'The mirror question', ev:'anecdotal',
+  why:'Jobs asked himself every morning whether he’d want to do today’s plan if it were his last day; a 30-day tally turns that into progress monitoring you can see.',
+  how:['Each morning ask: if today were my last day, would I want to do what I’m about to do?','Tick yes or no.','Too many no’s in a row means something needs to change.'],
+  links:[L.jobs, L.harkin],
+  fields:[{t:'tally', label:'Thirty mornings', flex:1.3},{t:'lines', label:'What I’ll change', flex:1.4}]},
+ {id:'carroll', short:'Carroll', name:'Ryder Carroll', role:'Designer, creator of the Bullet Journal', method:'Rapid logging', ev:'emerging',
+  why:'Getting open loops onto paper frees attention (Masicampo and Baumeister, 2011); the bullet journal is the best-known print system for doing it.',
+  how:['Log in short bullets: a dot for a task, a circle for an event, a dash for a note.','At day’s end, move unfinished tasks forward or drop them.','Star what matters most.'],
+  links:[L.bujo, L.masi],
+  fields:[{t:'lines', label:'Today’s log', flex:1}]}
+];
+const F = Object.fromEntries([...FEATURES, ...ALTS].map(f => [f.id, f]));
+const ALT_IDS = new Set(ALTS.map(f => f.id));
+
+/* ---------- state ---------- */
+function DEFAULT(){
+  return {view:'daily', month:0, count:3,
+    thoughts:['I am calm, focused and kind to myself.','I finish what I start.','I keep my promises to my health and my family.'],
+    bands:Object.fromEntries(BANDS.map(b => [b.k, [...b.def]])),
+    assign:FEATURES.map(f => f.id), src:{}};
+}
+function merge(base, s){
+  if (!s || typeof s !== 'object') return base;
+  const out = {...base, ...s};
+  out.bands = {};
+  BANDS.forEach(b => {
+    const arr = Array.isArray(s.bands?.[b.k]) ? s.bands[b.k] : base.bands[b.k];
+    out.bands[b.k] = arr.filter(id => METH[id]);
+  });
+  out.assign = (Array.isArray(s.assign) && s.assign.length === FEATURES.length && s.assign.every(id => F[id])) ? s.assign : base.assign;
+  out.thoughts = Array.isArray(s.thoughts) ? s.thoughts : base.thoughts;
+  out.count = Math.min(5, Math.max(1, +s.count || 3));
+  out.month = Math.min(11, Math.max(0, +s.month || 0));
+  out.src = (s.src && typeof s.src === 'object') ? s.src : {};
+  if (!['daily','sundays'].includes(out.view)) out.view = 'daily';
+  return out;
+}
+function loadState(){
+  let s = null;
+  try { s = JSON.parse(localStorage.getItem(KEY)); } catch (e) { s = null; }
+  return merge(DEFAULT(), s || SAVED);
+}
+let state = loadState();
+function save(){ try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {} }
+
+/* Sources: each method or feature has a list of [label, url]. Edits replace the list in state.src. */
+const SRC_DEF = {};
+Object.keys(METH).forEach(id => SRC_DEF[id] = METH[id].links);
+FEATURES.concat(ALTS).forEach(f => SRC_DEF['f:' + f.id] = f.links);
+const srcOf = key => state.src[key] || SRC_DEF[key] || [];
+
+/* ---------- field renderers for featured Sundays ---------- */
+const lab = t => t ? `<p class="fl">${esc(t)}</p>` : '';
+function fieldHTML(f){
+  const st = `style="flex:${f.flex || 1} 1 0"`;
+  switch (f.t) {
+    case 'box': return `<div class="fld" ${st}>${lab(f.label)}<div class="fbox"></div></div>`;
+    case 'lines': return `<div class="fld" ${st}>${lab(f.label)}<div class="flines"></div></div>`;
+    case 'pair': return `<div class="fld" ${st}><div class="fpair">${f.items.map(s => `<div class="fld">${lab(s)}<div class="fbox"></div></div>`).join('')}</div></div>`;
+    case 'tri': return `<div class="fld" ${st}>${lab(f.label)}<div class="fpair">${f.items.map(s => `<div class="fld">${lab(s)}<div class="fbox"></div></div>`).join('')}</div></div>`;
+    case 'cols': return `<div class="fld" ${st}>${lab(f.label)}<div class="fcols"><div class="fch" style="--c:${f.cols.length}">${f.cols.map(c => `<span>${esc(c)}</span>`).join('')}</div><div class="flines"></div></div></div>`;
+    case 'inline': return `<div class="fld" ${st}><p class="finl">${f.html}</p></div>`;
+    case 'check': return `<div class="fld" ${st}>${lab(f.label)}<div class="fchk">${Array.from({length: f.n}, () => `<div class="fck">${cb()}</div>`).join('')}</div></div>`;
+    case 'grid': return `<div class="fld" ${st}>${lab(f.label)}<div class="fgrid">${['M','T','W','T','F','S','S'].map(d => `<span class="fgh">${d}</span>`).join('')}${Array.from({length: 56}, () => '<span class="fgc"></span>').join('')}</div></div>`;
+    case 'tally': return `<div class="fld" ${st}>${lab(f.label)}<div class="tally">${Array.from({length: 30}, (_, i) => `<span>${i + 1}</span>`).join('')}</div></div>`;
+    case 'cheque': return `<div class="fld" ${st}><div class="cheque"><div class="r">Pay to the order of <span class="blank"></span></div><div class="r">Amount <span class="blank"></span> &nbsp; Dated <span class="blank s"></span> / <span class="blank s"></span> / ${YEAR}</div><div class="r">For <span class="blank"></span></div></div></div>`;
+    default: return '';
+  }
+}
+
+/* First Sunday of each month, as day of month. */
+const firstSunday = (y, m) => 1 + ((7 - new Date(Date.UTC(y, m, 1)).getUTCDay()) % 7);
+
+/* ---------- sheets ---------- */
+function dailySheet(){
+  const rows = Array.from({length: state.count}, (_, i) =>
+    `<div class="th"><span class="n">${i + 1}</span><span class="tp">${esc(state.thoughts[i] ?? '')}</span><span class="tw"></span></div>`).join('');
+  const bands = BANDS.map(b => {
+    const jobs = state.bands[b.k].map(id => METH[id].job()).join('');
+    return `<section class="band ${b.cls}" aria-label="${b.name}: ${b.job}">
+      <header class="bh"><h3>${b.name}</h3><span class="job">${b.job}</span><span class="when">${b.when}</span></header>
+      ${rows}
+      <div class="jobs">${jobs}</div>
+      <div class="other"><p class="ol">Other activities, anything else from today</p></div>
+    </section>`;
+  }).join('');
+  return `<div>
+    <header class="dhead"><h2>Today</h2><div class="meta"><span>Day <span class="blank s"></span></span><span>Date <span class="blank s"></span> / <span class="blank s"></span> / ${YEAR}</span></div></header>
+    <div class="bands">${bands}</div>
+    <footer class="dfoot"><span>Three passes: write it, check it, prove it.</span><span>Page 1</span></footer>
+  </div>`;
+}
+function featureSheet(i){
+  const f = F[state.assign[i]];
+  return `<div class="fsheet">
+    <header class="fhead">
+      <p class="kick">Sunday ${firstSunday(YEAR, i)} ${MONTHS[i]} ${YEAR}, featured method</p>
+      <h2>${esc(f.name)}</h2>
+      <p class="role">${esc(f.role)}</p>
+      <p class="method">${esc(f.method)}</p>
+    </header>
+    <ol class="steps">${f.how.map(s => `<li>${esc(s)}</li>`).join('')}</ol>
+    <p class="fwhy">${esc(f.why)}</p>
+    <div class="ffields">${f.fields.map(fieldHTML).join('')}</div>
+    <footer class="dfoot"><span>${esc(f.name)}, featured method</span><span>${MONTHS[i]} ${YEAR}</span></footer>
+  </div>`;
+}
+function renderSheet(){
+  $('#sheet').innerHTML = state.view === 'daily' ? dailySheet() : featureSheet(state.month);
+}
+
+/* ---------- side panel ---------- */
+function srcBlock(key){
+  const list = srcOf(key);
+  const items = list.map(([l, u], i) =>
+    `<li><a href="${esc(u)}" target="_blank" rel="noopener">${esc(l)}</a><button class="x" data-act="rm-s" data-key="${esc(key)}" data-i="${i}" aria-label="Remove source: ${esc(l)}">×</button></li>`).join('');
+  return `<ul class="srcs">${items || '<li class="none">No sources yet. Add one below.</li>'}</ul>
+    <div class="addsrc" data-key="${esc(key)}">
+      <input class="sl" placeholder="Source name" aria-label="Source name">
+      <input class="su" placeholder="https://" aria-label="Source link">
+      <button class="btn sm" data-act="add-s">Add</button>
+    </div>`;
+}
+function methodCard(b, id){
+  const m = METH[id];
+  return `<div class="mc">
+    <div class="mc-h"><b>${esc(m.name)}</b><span class="ev">${EVL[m.ev]}</span><button class="btn sm" data-act="rm-m" data-band="${b.k}" data-m="${id}">Remove from page</button></div>
+    <p class="mc-p">${esc(m.plain)}</p>
+    <details><summary>Research and caveat</summary><p>${esc(m.why)}</p><p class="cav">${esc(m.caveat)}</p></details>
+    ${srcBlock(id)}
+  </div>`;
+}
+function dailyPanel(){
+  const bandBlocks = BANDS.map(b => {
+    const cards = state.bands[b.k].map(id => methodCard(b, id)).join('');
+    const left = b.options.filter(id => !state.bands[b.k].includes(id));
+    const add = left.length ? `<div class="addm"><select id="add-${b.k}" aria-label="Add a method to ${b.name}">${left.map(id => `<option value="${id}">${esc(METH[id].name)}</option>`).join('')}</select><button class="btn sm" data-act="add-m" data-band="${b.k}">Add</button></div>` : '';
+    return `<section class="blk"><h4>${b.name}: ${b.job.toLowerCase()}</h4>${cards || '<p class="tiny-p">No methods here. The pass is just the thoughts and free space.</p>'}${add}</section>`;
+  }).join('');
+  return `<details class="why" open><summary>Why three passes</summary>
+      <p>One motto, three passes. The thoughts repeat because repetition keeps them in front of you. Each pass also carries one job with its own research: a rehearsal and an if-then plan in the morning, a check on progress at midday, and a win plus tomorrow’s first step at night. Repetition on its own has the weakest support, so the jobs carry the claim. The space under each pass is for anything else from the day.</p>
+    </details>
+    <section class="blk"><h4>Thoughts</h4>
+      <div class="stepper">Thoughts per pass <button class="btn sm" data-act="count" data-d="-1" aria-label="Fewer thoughts">−</button><b>${state.count}</b><button class="btn sm" data-act="count" data-d="1" aria-label="More thoughts">+</button></div>
+      <textarea data-field="thoughts" rows="5" aria-label="Thoughts, one per line">${esc(state.thoughts.join('\n'))}</textarea>
+      <p class="tiny-p">One per line. The page prints the first ones, up to five, in all three passes. The examples are placeholders. Five leaves less room for other activities.</p>
+    </section>
+    ${bandBlocks}
+    <section class="blk"><p class="tiny-p">Edits stay in this browser. “Save a copy with my edits” makes a file that keeps them. <button class="linkbtn" data-act="reset">Reset everything</button></p></section>`;
+}
+function sundayPanel(){
+  const i = state.month, f = F[state.assign[i]];
+  const opts = FEATURES.concat(ALTS).map(x =>
+    `<option value="${x.id}"${x.id === f.id ? ' selected' : ''}>${esc(x.short)}: ${esc(x.method)}${ALT_IDS.has(x.id) ? ' (alternate)' : ''}</option>`).join('');
+  return `<section class="blk"><h4>${MONTHS[i]}: ${esc(f.name)}</h4>
+      <label class="lbl">Method for this Sunday<select data-field="swap">${opts}</select></label>
+      <p class="mc-p">${esc(f.why)}</p>
+      <p><span class="ev">${EVL[f.ev]}</span></p>
+      ${srcBlock('f:' + f.id)}
+    </section>
+    <section class="blk"><p class="tiny-p">Choosing a method moves it into this month, and the month it came from takes the method that was here. Each Sunday prints as one A4 page.</p></section>`;
+}
+function renderPanel(){ $('#panel').innerHTML = state.view === 'daily' ? dailyPanel() : sundayPanel(); }
+
+/* ---------- layout ---------- */
+function renderMonths(){
+  $('#months').hidden = state.view !== 'sundays';
+  $('#months').innerHTML = MON3.map((m, i) => `<button data-act="month" data-i="${i}" aria-pressed="${i === state.month}">${m}</button>`).join('');
+}
+function fit(){
+  const c = $('#canvas'), w = $('#wrap'), s = $('#sheet');
+  const mobile = matchMedia('(max-width: 900px)').matches;
+  let k = Math.min(1, (c.clientWidth - 44) / 794);
+  if (!mobile) k = Math.min(k, (c.clientHeight - 44) / 1123);
+  k = Math.max(k, 0.3);
+  w.style.width = (794 * k) + 'px';
+  w.style.height = (1123 * k) + 'px';
+  s.style.transform = `scale(${k})`;
+}
+function renderTabs(){
+  $$('[data-act="view"]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.v === state.view)));
+}
+function renderAll(){
+  save();
+  renderTabs();
+  renderMonths();
+  renderSheet();
+  renderPanel();
+  fit();
+}
+
+/* ---------- save a copy with edits baked in ---------- */
+function saveCopy(){
+  const OPEN = '/*' + 'SAVED_STATE' + '*/', CLOSE = '/*' + 'END' + '*/';
+  const html = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+  const a = html.indexOf(OPEN), b = html.indexOf(CLOSE, a);
+  if (a < 0 || b < 0) return;
+  const json = JSON.stringify(state).replace(/</g, '\\u003c');
+  const out = html.slice(0, a) + OPEN + json + html.slice(b);
+  const url = URL.createObjectURL(new Blob([out], {type: 'text/html'}));
+  const el = document.createElement('a');
+  el.href = url;
+  el.download = 'index.html';
+  document.body.appendChild(el);
+  el.click();
+  el.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
+/* ---------- events ---------- */
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-act]');
+  if (!b) return;
+  const a = b.dataset.act;
+  if (a === 'view') { state.view = b.dataset.v; renderAll(); }
+  else if (a === 'month') { state.month = +b.dataset.i; renderAll(); }
+  else if (a === 'count') { state.count = Math.min(5, Math.max(1, state.count + +b.dataset.d)); renderAll(); }
+  else if (a === 'rm-m') { state.bands[b.dataset.band] = state.bands[b.dataset.band].filter(x => x !== b.dataset.m); renderAll(); }
+  else if (a === 'add-m') {
+    const id = $('#add-' + b.dataset.band)?.value;
+    if (id && !state.bands[b.dataset.band].includes(id)) state.bands[b.dataset.band].push(id);
+    renderAll();
+  }
+  else if (a === 'rm-s') {
+    const k = b.dataset.key, arr = [...srcOf(k)];
+    arr.splice(+b.dataset.i, 1);
+    state.src[k] = arr;
+    renderAll();
+  }
+  else if (a === 'add-s') {
+    const box = b.closest('.addsrc'), k = box.dataset.key;
+    const l = box.querySelector('.sl').value.trim();
+    let u = box.querySelector('.su').value.trim();
+    if (!l || !u) return;
+    if (!/^https?:\/\//i.test(u)) u = 'https://' + u;
+    state.src[k] = [...srcOf(k), [l, u]];
+    renderAll();
+  }
+  else if (a === 'reset') {
+    if (confirm('Reset the page to the original choices? Your edits will be lost.')) {
+      localStorage.setItem(KEY, JSON.stringify(DEFAULT()));
+      location.reload();
+    }
+  }
+  else if (a === 'save') saveCopy();
+  else if (a === 'print') window.print();
+});
+document.addEventListener('input', e => {
+  if (e.target.dataset.field === 'thoughts') {
+    state.thoughts = e.target.value.split('\n');
+    save();
+    renderSheet();
+  }
+});
+document.addEventListener('change', e => {
+  if (e.target.dataset.field === 'swap') {
+    const id = e.target.value, j = state.assign.indexOf(id);
+    if (j >= 0) state.assign[j] = state.assign[state.month];
+    state.assign[state.month] = id;
+    renderAll();
+  }
+});
+window.addEventListener('resize', fit);
+renderAll();
+</script>
+</body>
+</html>
